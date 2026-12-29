@@ -10,6 +10,7 @@
       ['9cb5901cf3b1b5478eccb33cb7ed346fea7a29e7', '2026-09-01T17:18:45+08:00', 'feat: enable DeepSeek vision conversations']
     ],
     qyqx: [
+      ['27155728764066d15761eca70b5b4629094620a2', '2026-12-29T21:45:26+08:00', 'Separate forecasts from recorded counts, test the view mapping and document both architectures'],
       ['4b0a0472d685585173377e27dbca754a542cb664', '2026-12-29T21:31:28+08:00', 'Restore QYQX parking clients, services, verified UCI data and reproducible integration tests']
     ],
     FtoF: [

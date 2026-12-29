@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1202" viewBox="0 0 1200 1202" role="img" aria-labelledby="title desc">
+<title id="title">离线轨迹回放  /  实现架构</title><desc id="desc">把轨迹绘制与检测分开，同一份逐帧标签可反复回放。上传接口不会自动生成轨迹，距离关联也无法保证遮挡后的身份连续。</desc>
+<style>text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}.pulse{animation:flow 1.6s linear infinite;stroke-dasharray:6 8}@keyframes flow{to{stroke-dashoffset:-28}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
+<rect x="0" y="0" width="1200" height="1202" fill="#f6f9fe" stroke="none" rx="0" />
+<rect x="0" y="0" width="1200" height="68" fill="#112b50" stroke="none" rx="0" />
+<rect x="24" y="16" width="50" height="36" fill="#305584" stroke="none" rx="8" />
+<text x="49" y="41" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">02</text>
+<text x="94" y="44" font-size="26" font-weight="650" text-anchor="start" fill="#fff">离线轨迹回放  /  实现架构</text>
+<path d="M773 34h38" stroke="#aaccff" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#aaccff" transform="translate(813 34) rotate(-90)"/>
+<text x="851" y="41" font-size="17" font-weight="550" text-anchor="middle" fill="#fff">调用</text>
+<path d="M918 34h38" stroke="#a1e4da" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#a1e4da" transform="translate(958 34) rotate(-90)"/>
+<text x="996" y="41" font-size="17" font-weight="550" text-anchor="middle" fill="#fff">返回</text>
+<path d="M1054 34h38" stroke="#ffd6a3" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#ffd6a3" transform="translate(1094 34) rotate(-90)"/>
+<text x="1132" y="41" font-size="17" font-weight="550" text-anchor="middle" fill="#fff">分支</text>
+<rect x="26" y="86" width="212" height="75" fill="#ecf2ff" stroke="#c6d7e9" rx="10" />
+<text x="132" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#2457cb">脚本入口</text>
+<text x="132" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">main_function</text>
+<path d="M132 162V1182" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="113" y="1182" width="38" height="5" fill="#2457cb" stroke="none" rx="2" />
+<rect x="260" y="86" width="212" height="75" fill="#e6f6f0" stroke="#c6d7e9" rx="10" />
+<text x="366" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#006f68">轨迹关联</text>
+<text x="366" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">main_test</text>
+<path d="M366 162V1182" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="347" y="1182" width="38" height="5" fill="#006f68" stroke="none" rx="2" />
+<rect x="494" y="86" width="212" height="75" fill="#f2eeff" stroke="#c6d7e9" rx="10" />
+<text x="600" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#6542ad">标签读取</text>
+<text x="600" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">read_frame</text>
+<path d="M600 162V1182" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="581" y="1182" width="38" height="5" fill="#6542ad" stroke="none" rx="2" />
+<rect x="728" y="86" width="212" height="75" fill="#e6f6f0" stroke="#c6d7e9" rx="10" />
+<text x="834" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#006f68">轨迹绘制</text>
+<text x="834" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">path_paint</text>
+<path d="M834 162V1182" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="815" y="1182" width="38" height="5" fill="#006f68" stroke="none" rx="2" />
+<rect x="962" y="86" width="212" height="75" fill="#ecf2ff" stroke="#c6d7e9" rx="10" />
+<text x="1068" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#2457cb">视频读写</text>
+<text x="1068" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">OpenCV</text>
+<path d="M1068 162V1182" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="1049" y="1182" width="38" height="5" fill="#2457cb" stroke="none" rx="2" />
+<rect x="18" y="174" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="179" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="201" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">01</text>
+<text x="88" y="202" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">读取标签</text>
+<text x="1159" y="201" font-size="17" font-weight="540" text-anchor="end" fill="#405775">依照帧号读取已生成的检测框文件</text>
+<path d="M132 258H360" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(366 258) rotate(-90)"/>
+<text x="249.0" y="247" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">main_test()</text>
+<rect x="128.5" y="229" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M366 306H594" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(600 306) rotate(-90)"/>
+<text x="483.0" y="295" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">read_frame()</text>
+<rect x="362.5" y="277" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M600 327h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(600 353) rotate(90)"/>
+<text x="638" y="346" font-size="17" font-weight="600" text-anchor="start" fill="#405775">逐帧存入标签列表</text>
+<rect x="596.5" y="325" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<path d="M600 402H372" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(366 402) rotate(90)"/>
+<text x="483.0" y="391" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">缺号即停止读取</text>
+<rect x="596.5" y="373" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<rect x="18" y="423" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="428" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="450" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">02</text>
+<text x="88" y="451" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">关联中心点</text>
+<text x="1159" y="450" font-size="17" font-weight="540" text-anchor="end" fill="#405775">逐帧维护可延续路径和已中断路径</text>
+<path d="M366 480h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(366 506) rotate(90)"/>
+<text x="404" y="499" font-size="17" font-weight="600" text-anchor="start" fill="#405775">首帧中心初始化路径</text>
+<rect x="362.5" y="478" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<path d="M366 528h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(366 554) rotate(90)"/>
+<text x="404" y="547" font-size="17" font-weight="600" text-anchor="start" fill="#405775">按距离尝试关联</text>
+<rect x="362.5" y="526" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<path d="M366 603H138" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(132 603) rotate(90)"/>
+<text x="249.0" y="592" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">路径保存在实例中</text>
+<rect x="362.5" y="574" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<rect x="18" y="624" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="629" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="651" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">03</text>
+<text x="88" y="652" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">打开原片</text>
+<text x="1159" y="651" font-size="17" font-weight="540" text-anchor="end" fill="#405775">用原片宽高与帧率初始化输出视频</text>
+<path d="M132 708H828" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(834 708) rotate(-90)"/>
+<rect x="278.0" y="675" width="410" height="28" fill="#f6f9fe" stroke="none" rx="5" />
+<text x="483.0" y="697" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">path_paint()</text>
+<rect x="128.5" y="679" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M834 756H1062" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 756) rotate(-90)"/>
+<text x="951.0" y="745" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">VideoCapture(mp4)</text>
+<rect x="830.5" y="727" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M1068 804H840" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(834 804) rotate(90)"/>
+<text x="951.0" y="793" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">读取宽高和帧率</text>
+<rect x="1064.5" y="775" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<path d="M834 852H1062" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 852) rotate(-90)"/>
+<text x="951.0" y="841" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">VideoWriter(...)</text>
+<rect x="830.5" y="823" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<rect x="18" y="873" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="878" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="900" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">04</text>
+<text x="88" y="901" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">叠加轨迹</text>
+<text x="1159" y="900" font-size="17" font-weight="540" text-anchor="end" fill="#405775">限制轨迹长度并跳过跨度过大的线段</text>
+<path d="M834 957H1062" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 957) rotate(-90)"/>
+<text x="951.0" y="946" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">逐帧调用 read()</text>
+<rect x="830.5" y="928" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M1068 1005H840" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(834 1005) rotate(90)"/>
+<text x="951.0" y="994" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">读取标志与当前帧</text>
+<rect x="1064.5" y="976" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<path d="M834 1026h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(834 1052) rotate(90)"/>
+<text x="872" y="1045" font-size="17" font-weight="600" text-anchor="start" fill="#405775">回看至多15段</text>
+<rect x="830.5" y="1024" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<path d="M834 1101H1062" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 1101) rotate(-90)"/>
+<text x="951.0" y="1090" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">段长不足20像素才绘制</text>
+<rect x="830.5" y="1072" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M834 1149H1062" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 1149) rotate(-90)"/>
+<text x="951.0" y="1138" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">out.write(frame)</text>
+<rect x="830.5" y="1120" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+</svg>

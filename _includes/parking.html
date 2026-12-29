@@ -41,6 +41,6 @@
     </div>
     <noscript>启用 JavaScript 可逐点查看。也可直接打开下方回测明细。</noscript>
   </div>
-  <p class="caption">折线连接当日已有观测，缺测时段没有补值。各车库容量不同，跨车库比较时需考虑规模。这里只评估留出周实际采样时刻的空位数，未评估整月逐小时预测。</p>
+  <p class="caption">折线连接当日已有观测，缺测时段没有补值。留出周的 Prophet 原始预测中，49 条低于零，24 条超过车库容量。回测保留这些误差，复原版小程序会标记越界。这里没有评估整月逐小时预测。</p>
   <p class="caption">数据来自 Daniel Stolfi 的 <a href="https://doi.org/10.24432/C51K5Z">Parking Birmingham</a>，由 Birmingham City Council 提供。按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 署名，已去重、过滤异常并换算空位。<a href="https://github.com/c1519278237/qyqx/blob/main/forecast/holdout.csv">查看全部回测明细</a> · <a href="/assets/parking-series.json">图表数据</a></p>
 </section>

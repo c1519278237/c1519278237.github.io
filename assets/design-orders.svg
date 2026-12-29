@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1202" viewBox="0 0 1200 1202" role="img" aria-labelledby="title desc">
+<title id="title">创建与状态覆盖  /  实现架构</title><desc id="desc">创建时由服务层关联顾客和门店。后续更新只按订单号写状态，取消后仍能确认，支付标记也只保存在本地。</desc>
+<style>text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}.pulse{animation:flow 1.6s linear infinite;stroke-dasharray:6 8}@keyframes flow{to{stroke-dashoffset:-28}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
+<rect x="0" y="0" width="1200" height="1202" fill="#f6f9fe" stroke="none" rx="0" />
+<rect x="0" y="0" width="1200" height="68" fill="#112b50" stroke="none" rx="0" />
+<rect x="24" y="16" width="50" height="36" fill="#305584" stroke="none" rx="8" />
+<text x="49" y="41" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">02</text>
+<text x="94" y="44" font-size="26" font-weight="650" text-anchor="start" fill="#fff">创建与状态覆盖  /  实现架构</text>
+<path d="M773 34h38" stroke="#aaccff" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#aaccff" transform="translate(813 34) rotate(-90)"/>
+<text x="851" y="41" font-size="17" font-weight="550" text-anchor="middle" fill="#fff">调用</text>
+<path d="M918 34h38" stroke="#a1e4da" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#a1e4da" transform="translate(958 34) rotate(-90)"/>
+<text x="996" y="41" font-size="17" font-weight="550" text-anchor="middle" fill="#fff">返回</text>
+<path d="M1054 34h38" stroke="#ffd6a3" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#ffd6a3" transform="translate(1094 34) rotate(-90)"/>
+<text x="1132" y="41" font-size="17" font-weight="550" text-anchor="middle" fill="#fff">分支</text>
+<rect x="26" y="86" width="212" height="75" fill="#ecf2ff" stroke="#c6d7e9" rx="10" />
+<text x="132" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#2457cb">请求方</text>
+<text x="132" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">HTTP</text>
+<path d="M132 162V1182" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="113" y="1182" width="38" height="5" fill="#2457cb" stroke="none" rx="2" />
+<rect x="260" y="86" width="212" height="75" fill="#e6f6f0" stroke="#c6d7e9" rx="10" />
+<text x="366" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#006f68">订单接口</text>
+<text x="366" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">OrderController</text>
+<path d="M366 162V1182" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="347" y="1182" width="38" height="5" fill="#006f68" stroke="none" rx="2" />
+<rect x="494" y="86" width="212" height="75" fill="#f2eeff" stroke="#c6d7e9" rx="10" />
+<text x="600" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#6542ad">订单服务</text>
+<text x="600" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">OrderService</text>
+<path d="M600 162V1182" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="581" y="1182" width="38" height="5" fill="#6542ad" stroke="none" rx="2" />
+<rect x="728" y="86" width="212" height="75" fill="#e6f6f0" stroke="#c6d7e9" rx="10" />
+<text x="834" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#006f68">顾客与门店</text>
+<text x="834" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">Spring Data JPA</text>
+<path d="M834 162V1182" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="815" y="1182" width="38" height="5" fill="#006f68" stroke="none" rx="2" />
+<rect x="962" y="86" width="212" height="75" fill="#ecf2ff" stroke="#c6d7e9" rx="10" />
+<text x="1068" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#2457cb">订单仓储</text>
+<text x="1068" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">OrderDao</text>
+<path d="M1068 162V1182" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="1049" y="1182" width="38" height="5" fill="#2457cb" stroke="none" rx="2" />
+<rect x="18" y="174" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="179" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="201" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">01</text>
+<text x="88" y="202" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">接收订单</text>
+<text x="1159" y="201" font-size="17" font-weight="540" text-anchor="end" fill="#405775">用两个编号关联已有顾客和门店</text>
+<path d="M132 258H360" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(366 258) rotate(-90)"/>
+<text x="249.0" y="247" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">POST /order/create</text>
+<rect x="128.5" y="229" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M366 306H594" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(600 306) rotate(-90)"/>
+<text x="483.0" y="295" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">传顾客和门店编号</text>
+<rect x="362.5" y="277" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M600 354H828" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(834 354) rotate(-90)"/>
+<text x="717.0" y="343" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">getReferenceById ×2</text>
+<rect x="596.5" y="325" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M834 402H606" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(600 402) rotate(90)"/>
+<text x="717.0" y="391" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">顾客与门店引用</text>
+<rect x="830.5" y="373" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<rect x="18" y="423" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="428" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="450" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">02</text>
+<text x="88" y="451" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">保存订单</text>
+<text x="1159" y="450" font-size="17" font-weight="540" text-anchor="end" fill="#405775">数据库生成订单号供后续操作使用</text>
+<path d="M600 480h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(600 506) rotate(90)"/>
+<text x="638" y="499" font-size="17" font-weight="600" text-anchor="start" fill="#405775">新建订单并关联双方</text>
+<rect x="596.5" y="478" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<path d="M600 555H1062" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 555) rotate(-90)"/>
+<rect x="629.0" y="522" width="410" height="28" fill="#f6f9fe" stroke="none" rx="5" />
+<text x="834.0" y="544" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">save(order)</text>
+<rect x="596.5" y="526" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M1068 603H606" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(600 603) rotate(90)"/>
+<rect x="629.0" y="570" width="410" height="28" fill="#f6f9fe" stroke="none" rx="5" />
+<text x="834.0" y="592" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">带编号的订单实体</text>
+<rect x="1064.5" y="574" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<path d="M600 651H372" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(366 651) rotate(90)"/>
+<text x="483.0" y="640" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">返回已保存订单</text>
+<rect x="596.5" y="622" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<path d="M366 699H138" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(132 699) rotate(90)"/>
+<text x="249.0" y="688" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">200 与订单号</text>
+<rect x="362.5" y="670" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<rect x="18" y="720" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="725" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="747" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">03</text>
+<text x="88" y="748" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">取消订单</text>
+<text x="1159" y="747" font-size="17" font-weight="540" text-anchor="end" fill="#405775">按订单号定位同一条记录并写入取消状态</text>
+<path d="M132 804H360" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(366 804) rotate(-90)"/>
+<text x="249.0" y="793" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">取消指定订单</text>
+<rect x="128.5" y="775" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M366 852H594" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(600 852) rotate(-90)"/>
+<text x="483.0" y="841" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">cancelOrder(id)</text>
+<rect x="362.5" y="823" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M600 900H1062" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 900) rotate(-90)"/>
+<rect x="629.0" y="867" width="410" height="28" fill="#f6f9fe" stroke="none" rx="5" />
+<text x="834.0" y="889" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">按编号取得订单引用</text>
+<rect x="596.5" y="871" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M600 948H1062" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 948) rotate(-90)"/>
+<rect x="629.0" y="915" width="410" height="28" fill="#f6f9fe" stroke="none" rx="5" />
+<text x="834.0" y="937" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">设为状态 2 后保存</text>
+<rect x="596.5" y="919" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<rect x="18" y="969" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="974" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="996" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">04</text>
+<text x="88" y="997" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">复现状态覆盖</text>
+<text x="1159" y="996" font-size="17" font-weight="540" text-anchor="end" fill="#405775">确认已取消订单时暴露前置状态校验缺失</text>
+<path d="M132 1053H360" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(366 1053) rotate(-90)"/>
+<text x="249.0" y="1042" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">再次确认同一订单</text>
+<rect x="128.5" y="1024" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M366 1101H594" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(600 1101) rotate(-90)"/>
+<text x="483.0" y="1090" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">confirmOrder(id)</text>
+<rect x="362.5" y="1072" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<rect x="22" y="1115" width="1156" height="43" fill="#fff0df" stroke="none" rx="7" />
+<text x="60" y="1143" font-size="16" font-weight="650" text-anchor="middle" fill="#a94a11">分支</text>
+<path d="M600 1149H1062" stroke="#a94a11" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#a94a11" transform="translate(1068 1149) rotate(-90)"/>
+<rect x="629.0" y="1116" width="410" height="28" fill="#fff0df" stroke="none" rx="5" />
+<text x="834.0" y="1138" font-size="18" font-weight="540" text-anchor="middle" fill="#a94a11">未校验前态，状态 2 被 1 覆盖</text>
+<rect x="596.5" y="1120" width="7" height="33" fill="#a94a11" stroke="none" rx="2" />
+</svg>

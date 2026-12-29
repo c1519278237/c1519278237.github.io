@@ -32,7 +32,15 @@ category: AI 工程
 
 [项目目录](https://c1519278237.github.io/projects/)支持按技术和方向筛选。新增项目时，在 [_projects](_projects/) 复制一篇 Markdown，文件名与前置信息中的 `key` 保持一致。按 `order` 排序，`stack` 在目录直接可见。
 
-在 [_data/modules.yml](_data/modules.yml) 对应的项目下填写每个模块的技术、职责与设计取舍，架构图放在 `assets/arch-项目键名.svg`。演示媒体维护在 [_includes/demo.html](_includes/demo.html)。使用脱敏的自有画面，注明演示环境和已执行的步骤。
+在 [_data/modules.yml](_data/modules.yml) 填写技术栈。演示媒体维护在 [_includes/demo.html](_includes/demo.html)，注明演示环境、样例数据与实测范围。
+
+### 两种架构视图
+
+在 [_data/projects.yml](_data/projects.yml) 维护各项目的架构数据。`technical` 描述客户端、接口、模块依赖、外部服务和数据归属。`sequence` 描述一次具体业务操作，按阶段记录参与方、调用、返回、异步消息与分支。`routes` 存放可展开的代码依据和测试范围。
+
+在含 PyYAML 的 Python 3.10 或更新环境中执行 `python _tools/render_arch.py`。提交生成的 `assets/arch-项目键名.svg` 和 `assets/design-项目键名.svg`。GitHub Pages 直接提供这两张矢量图，无需在服务器运行 Python。
+
+[千预千寻技术架构](assets/arch-parking.svg) · [千预千寻实现时序](assets/design-parking.svg)
 
 ## 更新个人资料
 

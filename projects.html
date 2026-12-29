@@ -21,7 +21,8 @@ permalink: /projects/
       <h2><a href="{{ item.url }}">{{ item.title | escape }} {% include icon.html name="arrow" %}</a></h2>
       <p>{{ item.description | escape }}</p>
       <div class="case-links">
-        <a href="{{ item.url }}#architecture">技术框架</a>
+        <a href="{{ item.url }}#architecture">技术架构</a>
+        <a href="{{ item.url }}#design">实现架构</a>
         <a href="{{ item.url }}#technologies">分层技术栈</a>
         {% assign media = site.data.projects[item.key] %}{% if media.demo %}<a href="{{ item.url }}#demo">{{ media.action }}</a>{% endif %}
         {% if item.repo %}<a href="{{ item.repo }}">源码 {% include icon.html name="out" %}</a>{% endif %}

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1106" viewBox="0 0 1200 1106" role="img" aria-labelledby="title desc">
+<title id="title">火势网格推演  /  实现架构</title><desc id="desc">从给定起火点推演，避免把检测框直接当作林地坐标。两张输出的风向、可燃物和步数均不同，不能单独归因于风向。</desc>
+<style>text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}.pulse{animation:flow 1.6s linear infinite;stroke-dasharray:6 8}@keyframes flow{to{stroke-dashoffset:-28}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
+<rect x="0" y="0" width="1200" height="1106" fill="#f6f9fe" stroke="none" rx="0" />
+<rect x="0" y="0" width="1200" height="68" fill="#112b50" stroke="none" rx="0" />
+<rect x="24" y="16" width="50" height="36" fill="#305584" stroke="none" rx="8" />
+<text x="49" y="41" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">02</text>
+<text x="94" y="44" font-size="26" font-weight="650" text-anchor="start" fill="#fff">火势网格推演  /  实现架构</text>
+<path d="M773 34h38" stroke="#aaccff" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#aaccff" transform="translate(813 34) rotate(-90)"/>
+<text x="851" y="41" font-size="17" font-weight="550" text-anchor="middle" fill="#fff">调用</text>
+<path d="M918 34h38" stroke="#a1e4da" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#a1e4da" transform="translate(958 34) rotate(-90)"/>
+<text x="996" y="41" font-size="17" font-weight="550" text-anchor="middle" fill="#fff">返回</text>
+<path d="M1054 34h38" stroke="#ffd6a3" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#ffd6a3" transform="translate(1094 34) rotate(-90)"/>
+<text x="1132" y="41" font-size="17" font-weight="550" text-anchor="middle" fill="#fff">分支</text>
+<rect x="26" y="86" width="212" height="75" fill="#ecf2ff" stroke="#c6d7e9" rx="10" />
+<text x="132" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#2457cb">场景设定</text>
+<text x="132" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">起火点与林地</text>
+<path d="M132 162V1086" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="113" y="1086" width="38" height="5" fill="#2457cb" stroke="none" rx="2" />
+<rect x="260" y="86" width="212" height="75" fill="#e6f6f0" stroke="#c6d7e9" rx="10" />
+<text x="366" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#006f68">方向传播模型</text>
+<text x="366" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">可燃物与风向</text>
+<path d="M366 162V1086" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="347" y="1086" width="38" height="5" fill="#006f68" stroke="none" rx="2" />
+<rect x="494" y="86" width="212" height="75" fill="#f2eeff" stroke="#c6d7e9" rx="10" />
+<text x="600" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#6542ad">状态转移矩阵</text>
+<text x="600" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">马尔可夫链</text>
+<path d="M600 162V1086" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="581" y="1086" width="38" height="5" fill="#6542ad" stroke="none" rx="2" />
+<rect x="728" y="86" width="212" height="75" fill="#e6f6f0" stroke="#c6d7e9" rx="10" />
+<text x="834" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#006f68">火场网格</text>
+<text x="834" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">MATLAB</text>
+<path d="M834 162V1086" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="815" y="1086" width="38" height="5" fill="#006f68" stroke="none" rx="2" />
+<rect x="962" y="86" width="212" height="75" fill="#ecf2ff" stroke="#c6d7e9" rx="10" />
+<text x="1068" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#2457cb">推演结果</text>
+<text x="1068" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">空间分布图</text>
+<path d="M1068 162V1086" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="1049" y="1086" width="38" height="5" fill="#2457cb" stroke="none" rx="2" />
+<rect x="18" y="174" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="179" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="201" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">01</text>
+<text x="88" y="202" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">设置初始条件</text>
+<text x="1159" y="201" font-size="17" font-weight="540" text-anchor="end" fill="#405775">分别指定起火位置和林地的传播条件</text>
+<path d="M132 258H828" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(834 258) rotate(-90)"/>
+<rect x="278.0" y="225" width="410" height="28" fill="#f6f9fe" stroke="none" rx="5" />
+<text x="483.0" y="247" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">标记初始起火点</text>
+<rect x="128.5" y="229" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M834 279h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(834 305) rotate(90)"/>
+<text x="872" y="298" font-size="17" font-weight="600" text-anchor="start" fill="#405775">确定网格初态</text>
+<rect x="830.5" y="277" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<path d="M132 354H360" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(366 354) rotate(-90)"/>
+<text x="249.0" y="343" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">指定可燃物与风向</text>
+<rect x="128.5" y="325" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<rect x="18" y="375" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="380" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="402" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">02</text>
+<text x="88" y="403" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">建立方向转移</text>
+<text x="1159" y="402" font-size="17" font-weight="540" text-anchor="end" fill="#405775">将可燃物和风向差异写入状态转移规则</text>
+<path d="M366 432h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(366 458) rotate(90)"/>
+<text x="404" y="451" font-size="17" font-weight="600" text-anchor="start" fill="#405775">按可燃物区分蔓延速率</text>
+<rect x="362.5" y="430" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<path d="M366 480h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(366 506) rotate(90)"/>
+<text x="404" y="499" font-size="17" font-weight="600" text-anchor="start" fill="#405775">结合风向分解传播倾向</text>
+<rect x="362.5" y="478" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<path d="M366 555H594" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(600 555) rotate(-90)"/>
+<text x="483.0" y="544" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">给出各方向传播概率</text>
+<rect x="362.5" y="526" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M600 576h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(600 602) rotate(90)"/>
+<text x="638" y="595" font-size="17" font-weight="600" text-anchor="start" fill="#405775">构造状态转移矩阵</text>
+<rect x="596.5" y="574" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<rect x="18" y="624" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="629" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="651" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">03</text>
+<text x="88" y="652" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">逐步更新网格</text>
+<text x="1159" y="651" font-size="17" font-weight="540" text-anchor="end" fill="#405775">用每一步的当前状态推演下一步火场范围</text>
+<path d="M834 708H606" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(600 708) rotate(90)"/>
+<text x="717.0" y="697" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">按当前状态应用转移规则</text>
+<rect x="830.5" y="679" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M600 756H828" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(834 756) rotate(-90)"/>
+<text x="717.0" y="745" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">给出下一状态的转移概率</text>
+<rect x="596.5" y="727" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<path d="M834 777h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(834 803) rotate(90)"/>
+<text x="872" y="796" font-size="17" font-weight="600" text-anchor="start" fill="#405775">更新网格与火场边界</text>
+<rect x="830.5" y="775" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<path d="M834 825h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(834 851) rotate(90)"/>
+<text x="872" y="844" font-size="17" font-weight="600" text-anchor="start" fill="#405775">迭代至设定步数</text>
+<rect x="830.5" y="823" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<rect x="18" y="873" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="878" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="900" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">04</text>
+<text x="88" y="901" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">查看独立场景</text>
+<text x="1159" y="900" font-size="17" font-weight="540" text-anchor="end" fill="#405775">保留每幅输出对应的风向与迭代次数</text>
+<path d="M834 957H1062" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 957) rotate(-90)"/>
+<text x="951.0" y="946" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">西风场景第51步分布</text>
+<rect x="830.5" y="928" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M834 1005H1062" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 1005) rotate(-90)"/>
+<text x="951.0" y="994" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">东风场景第96步分布</text>
+<rect x="830.5" y="976" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M1068 1026h-25v26h22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(1068 1052) rotate(-90)"/>
+<text x="1030" y="1045" font-size="17" font-weight="600" text-anchor="end" fill="#405775">对照两种场景的边界</text>
+<rect x="1064.5" y="1024" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+</svg>

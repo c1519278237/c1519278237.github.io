@@ -1,0 +1,47 @@
+.blueprint .blue-heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.blueprint #design {margin-top:54px;scroll-margin-top:90px}
+.blueprint h3 {margin:0 0 7px;color:#173f81;font-size:20px;line-height:1.55}
+.blueprint p {margin:0 0 18px;font-size:16px;line-height:1.8;color:#394e6a}
+.blueprint .diagram {margin:0 0 16px;overflow:visible;border-radius:0}
+.arch-image {border-radius:15px;overflow:hidden;display:block;cursor:zoom-in;border:1px solid #dbe5f2}
+.blueprint .diagram img {display:block;width:100%;min-width:0;height:auto}
+.blueprint .diagram figcaption {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:11px 0 15px;font-size:14px;color:#4a617f}
+.blueprint a:not(.arch-image) {font-size:15px;color:#2153c5;font-weight:600}
+.blueprint .boundaries {margin:0;border-bottom:1px solid #deE6f1;padding:0}
+.boundaries summary {cursor:pointer;color:#214071;font-weight:600;padding:14px 2px;line-height:1.6}
+.boundaries summary::marker {color:#2958c8}
+.boundaries[open] {padding-bottom:18px}
+.boundaries>div {border-left:3px solid #b7cef7;margin:8px 0 18px;padding-left:16px}
+.boundaries h4 {font-size:16px;color:#174383;margin:0 0 4px}
+.boundaries p,.boundaries li {margin:0;font-size:15px;line-height:1.8;color:#38506f;overflow-wrap:anywhere}
+.boundaries ul,.boundaries ol {padding-left:22px;margin:6px 0}
+.boundaries[open]>a {display:inline-flex;align-items:center;gap:6px;margin-top:12px}
+.diagram-view {width:min(1540px,97vw);height:94vh;height:94dvh;max-width:none;max-height:none;position:fixed;inset:0;margin:auto;background:#edf3fb;padding:0;border:none;border-radius:16px;box-shadow:0 15px 100px #0c264052;color:var(--ink);overflow:hidden}
+.diagram-view[open] {display:flex;flex-direction:column}
+.diagram-view::backdrop {background:rgb(7 18 41 / .74)}
+body:has(.diagram-view[open]) {overflow:hidden}
+.map-bar,.map-bar>div {display:flex;align-items:center;gap:6px}
+.map-bar {background:#fff;padding:10px 16px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #d2deef}
+.map-bar button {font-size:15px;font-weight:600;min-height:38px;padding:6px 12px;color:#22436b;border-radius:7px}
+.map-bar button[aria-pressed=true] {background:#214fc6;color:white}
+.map-bar [data-tool] {background:#ecf2fb;min-width:38px}
+.map-bar button[data-tool=close] {margin-left:8px;font-size:22px;line-height:1}
+.map-bar button:disabled {opacity:.45}
+.map-pane {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;cursor:grab;outline-offset:-3px}
+.map-pane img {display:block;margin:auto;max-width:none;height:auto;user-select:none}
+.map-pane.dragging {cursor:grabbing}
+@media(max-width:600px){
+  .blueprint h3 {font-size:18px}
+  .blueprint .blue-heading {margin-bottom:12px}
+  .blueprint .diagram figcaption {font-size:13px}
+  .map-bar {padding:7px;gap:4px}
+  .map-bar>div {gap:3px}
+  .map-bar button {font-size:13px;padding:5px;min-height:36px}
+  .map-bar [data-tool] {min-width:31px}
+  .map-bar button[data-tool=close] {margin:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .diagram-view[open],.boundaries[open]>div {animation:map-in .2s ease-out}
+ @keyframes map-in {from{opacity:.2;transform:translateY(4px)}}
+}
+@media print {.diagram-view,.blueprint .blue-heading a,.blueprint details {display:none}.blueprint .diagram {break-inside:avoid}}

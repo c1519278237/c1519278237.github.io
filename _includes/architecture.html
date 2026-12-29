@@ -1,0 +1,67 @@
+{% assign plan = site.data.projects[page.key] %}
+{% assign system = plan.technical %}
+{% assign scenario = plan.sequence %}
+<section id="architecture" class="blueprint" aria-label="技术与实现架构">
+  <div class="blue-heading">
+    <h2>技术架构</h2><a href="#design">跳到实现架构 ↓</a>
+  </div>
+  <h3>{{ system.focus }}</h3>
+  <p>{{ system.principle | escape }}</p>
+  <figure class="diagram">
+    <a class="arch-image" target="_blank" rel="noopener" href="/assets/arch-{{ page.key }}.svg" aria-label="放大技术架构图">
+      <img width="1200" height="877" src="/assets/arch-{{ page.key }}.svg" alt="{{ system.title }}。{% for group in system.modules %}{{ group[0] }}，{{ group[1] }}。{% endfor %}各模块的入口、依赖与数据边界。">
+    </a>
+    <figcaption><span>实线表示直接依赖，虚线表示跨模块访问。</span><a target="_blank" rel="noopener" href="/assets/arch-{{ page.key }}.svg">技术图原图 ↗</a></figcaption>
+  </figure>
+  <details class="boundaries">
+    <summary>查看各模块的职责与接口</summary>
+    {% for group in system.modules %}
+    <div><h4>{{ group[0] }} · {{ group[1] }}</h4><p>{{ system.ports[forloop.index0] | replace: "|", " · " }}</p>
+    <ul>{% for component in group offset:2 %}<li>{{ component | replace: "|", " · " }}</li>{% endfor %}</ul></div>
+    {% endfor %}
+    {% if system.source != '' %}<a href="https://github.com/c1519278237/{{ system.source }}">查看实现源码 {% include icon.html name="github" %}</a>{% endif %}
+  </details>
+  <div class="blue-heading" id="design">
+    <h2>实现架构</h2><a href="#architecture">回到技术架构 ↑</a>
+  </div>
+  <h3>{{ scenario.label }}</h3>
+  <p>{{ scenario.why | escape }}</p>
+  <figure class="diagram">
+    <a class="arch-image" target="_blank" rel="noopener" href="/assets/design-{{ page.key }}.svg" aria-label="放大实现架构图">
+      <img src="/assets/design-{{ page.key }}.svg" alt="{{ scenario.label }}的调用时序。{% for phase in scenario.phases %}{{ phase.name }}，{{ phase.intent }}。{% endfor %}">
+    </a>
+    <figcaption><span>按阶段从上往下读。点击图可放大，拖动可查看细节。</span><a target="_blank" rel="noopener" href="/assets/design-{{ page.key }}.svg">实现图原图 ↗</a></figcaption>
+  </figure>
+  <details class="boundaries">
+    <summary>按阶段查看设计依据与调用细节</summary>
+    {% for phase in scenario.phases %}
+      <div><h4>{{ forloop.index }} · {{ phase.name }}</h4><p>{{ phase.intent }}</p>
+        <ol>{% for event in phase.messages %}
+        {% assign fromIndex = event[0] %}{% assign toIndex = event[1] %}
+        <li>{{ scenario.actors[fromIndex][0] }}{% unless fromIndex == toIndex %} → {{ scenario.actors[toIndex][0] }}{% endunless %} · {{ event[2] | escape }}</li>
+        {% endfor %}</ol>
+      </div>
+    {% endfor %}
+  </details>
+  {% for trace in plan.routes %}
+  <details class="boundaries trace">
+    <summary>{{ trace.label }} · 代码与验证范围</summary>
+    <p>{{ trace.lead }}</p>
+    {% for op in trace.steps %}<div><h4>{{ op.name }}</h4><p>{{ op.detail | escape }}</p></div>{% endfor %}
+    <p>{{ trace.tradeoff }}</p><p>{{ trace.proof }}</p>
+    {% if trace.source != '' %}<a href="https://github.com/c1519278237/{{ trace.source }}">打开相关源码 {% include icon.html name="github" %}</a>{% endif %}
+  </details>
+  {% endfor %}
+</section>
+<dialog class="diagram-view" aria-label="架构图浏览器">
+  <div class="map-bar">
+    <div role="group" aria-label="切换架构图"><button type="button" data-map="0">技术架构</button><button type="button" data-map="1">实现架构</button></div>
+    <div role="group" aria-label="调整缩放">
+      <button type="button" data-tool="minus" aria-label="缩小">−</button>
+      <button type="button" data-tool="fit" title="适合窗口" aria-label="适合窗口">适应</button>
+      <button type="button" data-tool="plus" aria-label="放大">＋</button>
+      <button type="button" data-tool="close" aria-label="关闭架构图">×</button>
+    </div>
+  </div>
+  <div class="map-pane" tabindex="0" aria-label="可滚动或拖动画布，左右键切换架构图"><img draggable="false" alt=""></div>
+</dialog>

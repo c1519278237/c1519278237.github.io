@@ -1,62 +1,151 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="984" height="422" viewBox="0 0 984 422" role="img" aria-labelledby="title desc"><title id="title">本站技术架构</title>
-<desc id="desc">内容与构建，Jekyll · Liquid，静态构建，生成页面和索引。站点发布，GitHub Pages，发布静态文件。浏览器功能，WebGL2，浏览器绘制，Fetch，读取 search.json，GitHub API，AbortController。页面呈现，首页动画，实时渲染，本地检索，匹配站内内容，提交记录，会话缓存 · 失败时，提供源仓库链接</desc>
-<defs>
-<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#d4e1ed"/></pattern>
-<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#406f9f"/></marker>
-<style>
-text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;text-anchor:middle}
-.head{font-size:17px;font-weight:600;fill:#476482}
-.title{font-size:20px;font-weight:650;fill:#162f4b}
-.body{font-size:16px;fill:#415e78}
-.key .title{fill:white}.key .body{fill:#e3f1ff}
-.flow{stroke:#60b6e8;stroke-width:3;stroke-dasharray:5 26;animation:run 2.3s linear infinite}
-@keyframes run{to{stroke-dashoffset:-31}}
-@media(prefers-reduced-motion:reduce){.flow{display:none}}
-</style></defs>
-<rect width="100%" height="100%" rx="18" fill="#f2f6fb"/><rect width="100%" height="100%" rx="18" fill="url(#dots)"/>
-<g fill="none"><path d="M224 234.0H246V234.0H264" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M224 234.0H246V234.0H264" class="flow"/></g>
-<g fill="none"><path d="M470 234.0H492V118.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 234.0H492V118.0H510" class="flow"/></g>
-<g fill="none"><path d="M470 234.0H492V234.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 234.0H492V234.0H510" class="flow"/></g>
-<g fill="none"><path d="M470 234.0H492V350.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 234.0H492V350.0H510" class="flow"/></g>
-<g fill="none"><path d="M716 118.0H738V118.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 118.0H738V118.0H756" class="flow"/></g>
-<g fill="none"><path d="M716 234.0H738V234.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 234.0H738V234.0H756" class="flow"/></g>
-<g fill="none"><path d="M716 350.0H738V350.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 350.0H738V350.0H756" class="flow"/></g>
-<text x="123" y="36" class="head">内容与构建</text>
-<g class="key"><rect x="22" y="185.0" width="202" height="98" rx="14" fill="#174577" stroke="#174577" stroke-width="1.5"/>
-<text x="123" y="215.0" class="title">Jekyll · Liquid</text>
-<text x="123" y="244.0" class="body">静态构建</text>
-<text x="123" y="267.0" class="body">生成页面和索引</text>
-</g>
-<text x="369" y="36" class="head">站点发布</text>
-<g class="node"><rect x="268" y="185.0" width="202" height="98" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="369" y="227.0" class="title">GitHub Pages</text>
-<text x="369" y="256.0" class="body">发布静态文件</text>
-</g>
-<text x="615" y="36" class="head">浏览器功能</text>
-<g class="node"><rect x="514" y="69.0" width="202" height="98" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="615" y="111.0" class="title">WebGL2</text>
-<text x="615" y="140.0" class="body">浏览器绘制</text>
-</g>
-<g class="node"><rect x="514" y="185.0" width="202" height="98" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="615" y="227.0" class="title">Fetch</text>
-<text x="615" y="256.0" class="body">读取 search.json</text>
-</g>
-<g class="node"><rect x="514" y="301.0" width="202" height="98" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="615" y="343.0" class="title">GitHub API</text>
-<text x="615" y="372.0" class="body">AbortController</text>
-</g>
-<text x="861" y="36" class="head">页面呈现</text>
-<g class="node"><rect x="760" y="69.0" width="202" height="98" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="861" y="111.0" class="title">首页动画</text>
-<text x="861" y="140.0" class="body">实时渲染</text>
-</g>
-<g class="node"><rect x="760" y="185.0" width="202" height="98" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="861" y="227.0" class="title">本地检索</text>
-<text x="861" y="256.0" class="body">匹配站内内容</text>
-</g>
-<g class="node"><rect x="760" y="301.0" width="202" height="98" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="861" y="331.0" class="title">提交记录</text>
-<text x="861" y="360.0" class="body">会话缓存 · 失败时</text>
-<text x="861" y="383.0" class="body">提供源仓库链接</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="877" viewBox="0 0 1200 877" role="img" aria-labelledby="title desc">
+<title id="title">本站 · 静态发布与浏览器增强  /  技术架构</title><desc id="desc">文章和索引随站点发布。GitHub 提交记录按需加载，失败时保留来源标记。画布暂停、全文搜索或远端接口失败都不阻止阅读静态正文。</desc>
+<style>text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}.pulse{animation:flow 1.6s linear infinite;stroke-dasharray:6 8}@keyframes flow{to{stroke-dashoffset:-28}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
+<rect x="0" y="0" width="1200" height="877" fill="#f6f9fe" stroke="none" rx="0" />
+<rect x="0" y="0" width="1200" height="68" fill="#112b50" stroke="none" rx="0" />
+<rect x="24" y="16" width="50" height="36" fill="#305584" stroke="none" rx="8" />
+<text x="49" y="41" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">01</text>
+<text x="94" y="44" font-size="26" font-weight="650" text-anchor="start" fill="#fff">本站 · 静态发布与浏览器增强  /  技术架构</text>
+<path d="M828 34h41" stroke="#a6cbff" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#a6cbff" transform="translate(874 34) rotate(-90)"/>
+<text x="929" y="40" font-size="16" font-weight="500" text-anchor="middle" fill="#eaf3ff">直接依赖</text>
+<path d="M1000 34h41" stroke="#8ae3cb" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#8ae3cb" transform="translate(1044 34) rotate(-90)"/>
+<text x="1114" y="40" font-size="16" font-weight="500" text-anchor="middle" fill="#eaf3ff">跨模块访问</text>
+<rect x="20" y="90" width="92" height="84" fill="#e6edf8" stroke="none" rx="10" />
+<path d="M2 3h20v14H2z M12 17v4 M7 21h10" stroke="#405775" stroke-width="1.9" fill="none" transform="translate(54 104.0) scale(1)"/>
+<text x="66" y="152.0" font-size="17" font-weight="650" text-anchor="middle" fill="#405775">输入</text>
+<rect x="20" y="223" width="92" height="83" fill="#e6edf8" stroke="none" rx="10" />
+<path d="M8 6h13 M17 2l4 4-4 4 M16 18H3 M7 14l-4 4 4 4" stroke="#405775" stroke-width="1.9" fill="none" transform="translate(54 236.5) scale(1)"/>
+<text x="66" y="284.5" font-size="17" font-weight="650" text-anchor="middle" fill="#405775">运行边界</text>
+<rect x="20" y="363" width="92" height="265" fill="#e6edf8" stroke="none" rx="10" />
+<path d="M2 2h8v8H2z M14 2h8v8h-8z M2 14h8v8H2z M14 14h8v8h-8z" stroke="#405775" stroke-width="1.9" fill="none" transform="translate(54 467.5) scale(1)"/>
+<text x="66" y="515.5" font-size="17" font-weight="650" text-anchor="middle" fill="#405775">页面模块</text>
+<rect x="20" y="760" width="92" height="94" fill="#e6edf8" stroke="none" rx="10" />
+<path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5" stroke="#405775" stroke-width="1.9" fill="none" transform="translate(54 779.0) scale(1)"/>
+<text x="66" y="827.0" font-size="17" font-weight="650" text-anchor="middle" fill="#405775">资源与状态</text>
+<rect x="130" y="90" width="318" height="84" fill="#fff" stroke="#cedcec" rx="11" />
+<path d="M2 3h20v14H2z M12 17v4 M7 21h10" stroke="#2457cb" stroke-width="1.9" fill="none" transform="translate(148 108) scale(0.92)"/>
+<text x="297" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">项目与文章</text>
+<text x="289" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">Markdown · YAML · Git</text>
+<path d="M289 174V218" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(289 222) rotate(0)"/>
+<text x="302" y="204" font-size="16" font-weight="580" text-anchor="start" fill="#2457cb">推送主分支</text>
+<rect x="130" y="223" width="318" height="83" fill="#ecf2ff" stroke="#2457cb" rx="10" />
+<text x="289" y="257" font-size="20" font-weight="650" text-anchor="middle" fill="#2457cb">GitHub Pages · Jekyll</text>
+<text x="289" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">构建期生成静态文件</text>
+<path d="M289 307V357" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(289 362) rotate(0)"/>
+<rect x="130" y="363" width="318" height="265" fill="#fff" stroke="#2457cb" rx="11" />
+<rect x="131" y="364" width="316" height="63" fill="#ecf2ff" stroke="none" rx="10" />
+<path d="M2 2h8v8H2z M14 2h8v8h-8z M2 14h8v8H2z M14 14h8v8h-8z" stroke="#2457cb" stroke-width="1.9" fill="none" transform="translate(147 383) scale(1)"/>
+<text x="185" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#2457cb">内容构建</text>
+<text x="185" y="414" font-size="16" font-weight="550" text-anchor="start" fill="#405775">Liquid</text>
+<rect x="152" y="447" width="6" height="25" fill="#2457cb" stroke="none" rx="3" />
+<text x="171" y="466" font-size="16.8" font-weight="650" text-anchor="start" fill="#112b50">文章与索引</text>
+<text x="346" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">全文检索和订阅源</text>
+<path d="M150 492h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
+<rect x="152" y="512" width="6" height="25" fill="#2457cb" stroke="none" rx="3" />
+<text x="171" y="531" font-size="16.8" font-weight="650" text-anchor="start" fill="#112b50">项目页生成</text>
+<text x="346" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">模块清单与技术图</text>
+<path d="M150 557h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
+<rect x="152" y="577" width="6" height="25" fill="#2457cb" stroke="none" rx="3" />
+<text x="171" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">布局复用</text>
+<text x="346" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">导航、卡片与媒体</text>
+<rect x="130" y="760" width="318" height="94" fill="#fff" stroke="#bdcde5" rx="10" />
+<path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18" stroke="#2457cb" stroke-width="1.9" fill="none" transform="translate(148 777) scale(0.9)"/>
+<text x="299" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">GitHub Pages · 静态文件</text>
+<text x="289" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">HTML / 搜索索引 / 媒体</text>
+<path d="M289 629V723" stroke="#8299b7" stroke-width="1.8" fill="none" />
+<path d="M289 629V718" stroke="#2457cb" stroke-width="2" fill="none" class="pulse"/>
+<rect x="178" y="714" width="222" height="30" fill="#e6edf9" stroke="none" rx="7" />
+<text x="289" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">构建产物</text>
+<path d="M289 744v10" stroke="#2457cb" stroke-width="1.8" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(289 759) rotate(0)"/>
+<rect x="485" y="90" width="318" height="84" fill="#fff" stroke="#cedcec" rx="11" />
+<path d="M2 3h20v14H2z M12 17v4 M7 21h10" stroke="#006f68" stroke-width="1.9" fill="none" transform="translate(503 108) scale(0.92)"/>
+<text x="652" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">画布与交互控件</text>
+<text x="644" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">指针、键盘、触屏</text>
+<path d="M644 174V218" stroke="#006f68" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(644 222) rotate(0)"/>
+<text x="657" y="204" font-size="16" font-weight="580" text-anchor="start" fill="#006f68">浏览器事件</text>
+<rect x="485" y="223" width="318" height="83" fill="#e6f6f0" stroke="#006f68" rx="10" />
+<text x="644" y="257" font-size="20" font-weight="650" text-anchor="middle" fill="#006f68">浏览器 · 可见性观察</text>
+<text x="644" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">检查视口与减少动画偏好</text>
+<path d="M644 307V357" stroke="#006f68" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(644 362) rotate(0)"/>
+<rect x="485" y="363" width="318" height="265" fill="#fff" stroke="#006f68" rx="11" />
+<rect x="486" y="364" width="316" height="63" fill="#e6f6f0" stroke="none" rx="10" />
+<path d="M2 2h8v8H2z M14 2h8v8h-8z M2 14h8v8H2z M14 14h8v8h-8z" stroke="#006f68" stroke-width="1.9" fill="none" transform="translate(502 383) scale(1)"/>
+<text x="540" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#006f68">实时交互</text>
+<text x="540" y="414" font-size="16" font-weight="550" text-anchor="start" fill="#405775">JavaScript</text>
+<rect x="507" y="447" width="6" height="25" fill="#006f68" stroke="none" rx="3" />
+<text x="526" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">曲线渲染</text>
+<text x="701" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">WebGL 2 与 GLSL</text>
+<path d="M505 492h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
+<rect x="507" y="512" width="6" height="25" fill="#006f68" stroke="none" rx="3" />
+<text x="526" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">项目切换</text>
+<text x="701" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">键盘、拖动与滑动</text>
+<path d="M505 557h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
+<rect x="507" y="577" width="6" height="25" fill="#006f68" stroke="none" rx="3" />
+<text x="526" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">回测图表</text>
+<text x="701" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">按场库切换数据</text>
+<rect x="485" y="760" width="318" height="94" fill="#fff" stroke="#bdcde5" rx="10" />
+<path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18" stroke="#006f68" stroke-width="1.9" fill="none" transform="translate(503 777) scale(0.9)"/>
+<text x="654" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">GPU / 本地资源</text>
+<text x="644" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">着色器与静态封面</text>
+<path d="M644 629V723" stroke="#8299b7" stroke-width="1.8" fill="none" />
+<path d="M644 629V718" stroke="#2457cb" stroke-width="2" fill="none" class="pulse"/>
+<rect x="533" y="714" width="222" height="30" fill="#e6edf9" stroke="none" rx="7" />
+<text x="644" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">绘制与回退</text>
+<path d="M644 744v10" stroke="#2457cb" stroke-width="1.8" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(644 759) rotate(0)"/>
+<rect x="840" y="90" width="318" height="84" fill="#fff" stroke="#cedcec" rx="11" />
+<path d="M2 3h20v14H2z M12 17v4 M7 21h10" stroke="#6542ad" stroke-width="1.9" fill="none" transform="translate(858 108) scale(0.92)"/>
+<text x="1007" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">访客操作</text>
+<text x="999" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">打开提交面板 / 搜索文章</text>
+<path d="M999 174V218" stroke="#6542ad" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#6542ad" transform="translate(999 222) rotate(0)"/>
+<text x="1012" y="204" font-size="16" font-weight="580" text-anchor="start" fill="#6542ad">首次交互触发</text>
+<rect x="840" y="223" width="318" height="83" fill="#f2eeff" stroke="#6542ad" rx="10" />
+<text x="999" y="257" font-size="20" font-weight="650" text-anchor="middle" fill="#6542ad">Fetch · AbortController</text>
+<text x="999" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">独立请求 · 取消过期任务</text>
+<path d="M999 307V357" stroke="#6542ad" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#6542ad" transform="translate(999 362) rotate(0)"/>
+<rect x="840" y="363" width="318" height="265" fill="#fff" stroke="#6542ad" rx="11" />
+<rect x="841" y="364" width="316" height="63" fill="#f2eeff" stroke="none" rx="10" />
+<path d="M2 2h8v8H2z M14 2h8v8h-8z M2 14h8v8H2z M14 14h8v8h-8z" stroke="#6542ad" stroke-width="1.9" fill="none" transform="translate(857 383) scale(1)"/>
+<text x="895" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#6542ad">按需取数</text>
+<text x="895" y="414" font-size="16" font-weight="550" text-anchor="start" fill="#405775">commits.js / site.js</text>
+<rect x="862" y="447" width="6" height="25" fill="#6542ad" stroke="none" rx="3" />
+<text x="881" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">缓存读取</text>
+<text x="1056" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">按仓库与时效区分</text>
+<path d="M860 492h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
+<rect x="862" y="512" width="6" height="25" fill="#6542ad" stroke="none" rx="3" />
+<text x="881" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">远端请求</text>
+<text x="1056" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">校验作者和请求归属</text>
+<path d="M860 557h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
+<rect x="862" y="577" width="6" height="25" fill="#6542ad" stroke="none" rx="3" />
+<text x="881" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">失败回退</text>
+<text x="1056" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">本地快照或标题检索</text>
+<rect x="840" y="760" width="318" height="94" fill="#fff" stroke="#bdcde5" rx="10" />
+<path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18" stroke="#6542ad" stroke-width="1.9" fill="none" transform="translate(858 777) scale(0.9)"/>
+<text x="1009" y="794" font-size="15.72" font-weight="660" text-anchor="middle" fill="#112b50">GitHub API / sessionStorage</text>
+<text x="999" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">提交快照与 5 分钟会话缓存</text>
+<path d="M999 629V723" stroke="#8299b7" stroke-width="1.8" fill="none" />
+<path d="M999 629V718" stroke="#2457cb" stroke-width="2" fill="none" class="pulse"/>
+<rect x="888" y="714" width="222" height="30" fill="#e6edf9" stroke="none" rx="7" />
+<text x="999" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">读写与过期</text>
+<path d="M999 744v10" stroke="#2457cb" stroke-width="1.8" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(999 759) rotate(0)"/>
+<path d="M556 629V650H378V754" stroke="#fff" stroke-width="6" fill="none" />
+<path d="M556 629V650H378V754" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(378 759) rotate(0)"/>
+<rect x="422.0" y="638" width="90" height="24" fill="#def2ef" stroke="none" rx="6" />
+<text x="467.0" y="656" font-size="15" font-weight="600" text-anchor="middle" fill="#006f68">读资源</text>
+<path d="M911 629V675H378V754" stroke="#fff" stroke-width="6" fill="none" />
+<path d="M911 629V675H378V754" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(378 759) rotate(0)"/>
+<rect x="527.5" y="663" width="90" height="24" fill="#def2ef" stroke="none" rx="6" />
+<text x="572.5" y="681" font-size="15" font-weight="600" text-anchor="middle" fill="#006f68">读索引</text>
 </svg>

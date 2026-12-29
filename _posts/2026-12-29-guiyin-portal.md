@@ -16,7 +16,7 @@ date: 2026-12-29 21:08:00 +0800
 
 只检查端口占用会有歧义。旧服务也可能占用 8018，甚至同样能返回健康状态。启动器依次请求 `/health` 和 `/api/v1/portal/status`，同时核对健康状态和门户版本。两项都匹配才复用，否则尝试启动 Uvicorn，再轮询确认。
 
-![两个入口共用本地服务，复用身份、会话记录和 SQLite 存储](/assets/arch-portal.svg)
+[![归音的本机门户、家庭知识库和对话服务之间的依赖](/assets/arch-alove.svg)](/projects/alove/#architecture)
 
 ## 同一个数据库，两个登录环境
 

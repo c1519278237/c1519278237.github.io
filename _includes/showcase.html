@@ -23,7 +23,8 @@
         <p>{{ visual.text | default: item.description }}</p>
         <ul class="tools" aria-label="核心技术">{% for t in item.stack limit: 12 %}<li>{{ t }}</li>{% endfor %}</ul>
         <div class="case-links">
-          <a href="{{ item.url }}">架构与技术栈 {% include icon.html name="arrow" %}</a>
+          <a href="{{ item.url }}#architecture">技术架构</a>
+          <a href="{{ item.url }}#design">实现架构</a>
           {% if item.post %}<a href="{{ item.post }}">技术复盘</a>{% endif %}
           {% if visual.github %}
           <a class="commit-fallback" href="{{ item.repo }}/commit/{{ visual.commit }}">个人提交</a>

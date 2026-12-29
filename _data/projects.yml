@@ -7,6 +7,196 @@ ftof:
   github: FtoF
   commit: 276c4fc811c55dc323b200b55f3c9bf043e31bc8
   text: 我用语音波形驱动数字面试官口型，在浏览器汇总候选人的面部动作。跟踪样本不足时，评审只用回答内容计算总分。
+  routes:
+  - id: ftof
+    label: 实时语音面试
+    lead: 会话编号串起录音、识别、追问和播放。服务端按轮次保存问答，浏览器只用合成音频的振幅驱动口型。
+    source: FtoF/blob/main/app/src/main/java/interview/guide/modules/voiceinterview/handler/VoiceInterviewWebSocketHandler.java
+    steps:
+    - name: 建立轮次
+      detail: POST /api/voice-interview/sessions 创建会话。按配置初始化轮次计划，阶段变化时同步状态。现有创建逻辑使用默认用户标识。
+    - name: 推送语音
+      detail: 浏览器通过会话专属的 WebSocket 路径发送 Base64 音频。控制事件独立传递录音状态。
+    - name: 合并发言
+      detail: handleSttResult 收集识别片段。合句后再提交给生成服务。识别断连时尝试重启，失败则发送错误事件。
+    - name: 生成追问
+      detail: 服务结合岗位技能、简历、轮次和历史消息生成追问。用户回答和面试官消息分别关联会话与轮次，语音服务按句合成。
+    - name: 播放与口型
+      detail: 处理器将合成音频封装后下发。前端 Web Audio 计算波形均方根振幅，映射到 VRM 的张嘴幅度。
+    tradeoff: 字幕、音频和控制事件各自传递不同数据。口型逻辑不依赖语音识别结果，但会话处理器仍负责协调多个异步服务。
+    proof: 实录来自本地 React 界面与测试数据。云端识别和合成流程依据源码梳理。
+  - id: ftof-evaluation
+    label: 实时评分与报告
+    lead: 浏览器上传面部动作摘要，服务端独立评审问答。两路结果在样本足够时合并，结束后的报告另走后台任务。
+    source: FtoF/blob/main/app/src/main/java/interview/guide/modules/voiceinterview/service/VoiceExpressionMetricsService.java
+    steps:
+    - name: 提取面部动作
+      detail: 浏览器至少间隔 160 毫秒进行推理，每 5 秒发布一次累计摘要。单帧失败时跳过该帧。
+    - name: 上报摘要
+      detail: 常规上传至少相隔 7 秒。结束前尝试刷新最后一份摘要。上报失败只记警告，不能据此认定最终一帧已保存。
+    - name: 并发内容评审
+      detail: 内容评审读取最近几轮问答，与表情上报独立。部分调用超时只收集成功结果，全部失败时保留稳定快照或等待评审。
+    - name: 检查样本质量
+      detail: 有效样本至少 20 个、跟踪率至少 35%、时长至少 5 秒才加入视觉项。默认权重 10%，上限 20%。不满足时只计算内容分。
+    - name: 生成最终报告
+      detail: 会话结束后后台消费者重新评估并保存报告。失败任务携带会话编号和重试次数重新入队。最终报告与实时快照分别保存。
+    tradeoff: 实时评审允许部分失败，最终报告独立消费任务，前端无需等待整个报告生成。图中第三步和第二步是独立输入，在第四步汇合。
+    proof: 评分阈值来自服务代码。19 与 20 个有效样本的边界用例仍待专项复测。
+  technical:
+    title: FtoF · 多模态模拟面试
+    areas:
+    - 浏览器
+    - 传输协议
+    - 服务职责
+    - 外部依赖
+    top:
+    - 麦克风与数字人|Web Audio · Three.js · VRM
+    - 面试工作台|React · TypeScript · Axios
+    - 面部动作采集|MediaPipe · Blendshape
+    topLinks:
+    - PCM / 字幕事件
+    - 会话 ID / 阶段
+    - 累计摘要
+    ports:
+    - WebSocket · /ws/voice-interview|audio · control · audio_chunk
+    - HTTP · /api/voice-interview|创建会话 · 切换阶段 · 结束面试
+    - POST · expression-metrics|按会话串行上传 · 结束前刷新
+    modules:
+    - - 实时语音
+      - WebSocketHandler
+      - 识别合句|临时与最终字幕分开
+      - 追问生成|按轮次组织上下文
+      - 流式播放|分片序号与结束标记
+    - - 会话与轮次
+      - Java 21 · Spring Boot
+      - 阶段管理|按配置生成轮次计划
+      - 消息归属|记录问答所在轮次
+      - 结束会话|发送报告评估任务
+    - - 评审与报告
+      - 异步消费者
+      - 实时评审|并行调用与并发上限
+      - 视觉融合|样本、时长与跟踪率
+      - 后台报告|重新评估并按需重试
+    pipes:
+    - ASR / LLM / TTS
+    - 读写会话
+    - 消费任务
+    stores:
+    - DashScope · Qwen|16 kHz 输入 · 24 kHz 输出
+    - PostgreSQL / Redis|持久化问答与活跃会话缓存
+    - Redis Streams|后台评估队列与消费者组
+    edges:
+    - - 0
+      - 1
+      - 保存问答
+    - - 1
+      - 2
+      - 异步入队
+    - - 2
+      - 1
+      - 保存报告
+    principle: 实时语音走 WebSocket，面部动作只上传汇总值。评分服务允许视觉数据缺失，结束面试后再由队列触发完整报告。实时通道仍负责协调识别、追问和语音合成。
+    focus: 把在线问答与后台评估分开
+    source: FtoF/blob/main/app/src/main/java/interview/guide/modules/voiceinterview/handler/VoiceInterviewWebSocketHandler.java
+  sequence:
+    label: 面试与评审报告
+    why: 实时评审与语音问答并行，避免候选人等待所有评分。面试结束后，后台根据完整问答另行生成报告。
+    actors:
+    - - 视频面试页
+      - React
+    - - 会话服务
+      - Spring Boot
+    - - 语音与生成
+      - DashScope
+    - - 评审服务
+      - Spring AI
+    - - 报告队列
+      - Redis Streams
+    phases:
+    - name: 建立面试会话
+      intent: 用会话编号关联面试轮次和实时音频
+      messages:
+      - - 0
+        - 1
+        - 提交轮次配置建会话
+        - call
+      - - 1
+        - 0
+        - 返回面试会话编号
+        - return
+      - - 0
+        - 1
+        - 连接 WebSocket
+        - call
+    - name: 语音问答与追问
+      intent: 识别回答后按当前轮次生成并朗读追问
+      messages:
+      - - 0
+        - 1
+        - audio · 语音帧
+        - async
+      - - 1
+        - 2
+        - 发送音频给实时识别
+        - call
+      - - 2
+        - 1
+        - 回传识别片段
+        - async
+      - - 1
+        - 2
+        - 按上下文追问并合成语音
+        - call
+      - - 1
+        - 0
+        - audio_chunk
+        - async
+    - name: 并行实时评审
+      intent: 只纳入有效评分和达到采样要求的视觉摘要
+      messages:
+      - - 0
+        - 1
+        - 上传面部动作累计摘要
+        - call
+      - - 1
+        - 3
+        - 按会话并行评审最近问答
+        - async
+      - - 3
+        - 3
+        - 按置信度汇总有效评分
+        - self
+      - - 3
+        - 1
+        - 全部失败时沿用可用历史快照
+        - alt
+      - - 1
+        - 0
+        - realtime_evaluation
+        - async
+    - name: 异步生成报告
+      intent: 让报告生成与面试结束解耦，失败可重试
+      messages:
+      - - 0
+        - 1
+        - 结束面试
+        - call
+      - - 1
+        - 4
+        - 将会话编号加入评估队列
+        - async
+      - - 4
+        - 3
+        - 消费任务生成报告
+        - async
+      - - 3
+        - 3
+        - 按会话保存完整评估
+        - self
+      - - 3
+        - 4
+        - 失败时携重试次数入队
+        - alt
 alove:
   label: 归音
   image: alove-portal.png
@@ -15,13 +205,356 @@ alove:
   demo: true
   github: Alove
   commit: 446d3a5b417378e9c97ba7660fe668fafbafad77
-  text: 我用 FastAPI 为桌面和浏览器提供同一套对话服务。在 Flutter 客户端接入家庭知识库，上传资料后按授权范围检索，回答标明来源。
+  text: 我用 FastAPI 让桌面窗口与网页共用聊天记录。移动端按家庭授权检索资料，回答附带来源。可以查看两个客户端的操作实录。
+  routes:
+  - id: alove
+    label: 家庭知识问答
+    lead: 资料先建索引。家人提问时，服务端先确认能读取哪些资料，再排序并生成带出处的回答。
+    source: Alove/blob/main/services/api/app/ai/retrieval.py
+    steps:
+    - name: 录入资料
+      detail: 成员在家庭范围内新增知识。上传路由接收文件，文档解析器提取正文，客户端不用自行处理 PDF 或 Word 的内部结构。
+    - name: 切分与编码
+      detail: 默认每块 700 字符、相邻重叠 100 字符。标题与正文一起编码，记录模型名。更换向量模型后需要重建索引。
+    - name: 接收提问
+      detail: 图片先上传，再把媒体编号和问题一起写入消息请求。输入安全检查通过后，文字才进入检索流程。
+    - name: 授权与排序
+      detail: 长辈查看他人资料需要有效授权。分块按 65% 余弦相似度和 35% 词项覆盖率打分，再与已确认记忆等合并排序。
+    - name: 回答与引证
+      detail: run_turn 组装上下文，图片在生成阶段参与。服务返回证据列表，Flutter 展示前三项标题。无密钥走演示提供器，指定网络异常可走本地回退。
+    tradeoff: 授权边界由服务端掌握，模型只接触筛选后的证据。文档解析、索引和生成各有独立入口，切换生成提供器无需修改手机端。
+    proof: 资料保存返回 201，回读和检索返回 200。测试校验了首条证据标题及正分。
+  - id: portal
+    label: 桌面与网页会话
+    lead: 桌面窗口和浏览器共用同一台机器上的 API 与数据库。切换入口后按账号恢复会话，长辈模式保留在当前浏览器。
+    source: Alove/blob/main/services/api/app/portal.py
+    steps:
+    - name: 探测与复用
+      detail: 启动器检查 /health 和门户版本。已有兼容服务时复用，WebView2 窗口打不开时尝试默认浏览器。
+    - name: 打开会话
+      detail: 仅本地模式挂载门户界面。Fetch 封装遇到 401 时清除登录状态，长辈模式偏好独立于服务端聊天记录。
+    - name: 核对归属
+      detail: GET /chats 只取当前账号的活跃会话。POST /chat 会验证旧会话归属，首次对话才按需创建家庭和会话。
+    - name: 处理本轮消息
+      detail: 服务检查会话关闭状态与额度，调用共享编排逻辑。门户返回文本和模型信息。未处理的异常会回滚并返回 502。
+    - name: 朗读回答
+      detail: POST /speech 的在线合成设有 25 秒超时。失败后页面尝试设备端朗读，停止按钮可取消并释放播放资源。
+    tradeoff: 窗口只负责承载页面。桌面与网页复用 API 和会话状态，语音合成失败也能保留文本。门户返回字段与移动端的证据列表分开定义。
+    proof: 连续两次启动复用同一服务，WebView2 完成长辈模式切换，实录展示刷新后恢复对话。
+  technical:
+    title: 归音 · 家庭知识与对话
+    areas:
+    - 客户端
+    - 访问边界
+    - 业务模块
+    - 数据与服务
+    top:
+    - 桌面窗口与浏览器|pywebview · WebView2 · JS
+    - 家庭资料管理|Flutter · Riverpod · Dio
+    - 移动端图文对话|Flutter · 图片与语音输入
+    topLinks:
+    - 同源 Fetch
+    - 文件上传 / 文本
+    - 文字 / 图片 ID
+    ports:
+    - 本机门户 · /portal|本机模式 · 会话归属检查
+    - 资料接口 · /knowledge|家庭成员校验 · 文件解析
+    - 消息接口 · /messages|JWT · 会话及图片所有者
+    modules:
+    - - 桌面会话
+      - portal.py
+      - 会话恢复|按 owner_user_id 过滤
+      - 本轮对话|复用 execute_chat_turn
+      - 语音输出|在线失败转设备朗读
+    - - 家庭知识库
+      - knowledge.py
+      - 文档入库|PDF / Word 正文提取
+      - 索引构建|700 字符 · 重叠 100
+      - 混合检索|授权过滤后计算得分
+    - - 对话编排
+      - run_turn
+      - 输入检查|先处理高风险请求
+      - 上下文|合并历史与至多 4 条证据
+      - 模型适配|回答审核 · 附带出处
+    pipes:
+    - 本机存取
+    - 加密正文与分块
+    - 生成 / 降级
+    stores:
+    - SQLite · guiyin.db|本机账号、会话与消息
+    - SQLAlchemy · SQLite / PostgreSQL|授权记录、向量与模型名
+    - DeepSeek / 本地回退|生成服务仅接收筛选后的上下文
+    principle: 手机和桌面共用对话编排，桌面启动器不碰模型。家庭授权在检索阶段重新检查，撤销权限无需重做索引。向量模型若更换，历史分块需要重新编码。
+    focus: 用资料授权隔开检索与生成
+    source: Alove/blob/main/services/api/app/ai/orchestrator.py
+    edges:
+    - - 2
+      - 1
+      - 检索证据
+  sequence:
+    label: 家庭知识问答
+    why: 资料入库时建立索引，提问时再核对授权，让已撤销的共享资料及时退出检索。模型请求失败时保留本次证据。
+    actors:
+    - - 家庭客户端
+      - Flutter
+    - - 家庭接口
+      - FastAPI
+    - - 对话编排
+      - run_turn
+    - - 资料与检索
+      - SQLAlchemy
+    - - 生成服务
+      - Chat Completions
+    phases:
+    - name: 家庭资料建档
+      intent: 分别保存资料归属、共享范围和分块索引
+      messages:
+      - - 0
+        - 1
+        - 家人提交家庭资料
+        - call
+      - - 1
+        - 1
+        - 校验家庭成员身份
+        - self
+      - - 1
+        - 3
+        - 加密正文并按标题与分块建索引
+        - call
+      - - 3
+        - 3
+        - 本地哈希或远端编码
+        - self
+      - - 1
+        - 0
+        - 返回资料编号和标题
+        - return
+    - name: 接收图文提问
+      intent: 先确认会话和图片都属于当前用户
+      messages:
+      - - 0
+        - 1
+        - 发送文字和已上传图片编号
+        - call
+      - - 1
+        - 1
+        - 核对会话与图片归属
+        - self
+      - - 1
+        - 2
+        - 提交本轮图文
+        - call
+      - - 2
+        - 1
+        - 高风险时直接返回提示
+        - alt
+    - name: 按授权检索
+      intent: 先过滤不可见资料，再对候选片段评分
+      messages:
+      - - 2
+        - 3
+        - 用问题文字检索资料
+        - call
+      - - 3
+        - 3
+        - 核对共享范围与授权期
+        - self
+      - - 3
+        - 3
+        - 合并向量与词项得分
+        - self
+      - - 3
+        - 2
+        - 默认最多四条证据
+        - return
+    - name: 生成与降级
+      intent: 生成时才合并照片、对话历史和检索证据
+      messages:
+      - - 2
+        - 4
+        - 提交历史、证据和本轮图文
+        - call
+      - - 4
+        - 2
+        - 返回模型回答
+        - return
+      - - 2
+        - 1
+        - 返回审核后回答与证据
+        - return
+      - - 2
+        - 1
+        - 请求失败时改用本地提示
+        - alt
+      - - 1
+        - 0
+        - 返回回答和证据列表
+        - return
 vision:
   label: 猪群检测
   image: vision-track.png
   action: 模拟帧轨迹回放
   video: true
   demo: true
+  routes:
+  - id: vision
+    label: 离线轨迹绘制
+    lead: 已有逐帧检测标签时，独立脚本将检测框转换成跨帧路径。网页上传是另一条流程，不会自动触发轨迹绘制。
+    source: yolov5/blob/master/thetest.py
+    steps:
+    - name: 读取标签
+      detail: 轨迹模块只依赖逐帧标签和原视频。标签编号缺失会让读取提前停止，因此需检查序列连续性。
+    - name: 建立路径
+      detail: 首帧内的各个检测框提供初始位置，后续帧要判断新中心应该接到哪条已有路径。
+    - name: 匹配位置
+      detail: frame_list 区分当前帧已经使用和尚未使用的路径。近距离交叉时，仅用中心点可能把两个目标的身份对调。
+    - name: 还原坐标
+      detail: 把归一化中心坐标还原到像素空间。最多回看 15 段，线段长度小于 20 像素才绘制。
+    - name: 编码视频
+      detail: 视频写入器消费已绘制帧。回放只证明脚本处理了给定检测框，不能用来评价实际养殖环境下的检测效果。
+    tradeoff: 通过标签文件隔离检测模型和绘制脚本，便于用相同输入重复调试。标签必须连续，遮挡和交叉仍可能导致轨迹错配。
+    proof: 120 帧合成检测框经过原轨迹脚本处理，另保留真实 Vue 文件选择页。
+  technical:
+    title: 猪群分析 · 检测与离线轨迹
+    areas:
+    - 输入
+    - 处理边界
+    - 职责划分
+    - 文件与状态
+    top:
+    - 网页上传|Vue 3 · Element Plus
+    - 逐帧标签|编号连续的检测框文件
+    - 视频输入|原始 MP4 与已关联路径
+    topLinks:
+    - FormData
+    - 独立脚本读取
+    - 帧与路径
+    ports:
+    - Flask · 文件接口|校验文件、名称与扩展名
+    - read_frame · 标签解析|单独提供标签，缺号停止
+    - OpenCV · VideoCapture|读取帧率与像素宽高
+    modules:
+    - - 视觉检测
+      - YOLOv5
+      - 输入分派|图片或视频
+      - 推理调用|定位画面中的目标
+      - 返回结果|路径与本机回放
+    - - 轨迹关联
+      - PositionTest
+      - 首帧初始化|以中心点建立路径
+      - 匹配位置|按中心距离关联
+      - 已用标记|减少同帧重复匹配
+    - - 轨迹绘制
+      - path_paint
+      - 坐标变换|归一化坐标还原像素
+      - 回看窗口|至多回看 15 段
+      - 过滤长线|只绘制小于 20 像素的段
+    pipes:
+    - 输出文件
+    - 写入路径
+    - 视频帧编码
+    stores:
+    - 检测结果文件|图片或视频 · 服务端回放
+    - pig_paths / frame_list|实例内的路径与使用标记
+    - VideoWriter · output.mp4|叠加短轨迹的视频
+    edges:
+    - - 2
+      - 1
+      - 读路径
+    principle: 检测入口接收媒体，轨迹脚本依赖标签和原视频。两个过程可分别运行，便于重放同一组标签。网页上传后还没有自动导出并接入离线轨迹脚本。
+    focus: 以检测框文件隔开推理与轨迹调试
+    source: yolov5/blob/master/thetest.py
+  sequence:
+    label: 离线轨迹回放
+    why: 把轨迹绘制与检测分开，同一份逐帧标签可反复回放。上传接口不会自动生成轨迹，距离关联也无法保证遮挡后的身份连续。
+    actors:
+    - - 脚本入口
+      - main_function
+    - - 轨迹关联
+      - main_test
+    - - 标签读取
+      - read_frame
+    - - 轨迹绘制
+      - path_paint
+    - - 视频读写
+      - OpenCV
+    phases:
+    - name: 读取标签
+      intent: 依照帧号读取已生成的检测框文件
+      messages:
+      - - 0
+        - 1
+        - main_test()
+        - call
+      - - 1
+        - 2
+        - read_frame()
+        - call
+      - - 2
+        - 2
+        - 逐帧存入标签列表
+        - self
+      - - 2
+        - 1
+        - 缺号即停止读取
+        - return
+    - name: 关联中心点
+      intent: 逐帧维护可延续路径和已中断路径
+      messages:
+      - - 1
+        - 1
+        - 首帧中心初始化路径
+        - self
+      - - 1
+        - 1
+        - 按距离尝试关联
+        - self
+      - - 1
+        - 0
+        - 路径保存在实例中
+        - return
+    - name: 打开原片
+      intent: 用原片宽高与帧率初始化输出视频
+      messages:
+      - - 0
+        - 3
+        - path_paint()
+        - call
+      - - 3
+        - 4
+        - VideoCapture(mp4)
+        - call
+      - - 4
+        - 3
+        - 读取宽高和帧率
+        - return
+      - - 3
+        - 4
+        - VideoWriter(...)
+        - call
+    - name: 叠加轨迹
+      intent: 限制轨迹长度并跳过跨度过大的线段
+      messages:
+      - - 3
+        - 4
+        - 逐帧调用 read()
+        - call
+      - - 4
+        - 3
+        - 读取标志与当前帧
+        - return
+      - - 3
+        - 3
+        - 回看至多15段
+        - self
+      - - 3
+        - 4
+        - 段长不足20像素才绘制
+        - call
+      - - 3
+        - 4
+        - out.write(frame)
+        - call
 parking:
   label: 千预千寻
   github: qyqx
@@ -30,25 +563,831 @@ parking:
   video: true
   action: 小程序实录与回测
   demo: true
-  text: 我把车位预测接入停车查询。Java 按车库整理历史序列，Flask 输出未来 720 小时的预测。用 28 个场库做留出回测，检查模型在哪些场景更准。
+  text: 我带队把停车预测接入查询系统。管理端和预测服务已完成本地联调，我还用 28 个停车场的历史数据对比了三种预测方法。
+  routes:
+  - id: parking
+    label: 按库批量预测
+    lead: Java 按车库调用独立预测服务。模型只处理时间与空位，车库主键和预测记录由业务端维护。
+    source: qyqx/blob/main/backend/src/main/java/com/example/parking/service/Impl/ForecastServiceImpl.java
+    steps:
+    - name: 触发批处理
+      detail: POST /admin/forecast/all-with-n?n=720 触发逐库处理。不同车库不会共用一次模型拟合。
+    - name: 提取历史
+      detail: Java 将本库时间和空位数写入文件。RestTemplate 通过 multipart 的 file 字段发给 Flask，不向模型传车库资料。
+    - name: 预测余位
+      detail: POST /forecast 校验时间和计数。以最后一个观测为起点，向前生成 720 个小时，返回 ds、yhat 及 60% 区间上下界。
+    - name: 解析与关联
+      detail: parseResponse 按制表符解析响应。业务层补回车库编号，计算点估计在区间中的相对位置。这个分数没有做概率校准。
+    - name: 写入预测
+      detail: 预测明细落库后，用户请求只读已有结果。集成测试从空预测表启动，按车库断言 720 个不同预测时刻。
+    tradeoff: 更换模型时只需保持两列输入和四列输出。当前 Java 适配器仍依赖固定列序与临时文件名，同目录并发任务会互相影响。
+    proof: H2 集成测试通过，3 次 Flask 请求写入 2,160 条预测。
+  - id: parking-query
+    label: 到达查询
+    lead: 司机选择目的地和到达时间，查询服务从已有预测中匹配候选。一次查询无需调用模型。
+    source: qyqx/blob/main/backend/src/main/resources/mapper/ForecastMapper.xml
+    steps:
+    - name: 输入行程
+      detail: 小程序把 location、arrivalTime、sortType、page 和 pageSize 一起发送给查询接口。
+    - name: 绑定请求
+      detail: GET /forecast/resultAndSort 由控制器接收。PageHelper 在执行 Mapper 之前登记页码与每页记录数。
+    - name: 筛选时段
+      detail: 先按车库地址匹配，再取到达时刻前后各 30 分钟内的预测。测试把范围从演示园区缩小到东门，候选从 3 个减到 1 个。
+    - name: 页内排序
+      detail: 时间模式比较预测时刻与系统时刻的差值，区间模式按相对位置降序。距离优先分支尚未完成。
+    - name: 返回候选
+      detail: 服务端向下取整预测余位，并逐条补入车库对象。列表把预计余位与车库记录的余位分开显示。预测异常或缺失评分不生成替代值。
+    tradeoff: 预测和查询通过结果表隔开。当前实现先分页后排序，只保证页内顺序。如果需要全局排名，应把可用排序条件移到分页之前。
+    proof: 09:00 查询命中 3 座演示车库，限定东门后命中 1 座。
+  technical:
+    title: 千预千寻 · 停车辅助系统
+    areas:
+    - 应用入口
+    - 服务接口
+    - 核心模块
+    - 数据与计算
+    top:
+    - Vue 管理台|Element UI · Axios · Vuex
+    - 管理 API 调用方|历史导入与批量预测
+    - 微信小程序|WXML · Vant Weapp
+    topLinks:
+    - HTTP / JSON
+    - HTTP · 每库 n 条
+    - 地点 / 时间 / 页码
+    ports:
+    - /admin/parking/details|登录后查询车库列表
+    - /admin/forecast/all-with-n|Spring MVC · 批处理入口
+    - /forecast/resultAndSort|请求对象 · PageHelper 分页
+    modules:
+    - - 车库管理
+      - Spring Boot
+      - 账号服务|注册、登录与令牌处理
+      - 车库服务|获取资料与容量
+      - 名录查询|返回分页列表
+    - - 预测编排
+      - ForecastServiceImpl
+      - 历史读取|按车库取最近 n 条
+      - 模型适配|RestTemplate 发送 CSV
+      - 结果解析|TSV 补回车库主键
+    - - 到达查询
+      - Spring Boot
+      - 地点匹配|按车库地址查候选
+      - 时间过滤|到达前后各 30 分钟
+      - 响应组装|页内排序与余位展示
+    pipes:
+    - 名录与历史
+    - CSV → TSV
+    - 读取预测与资料
+    stores:
+    - MySQL · parking_lot / parking|车库资料与历史采样分表
+    - Flask · Prophet|仅处理时间序列，无业务库连接
+    - MySQL · parking_prediction|每库 720 行，时间、估计与区间
+    edges:
+    - - 1
+      - 0
+      - 取样
+    - - 1
+      - 2
+      - 写回
+    - - 2
+      - 0
+      - 关联资料
+    principle: 预测批处理与司机查询通过结果表交接。Flask 无需知道车库主键，Java 不依赖模型内部参数。替换模型仍须兼容 CSV 和 TSV 列序，批处理也要避免临时文件同名。
+    focus: 让拟合任务离开司机查询路径
+    source: qyqx/blob/main/backend/src/main/java/com/example/parking/service/Impl/ForecastServiceImpl.java
+  sequence:
+    label: 预测与到达查询
+    why: 按车库提前写入预测，司机查询时无需等待模型拟合。重复运行会追加记录，查询先分页再排序，只能保证页内顺序。
+    actors:
+    - - 批处理调用方
+      - HTTP
+    - - 停车服务
+      - Spring Boot
+    - - 预测服务
+      - Flask · Prophet
+    - - 车库与预测表
+      - SQL
+    - - 到达查询页
+      - 微信小程序
+    phases:
+    - name: 按库读取历史
+      intent: 按车库分组，限制单次拟合的数据量
+      messages:
+      - - 0
+        - 1
+        - 指定每库历史样本数
+        - call
+      - - 1
+        - 3
+        - 列出车库，逐库取最近的历史记录
+        - call
+      - - 3
+        - 1
+        - 返回采样时刻与余位
+        - return
+      - - 1
+        - 1
+        - 写入无表头 CSV
+        - self
+    - name: 校验与拟合
+      intent: 把时间序列交给模型，车库编号留在业务端
+      messages:
+      - - 1
+        - 2
+        - POST /forecast
+        - call
+      - - 2
+        - 1
+        - 重复时刻返回 400
+        - alt
+      - - 2
+        - 2
+        - 拟合并预测 720 小时
+        - self
+      - - 2
+        - 1
+        - 返回时刻、预测和上下界
+        - return
+    - name: 按车库保存预测
+      intent: 保留区间和点预测，供后续查询复用
+      messages:
+      - - 1
+        - 1
+        - 计算区间相对位置
+        - self
+      - - 1
+        - 3
+        - 关联车库编号，逐条写入预测
+        - call
+      - - 1
+        - 0
+        - 各库写入完成
+        - return
+    - name: 按到达时间查询
+      intent: 在到达时间附近筛选，区分预测值与记录值
+      messages:
+      - - 4
+        - 1
+        - 提交目的地、到达时间与排序方式
+        - call
+      - - 1
+        - 3
+        - 按地址及前后各 30 分钟查分页结果
+        - call
+      - - 1
+        - 3
+        - 页内排序后逐条查询车库资料
+        - call
+      - - 1
+        - 4
+        - 返回预测余位、记录余位与总容量
+        - return
+      - - 4
+        - 4
+        - 分列展示并标记越界
+        - self
 forest:
   label: 天眼卫林
   image: forest-upload.jpg
   action: 系统界面与推演
   demo: true
   text: 我带队完成了火情检测系统。用 YOLOv5 识别监测画面中的火焰，再单独建模风向与可燃物对蔓延的影响，用 MATLAB 推演火场边界。
+  routes:
+  - id: forest
+    label: 监测与预警
+    lead: 这条路线说明监测画面如何交给检测模型。蔓延推演另设起火点，两个场景的结果分开展示。
+    source: ''
+    steps:
+    - name: 选择来源
+      detail: 界面提供本地文件上传和摄像头启动两种入口。可在下方查看项目原始页面。
+    - name: 采集画面
+      detail: 项目材料展示了监测系统的输入界面。现有材料未给出传输编码、接口签名和逐帧抽样频率。
+    - name: 火焰识别
+      detail: 我参与整理近千张火焰图像并训练模型。项目答辩材料记录了 300 轮训练，缺少完整的原始评估日志。
+    - name: 定位线索
+      detail: 图像坐标只定位到相机画面内。要得到地理坐标还需相机标定和地形信息。
+    - name: 辅助复核
+      detail: 检测输出用于提醒人员复核。现有截图展示入口，未留存可重新验证的实时识别视频。
+    tradeoff: 检测与火场推演分开验证。没有从像素到地理坐标的可靠映射时，不把检测框自动当成推演起点。
+    proof: 校级项目已结项，保留上传页面与摄像头界面。
+  - id: forest-spread
+    label: 火势推演
+    lead: 从一个预设场景开始，沿网格推进火势，再观察不同条件下的空间分布。
+    source: ''
+    steps:
+    - name: 设置起火点
+      detail: 预设起火位置和场景。留存的两个例子分别使用枯枝落叶和云南松林地。
+    - name: 分解方向
+      detail: 项目以不同可燃物传播速率为基础，结合风向，区分不同方向的传播倾向。
+    - name: 构造转移
+      detail: 状态转移矩阵描述从当前状态转向下一状态的可能性。原材料不足以核实每个系数的具体取值。
+    - name: 迭代网格
+      detail: 查看不同迭代次数的模拟范围。51 次和 96 次结果来自不同条件，不能拼成一次连续演变。
+    - name: 讨论隔离带
+      detail: 项目讨论减缓与阻断传播的双层隔离带。未用真实火场边界验证选址效果。
+    tradeoff: 分开管理场景参数与迭代过程，便于在同样的起火点和步数下改变单一条件。现有图同时改变多个条件，只用于展示方法。
+    proof: 答辩稿保留两张 MATLAB 输出，分别为西风 51 次和东风 96 次。
+  technical:
+    title: 天眼卫林 · 两条独立研究路线
+    areas:
+    - 材料输入
+    - 研究方法
+    - 任务模块
+    - 留存结果
+    top:
+    - 火焰图像|约千张训练图片
+    - 监测画面|本地视频 / 摄像头
+    - 模拟场景|风向、可燃物与起火点
+    topLinks:
+    - 图像与标注
+    - 监测入口
+    - 场景参数
+    ports:
+    - 模型训练|整理火焰数据集
+    - 系统接入|Vue / Spring Boot
+    - 传播假设|按材料区分蔓延速率
+    modules:
+    - - 目标检测
+      - YOLOv5
+      - 训练准备|构建数据与运行环境
+      - 模型训练|项目材料记录 300 轮
+      - 模型部署|服务于监测任务
+    - - 监测系统
+      - 视频与摄像头
+      - 视频入口|选择本地文件
+      - 相机入口|启动与关闭监测
+      - 预警设计|复核画面中的火情
+    - - 火场推演
+      - 马尔可夫链
+      - 方向参数|区分各方向传播倾向
+      - 状态转移|构造状态转移矩阵
+      - 迭代计算|以起火点初始化网格
+    pipes:
+    - 提供模型
+    - 界面实拍
+    - MATLAB 输出
+    stores:
+    - 检测模型|图像坐标下的火焰线索
+    - 监测界面|上传页与摄像头页
+    - 火场分布图|两组场景 · 讨论隔离带布局
+    edges:
+    - - 1
+      - 0
+      - 火情识别
+    principle: 监测系统处理像素坐标，蔓延模型从独立设置的网格起点开始。项目材料没有给出像素到地理坐标的标定过程，图中不将两者直接相连。此图根据项目答辩材料复原。
+    focus: 分清图像识别和场景模拟的边界
+    source: ''
+  sequence:
+    label: 火势网格推演
+    why: 从给定起火点推演，避免把检测框直接当作林地坐标。两张输出的风向、可燃物和步数均不同，不能单独归因于风向。
+    actors:
+    - - 场景设定
+      - 起火点与林地
+    - - 方向传播模型
+      - 可燃物与风向
+    - - 状态转移矩阵
+      - 马尔可夫链
+    - - 火场网格
+      - MATLAB
+    - - 推演结果
+      - 空间分布图
+    phases:
+    - name: 设置初始条件
+      intent: 分别指定起火位置和林地的传播条件
+      messages:
+      - - 0
+        - 3
+        - 标记初始起火点
+        - call
+      - - 3
+        - 3
+        - 确定网格初态
+        - self
+      - - 0
+        - 1
+        - 指定可燃物与风向
+        - call
+    - name: 建立方向转移
+      intent: 将可燃物和风向差异写入状态转移规则
+      messages:
+      - - 1
+        - 1
+        - 按可燃物区分蔓延速率
+        - self
+      - - 1
+        - 1
+        - 结合风向分解传播倾向
+        - self
+      - - 1
+        - 2
+        - 给出各方向传播概率
+        - call
+      - - 2
+        - 2
+        - 构造状态转移矩阵
+        - self
+    - name: 逐步更新网格
+      intent: 用每一步的当前状态推演下一步火场范围
+      messages:
+      - - 3
+        - 2
+        - 按当前状态应用转移规则
+        - call
+      - - 2
+        - 3
+        - 给出下一状态的转移概率
+        - return
+      - - 3
+        - 3
+        - 更新网格与火场边界
+        - self
+      - - 3
+        - 3
+        - 迭代至设定步数
+        - self
+    - name: 查看独立场景
+      intent: 保留每幅输出对应的风向与迭代次数
+      messages:
+      - - 3
+        - 4
+        - 西风场景第51步分布
+        - call
+      - - 3
+        - 4
+        - 东风场景第96步分布
+        - call
+      - - 4
+        - 4
+        - 对照两种场景的边界
+        - self
 orders:
   label: 门店订单
   image: orders.png
   action: 接口实测
   demo: true
+  routes:
+  - id: orders
+    label: 下单与持久化
+    lead: 沿创建订单的 HTTP 请求，追踪顾客与门店的编号如何转换为实体关联，再把新订单编号返回调用方。
+    source: jiagou/blob/master/src/main/java/com/example/cxy/achitectureclass/service/OrderService.java
+    steps:
+    - name: 接收下单
+      detail: POST /order/create 的控制器接收顾客和门店编号。调用方只需要给出关联标识。
+    - name: 拆分参数
+      detail: createOrder 把参数传给数据访问层。门店、顾客各自的 DAO 负责提供对应类型的实体引用。
+    - name: 关联对象
+      detail: 取得引用不等于已验证关联对象确实存在。约束或访问可能在之后才暴露错误。
+    - name: 保存订单
+      detail: 订单实体关联顾客和门店后写入。后续按门店查单时可遍历关联订单，明细则由单独的服务查询。
+    - name: 返回订单号
+      detail: 后续确认、取消和支付用状态值区分。实测可以把已取消订单再次确认，说明服务还缺少前置状态约束。
+    tradeoff: HTTP 接口不负责持久化。订单状态规则应收口到服务层，避免多个控制器分别覆盖终态。支付操作只修改本地状态。
+    proof: Spring Boot 与 H2 实测 12 次请求，复现了取消后仍可确认的问题。
+  technical:
+    title: 门店订单 · 交易与查询
+    areas:
+    - 调用入口
+    - 控制器
+    - 业务与映射
+    - 持久化
+    top:
+    - 下单请求|顾客 ID · 门店 ID
+    - 订单操作|订单 ID · 目标操作
+    - 查单请求|门店或订单 ID
+    topLinks:
+    - POST /order/create
+    - 确认 / 取消 / 支付
+    - 按店或按单查询
+    ports:
+    - 订单创建入口|提取关联标识
+    - 状态操作入口|将操作交给订单服务
+    - 查询入口|选择门店订单或订单明细
+    modules:
+    - - 创建订单
+      - OrderService
+      - 解析输入|拆分两个关联标识
+      - 对象装配|引用顾客与门店实体
+      - 保存结果|返回订单编号
+    - - 生命周期
+      - OrderService
+      - 订单定位|按订单号取得引用
+      - 状态赋值|确认 1、取消 2、支付 3
+      - 缺口|没有校验前置状态
+    - - 明细映射
+      - LineItemService
+      - 门店订单|读取关联订单集合
+      - 订单明细|按订单号查询项目
+      - DTO 投影|仅填明细编号与数量
+    pipes:
+    - 实体引用
+    - 读写状态
+    - 按订单查询
+    stores:
+    - 顾客与门店 DAO|Spring Data JPA 实体引用
+    - OrderDao / Order|保存订单关联与当前状态
+    - 明细实体与 DTO|H2 本地验证 · MySQL 驱动
+    edges:
+    - - 0
+      - 1
+      - 保存实体
+    - - 2
+      - 0
+      - 门店关联
+    principle: 控制器只接收标识，服务负责关联和状态更新，仓储封装持久化。创建与状态变更仍在同一服务类中。取消后再次确认的实测结果表明，状态转换还缺少统一守卫。
+    focus: 把交易规则与数据读写分开
+    source: jiagou/blob/master/src/main/java/com/example/cxy/achitectureclass/service/OrderService.java
+  sequence:
+    label: 创建与状态覆盖
+    why: 创建时由服务层关联顾客和门店。后续更新只按订单号写状态，取消后仍能确认，支付标记也只保存在本地。
+    actors:
+    - - 请求方
+      - HTTP
+    - - 订单接口
+      - OrderController
+    - - 订单服务
+      - OrderService
+    - - 顾客与门店
+      - Spring Data JPA
+    - - 订单仓储
+      - OrderDao
+    phases:
+    - name: 接收订单
+      intent: 用两个编号关联已有顾客和门店
+      messages:
+      - - 0
+        - 1
+        - POST /order/create
+        - call
+      - - 1
+        - 2
+        - 传顾客和门店编号
+        - call
+      - - 2
+        - 3
+        - getReferenceById ×2
+        - call
+      - - 3
+        - 2
+        - 顾客与门店引用
+        - return
+    - name: 保存订单
+      intent: 数据库生成订单号供后续操作使用
+      messages:
+      - - 2
+        - 2
+        - 新建订单并关联双方
+        - self
+      - - 2
+        - 4
+        - save(order)
+        - call
+      - - 4
+        - 2
+        - 带编号的订单实体
+        - return
+      - - 2
+        - 1
+        - 返回已保存订单
+        - return
+      - - 1
+        - 0
+        - 200 与订单号
+        - return
+    - name: 取消订单
+      intent: 按订单号定位同一条记录并写入取消状态
+      messages:
+      - - 0
+        - 1
+        - 取消指定订单
+        - call
+      - - 1
+        - 2
+        - cancelOrder(id)
+        - call
+      - - 2
+        - 4
+        - 按编号取得订单引用
+        - call
+      - - 2
+        - 4
+        - 设为状态 2 后保存
+        - call
+    - name: 复现状态覆盖
+      intent: 确认已取消订单时暴露前置状态校验缺失
+      messages:
+      - - 0
+        - 1
+        - 再次确认同一订单
+        - call
+      - - 1
+        - 2
+        - confirmOrder(id)
+        - call
+      - - 2
+        - 4
+        - 未校验前态，状态 2 被 1 覆盖
+        - alt
 portfolio:
   label: 本站
   image: preview.png
   action: 站点架构
+  routes:
+  - id: portfolio
+    label: 异步提交记录
+    lead: 从打开提交面板到显示数据，浏览器按仓库隔离请求。切换项目时取消上一笔请求，防止旧结果覆盖新页面。
+    source: c1519278237.github.io/blob/main/assets/commits.js
+    steps:
+    - name: 选择项目
+      detail: 按钮只携带仓库名。运行时先检查仓库是否在站内名单里，再打开对话框，避免拼接任意请求地址。
+    - name: 读取会话缓存
+      detail: 按仓库读取 5 分钟有效的会话缓存。命中有效记录时可直接渲染，不再发起网络请求。
+    - name: 读取公开提交
+      detail: 只在缓存未命中时请求。AbortController 处理切换项目和超时，接口不可用时交由本地快照兜底。
+    - name: 校验与筛选
+      detail: 只有当前请求且对话框仍开启时才接受响应。筛选作者，提取提交编号、标题和日期，渲染层不用依赖完整的远端对象。
+    - name: 更新面板
+      detail: 正常结果按仓库写入浏览器缓存。限流、超时和无匹配结果都会切换到标记过的静态记录。
+    tradeoff: 静态页面可独立加载，GitHub 请求只在用户打开面板后发生。网络失败不会阻塞项目展示，快照明确标出来源。
+    proof: Chrome 验证项目切换、键盘焦点、实时响应及离线回退。
+  technical:
+    title: 本站 · 静态发布与浏览器增强
+    areas:
+    - 输入
+    - 运行边界
+    - 页面模块
+    - 资源与状态
+    top:
+    - 项目与文章|Markdown · YAML · Git
+    - 画布与交互控件|指针、键盘、触屏
+    - 访客操作|打开提交面板 / 搜索文章
+    topLinks:
+    - 推送主分支
+    - 浏览器事件
+    - 首次交互触发
+    ports:
+    - GitHub Pages · Jekyll|构建期生成静态文件
+    - 浏览器 · 可见性观察|检查视口与减少动画偏好
+    - Fetch · AbortController|独立请求 · 取消过期任务
+    modules:
+    - - 内容构建
+      - Liquid
+      - 文章与索引|全文检索和订阅源
+      - 项目页生成|模块清单与技术图
+      - 布局复用|导航、卡片与媒体
+    - - 实时交互
+      - JavaScript
+      - 曲线渲染|WebGL 2 与 GLSL
+      - 项目切换|键盘、拖动与滑动
+      - 回测图表|按场库切换数据
+    - - 按需取数
+      - commits.js / site.js
+      - 缓存读取|按仓库与时效区分
+      - 远端请求|校验作者和请求归属
+      - 失败回退|本地快照或标题检索
+    pipes:
+    - 构建产物
+    - 绘制与回退
+    - 读写与过期
+    stores:
+    - GitHub Pages · 静态文件|HTML / 搜索索引 / 媒体
+    - GPU / 本地资源|着色器与静态封面
+    - GitHub API / sessionStorage|提交快照与 5 分钟会话缓存
+    edges:
+    - - 1
+      - 0
+      - 读资源
+    - - 2
+      - 0
+      - 读索引
+    principle: 文章和索引随站点发布。GitHub 提交记录按需加载，失败时保留来源标记。画布暂停、全文搜索或远端接口失败都不阻止阅读静态正文。
+    focus: 让核心内容独立于异步增强
+    source: c1519278237.github.io/blob/main/assets/commits.js
+  sequence:
+    label: 提交记录加载
+    why: 按仓库缓存五分钟，切换时取消旧请求。超时或限流时展示注明来源的静态快照，用户可手动重试。
+    actors:
+    - - 提交面板
+      - dialog
+    - - 加载函数
+      - load
+    - - 会话缓存
+      - sessionStorage
+    - - 提交接口
+      - GitHub REST API
+    - - 列表渲染
+      - render
+    phases:
+    - name: 切换仓库
+      intent: 消除旧请求影响并优先复用近期结果
+      messages:
+      - - 0
+        - 1
+        - load(仓库名)
+        - call
+      - - 1
+        - 1
+        - 取消上次请求
+        - self
+      - - 1
+        - 2
+        - 按仓库名读缓存
+        - call
+      - - 2
+        - 1
+        - 返回缓存或空值
+        - return
+      - - 1
+        - 4
+        - 五分钟内命中则渲染并结束
+        - alt
+    - name: 请求提交
+      intent: 只处理当前窗口和当前请求的响应
+      messages:
+      - - 1
+        - 3
+        - 异步读取最近 30 条提交
+        - async
+      - - 3
+        - 1
+        - 返回提交记录 JSON
+        - return
+      - - 1
+        - 1
+        - 核对请求与窗口状态
+        - self
+      - - 1
+        - 1
+        - 按作者筛出前五条
+        - self
+    - name: 更新或回退
+      intent: 仅缓存有效结果并清楚区分快照来源
+      messages:
+      - - 1
+        - 4
+        - 展示规范化后的提交记录
+        - call
+      - - 1
+        - 2
+        - 写入时间戳与列表
+        - call
+      - - 1
+        - 4
+        - 超时、限流或无匹配则显示快照
+        - alt
+    - name: 手动重试
+      intent: 刷新时跳过缓存且避免重复发起请求
+      messages:
+      - - 0
+        - 1
+        - 空闲时点击刷新
+        - call
+      - - 1
+        - 1
+        - 跳过缓存读取
+        - self
+      - - 1
+        - 3
+        - 重新请求，八秒超时中止
+        - async
 drama:
   label: OpenDramaFlow
   image: drama-health.png
   video: true
   action: 查看接口响应
   demo: true
+  routes:
+  - id: drama
+    label: 健康接口测试
+    lead: 早期原型仅包含健康检查。下图按一次自动化测试的执行顺序展示实际覆盖范围。
+    source: OpenDramaFlow/blob/main/backend/tests/test_health.py
+    steps:
+    - name: 加载应用
+      detail: 测试从应用入口导入实例。进程内客户端能检查路由逻辑，无需额外启动外部服务器。
+    - name: 发送请求
+      detail: 发起无请求体的 GET 请求，用固定路径验证服务入口是否仍然匹配。
+    - name: 匹配路径
+      detail: 路由只处理健康路径。这个版本没有数据库、模型后端或制作任务队列。
+    - name: 序列化状态
+      detail: 框架把返回字典编码为 JSON。此处没有实际下游依赖探测，也不保存业务状态。
+    - name: 验证响应
+      detail: test_health_returns_ok 同时检查状态码和完整响应体。即使 HTTP 状态正常，字段发生变化也会触发测试失败。
+    tradeoff: 服务只定义了一个可测的 HTTP 契约。若后续接入模型和任务队列，需要另设就绪检查才能说明依赖可用。
+    proof: 本地 Swagger UI 实录展示 GET /health 的实际返回。
+  technical:
+    title: OpenDramaFlow · 最小可用后端
+    areas:
+    - 入口
+    - 工程边界
+    - 已实现范围
+    - 检查结果
+    top:
+    - 工程配置|pyproject.toml
+    - 服务访问|HTTP / Swagger UI
+    - 自动化测试|pytest
+    topLinks:
+    - 构建与校验
+    - ASGI 请求
+    - 进程内请求
+    ports:
+    - setuptools · Ruff|包路径与检查规则
+    - Uvicorn · FastAPI|应用入口与路由表
+    - TestClient|直接绑定应用实例
+    modules:
+    - - 项目定义
+      - Python 3.12+
+      - 依赖声明|列出后端运行依赖
+      - 代码规范|目标版本与行宽
+      - 用例发现|指定测试目录
+    - - 健康检查
+      - main.py
+      - 路径匹配|GET /health
+      - 异步函数|health() 不访问外部服务
+      - 响应编码|序列化固定状态
+    - - 接口契约
+      - test_health.py
+      - 构建客户端|导入同一应用
+      - 发起请求|检查路由连通
+      - 双重断言|状态码与响应体
+    pipes:
+    - 配置约束
+    - HTTP 响应
+    - 用例结果
+    stores:
+    - Python 后端包|测试和运行共用入口
+    - JSON · status = ok|不读写数据库或模型服务
+    - 通过或失败|不代表生成任务已可用
+    edges:
+    - - 2
+      - 1
+      - 校验响应
+    principle: 接口和测试共用一个应用入口。现阶段只验证 HTTP 契约，未实现剧本生成、模型调度或生产任务队列，因此图中只列工程配置、路由和测试。
+    focus: 只标出已实现的服务边界
+    source: OpenDramaFlow/blob/main/backend/tests/test_health.py
+  sequence:
+    label: 健康检查契约
+    why: 测试直接向应用发送请求，分别检查状态码和完整响应体。固定返回值仅说明路由可用，未探测数据库或模型服务。
+    actors:
+    - - 测试运行器
+      - pytest
+    - - 接口用例
+      - test_health.py
+    - - 测试客户端
+      - TestClient
+    - - 应用路由
+      - FastAPI
+    - - 处理函数
+      - health
+    phases:
+    - name: 构造请求
+      intent: 在测试进程内绑定应用并发起健康检查
+      messages:
+      - - 0
+        - 1
+        - 执行健康检查用例
+        - call
+      - - 1
+        - 2
+        - TestClient(app)
+        - call
+      - - 1
+        - 2
+        - get("/health")
+        - call
+    - name: 处理健康检查
+      intent: 验证异步路由能够返回约定的状态字段
+      messages:
+      - - 2
+        - 3
+        - GET /health
+        - call
+      - - 3
+        - 4
+        - await health()
+        - call
+      - - 4
+        - 3
+        - '{"status":"ok"}'
+        - return
+      - - 3
+        - 2
+        - 200 与 JSON
+        - return
+    - name: 断言响应
+      intent: 分别捕获状态码异常和响应字段变化
+      messages:
+      - - 2
+        - 1
+        - 返回响应对象
+        - return
+      - - 1
+        - 1
+        - 断言状态码为200
+        - self
+      - - 1
+        - 1
+        - 断言完整字典相等
+        - self
+      - - 1
+        - 0
+        - 报告用例结果
+        - return

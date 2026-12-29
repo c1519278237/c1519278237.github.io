@@ -17,6 +17,10 @@
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
   {% if page.layout == 'project' or page.url == '/projects/' %}
   <link rel="stylesheet" href="/assets/projects.css">
+  {% if page.layout == 'project' %}
+  <link rel="stylesheet" href="/assets/architecture.css">
+  <script src="/assets/architecture.js" defer></script>
+  {% endif %}
   {% if page.key == 'parking' or page.key == 'forest' %}<link rel="stylesheet" href="/assets/parking.css">{% endif %}
   {% if page.key == 'parking' %}<script src="/assets/parking.js" defer></script>{% endif %}
   <script src="/assets/projects.js" defer></script>
