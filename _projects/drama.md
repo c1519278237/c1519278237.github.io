@@ -2,7 +2,10 @@
 layout: project
 key: drama
 title: OpenDramaFlow · 本地短剧制作工作台
-description: 用本机语言模型起草文字分镜，逐镜调整画面、运镜、字幕和时长。项目保存在本地，可导出剧本、拍摄清单和无声短片。
+description: "短剧作者改动一个镜头的时长，后面的字幕和画面也要跟着调整。OpenDramaFlow 让分镜表和成片共用一条时间线，改动镜头后自动重算后续起点，再导出短片。"
+problem: "剪掉一个镜头的几秒钟，后面的字幕和画面就可能错位。创作者每改一次分镜，都要重新核对后续时间。"
+solution: "我让编辑、预览和导出共用同一条时间线。工作台按镜头时长计算起点，修改一镜后自动重排后续画面和字幕。"
+outcome: "用四幅原创画面导出一段 12 秒、288 帧的无声短片。本地模型另行生成文字分镜，画面由程序绘制。"
 role: 工作流设计与全栈开发
 group: Web 开发
 stack: ["Python 3.12+", "FastAPI", "Pydantic", "SQLite", "JavaScript", "CSS Grid", "Qwen2.5", "FFmpeg", "H.264", "pytest"]

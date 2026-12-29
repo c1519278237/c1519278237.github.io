@@ -24,6 +24,17 @@
 .trail {display:flex;gap:8px;flex-wrap:wrap}
 .project h1 {margin:13px 0 16px}
 .project header p {font-size:18px;max-width:43em}
+.case-summary {display:grid;gap:10px;margin:20px 0 24px;max-width:920px}
+.case-summary>div {display:grid;grid-template-columns:7em 1fr;align-items:baseline;gap:10px}
+.case-summary dt {font-size:15px;line-height:1.75;color:#2456be;font-weight:550}
+.case-summary dd {margin:0;line-height:1.78;color:#415571;font-size:16px}
+.case-summary>div:first-child dd {font-size:17px;color:#152b49}
+@media(max-width:650px) {
+  .case-summary {gap:14px;margin:17px 0 20px}
+  .case-summary>div {grid-template-columns:1fr;gap:2px}
+  .case-summary dd {font-size:15px}
+  .case-summary>div:first-child dd {font-size:16px}
+}
 .project .heading {margin-bottom:18px}
 .project h2 {font-size:26px}
 .project .prose,.project .end-links {max-width:770px;margin-inline:auto}

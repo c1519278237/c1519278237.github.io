@@ -2,7 +2,10 @@
 layout: project
 key: alove
 title: 归音 · 家庭 AI 助手
-description: 我为异地家庭开发了带授权校验的知识问答和语音交互。桌面窗口与浏览器共用一个本机服务，手机端可上传资料、拍图提问，回答下方能逐条核对检索到的原文。
+description: "聚餐时间和接送安排散落在多条家庭消息里，长辈要反复翻找才能确认谁来接、几点到。归音把家人上传的日程集中到知识库，长辈可以直接提问，再打开回答下的原文核对。"
+problem: "长辈想确认谁来接、几点到，要翻找家人分几次发来的安排。日程一旦改动，旧回答还可能指向已经变更的原文。"
+solution: "手机、桌面和网页共用家庭知识库。我先按授权筛选资料，再用关键词和向量检索日程。回看对话时，服务端复核权限和原文。"
+outcome: "本机模型从虚构日程中答对了聚餐时间、接送人和接送时间。撤销共享后，原回答保留，已撤权的资料无法再打开。"
 role: 全栈开发
 group: AI 应用
 stack: ["pywebview", "WebView2", "JavaScript", "Flutter", "Riverpod", "Dio", "Python 3.12+", "FastAPI", "Qwen2.5-7B-Instruct", "PyTorch", "Transformers", "DeepSeek", "混合检索 RAG", "SQLAlchemy 2", "SQLite / PostgreSQL", "asyncio", "Docker Compose"]

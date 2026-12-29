@@ -2,7 +2,10 @@
 layout: project
 key: ftof
 title: FtoF · 多模态模拟面试
-description: 为求职者提供多轮口语面试练习。我担任项目负责人，接入轮次管理、数字面试官和浏览器端面部动作分析，让反馈能区分回答内容与表达表现。
+description: "求职者用固定题库练习时，很难发现自己讲项目时漏掉了哪些技术细节。FtoF 根据岗位和上轮回答生成追问，分别反馈回答内容和表达表现。"
+problem: "求职者可以用题库练习项目介绍，但题库很难根据刚才的回答继续追问。技术选型的理由和验证方法，往往在练习中被略过。"
+solution: "我把岗位要求和本轮回答交给模型生成追问，保留每轮问答供复盘。视频模式把表达反馈和内容评分分开，面部跟踪不可靠时只评内容。"
+outcome: "本机文字面试中，候选人提到混合检索后，模型依次追问排序融合参数的设置和验证方法。三题结束后逐题给出建议。"
 role: 项目负责人 · 多轮面试、数字人与视觉分析
 group: AI 应用
 stack: ["Java 21", "Spring Boot 4", "Spring AI", "Node.js", "Qwen2.5-7B-Instruct", "React 18", "TypeScript", "WebSocket", "Qwen3 ASR / TTS", "Three.js", "MediaPipe", "PostgreSQL / pgvector", "Redis Streams", "MinIO", "Docker Compose"]

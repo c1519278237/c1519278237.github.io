@@ -2,7 +2,10 @@
 layout: project
 key: portfolio
 title: 交互式作品集与技术博客
-description: 将项目架构、开发记录和科研笔记放进同一个静态站点。浏览器按需加载文章索引和公开提交，在网络不稳定时保留可读内容。
+description: "面试官想核对一个项目时，往往要在简历、仓库和演示视频之间来回切换。我把实录、架构图和对应源码放在同一页，也支持按多项技术筛选项目。"
+problem: "面试官要核对一项技术经历，往往要在简历、仓库和视频之间反复切换。只看技术名称，也很难判断它解决了哪个具体问题。"
+solution: "我把实录、两张架构图和模块源码放在同一页。目录支持按多项技术筛选，提交面板按需读取对应仓库的记录。"
+outcome: "项目页支持键盘和触屏切换。切换仓库时取消旧请求，GitHub 接口不可用时显示标明来源的提交快照。"
 role: 页面设计与前端开发
 group: Web 开发
 stack: [Jekyll, Liquid, Markdown, YAML, HTML, CSS, JavaScript, WebGL 2, GLSL, Fetch API, AbortController, sessionStorage, GitHub Pages]

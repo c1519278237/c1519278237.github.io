@@ -6,7 +6,15 @@ layout: default
   <header class="project-head">
     <div class="trail"><a href="/projects/">全部项目</a> / <span>{{ page.role }}</span></div>
     <h1>{{ page.title | escape }}</h1>
+    {% if page.problem and page.solution %}
+    <dl class="case-summary">
+      <div><dt>要解决的问题</dt><dd>{{ page.problem | escape }}</dd></div>
+      <div><dt>我的做法</dt><dd>{{ page.solution | escape }}</dd></div>
+      {% if page.outcome %}<div><dt>验证结果</dt><dd>{{ page.outcome | escape }}</dd></div>{% endif %}
+    </dl>
+    {% else %}
     <p>{{ page.description | escape }}</p>
+    {% endif %}
     <div class="case-links">
       {% assign media = site.data.projects[page.key] %}{% if media.demo %}<a href="#demo">{{ media.action }}</a>{% endif %}
       <a href="#architecture">技术架构</a>
