@@ -1,83 +1,200 @@
 ftof:
-  - {module: '面试工作台', tech: 'React 18、TypeScript 5.6、Tailwind CSS 4、Axios', work: '在同一页面管理摄像头、麦克风和连接状态。普通 HTTP 接口复用 Axios 请求封装，实时音频另走 WebSocket。'}
-  - {module: '轮次与角色', tech: 'Java 21、Spring Boot 4.0.1', work: '按配置启用初筛、技术面、项目面和终面。切换阶段时更新面试官角色，消息保留所属轮次，便于复盘追问。'}
-  - {module: '问题生成', tech: 'Spring AI、DashScope、上下文组装', work: '将岗位技能、可用的简历文本与当前轮次要求写入系统提示词，另附历史问答和本轮回答，让下一次追问能接续候选人的经历。'}
-  - {module: '实时语音', tech: 'WebSocket、DashScope SDK 2.22.7、Qwen3 ASR / TTS Flash Realtime', work: '识别端接收 16 kHz PCM 音频，服务端按静音时间断句。合成端返回 24 kHz PCM，供浏览器播放提问。'}
-  - {module: '数字面试官', tech: 'Three.js、three-vrm 3、Web Audio API', work: '加载 VRM 人物，从播放波形计算均方根振幅，映射为张嘴幅度。说话与思考状态分别驱动人物动作。'}
-  - {module: '面部动作', tech: 'MediaPipe Face Landmarker、Blendshape', work: '在浏览器提取面部动作系数，统计嘴部运动、头部移动和有效跟踪比例。按会话上传累计摘要，供评审检查样本质量。'}
-  - {module: '实时评审', tech: 'CompletableFuture、Semaphore、置信度加权', work: '并行评审最近几轮问答，限制同时请求数。部分超时时只汇总有效评分，全部失败时保留可用的历史快照。'}
-  - {module: '会话存储', tech: 'Spring Data JPA、PostgreSQL 16、Redisson 4', work: '将会话、轮次和消息写入数据库，通过 Redisson 的 RBucket 将活跃会话缓存在 Redis 中。阶段切换时同步刷新缓存。'}
-  - {module: '后台任务', tech: 'Redis 7、Redis Streams、消费者组', work: '简历分析、知识库向量化和面试报告评估分别进入消息流，交给后台消费者处理。语音评估任务重试时携带会话编号和重试次数重新入队。'}
-  - {module: '原件与解析', tech: 'MinIO、AWS S3 SDK、Apache Tika 2.9', work: '通过 S3 接口把简历和知识库原件写到不同路径。Tika 识别文档类型并提取正文，让后续分析和检索可以直接使用文本。'}
-  - {module: '知识库问答', tech: 'Spring AI 2.0.0-M4、pgvector', work: '限定知识库范围，按相似度门槛和返回数量筛选片段，再把检索到的内容交给模型作为回答依据。'}
-  - {module: '构建与联调', tech: 'Gradle、Vite 5、Docker Compose', work: '用 Gradle 的 bootJar 打包后端，Vite 构建前端。Compose 配置将前后端与 PostgreSQL、Redis、MinIO 一起启动，方便本地联调。'}
-
+- module: 面试工作台
+  tech: React 18、TypeScript 5.6、Tailwind CSS 4、Axios
+  work: 在同一页面管理摄像头、麦克风和连接状态。普通 HTTP 接口复用 Axios 请求封装，实时音频另走 WebSocket。
+- module: 轮次与角色
+  tech: Java 21、Spring Boot 4.0.1
+  work: 按配置启用初筛、技术面、项目面和终面。切换阶段时更新面试官角色，消息保留所属轮次，便于复盘追问。
+- module: 问题生成
+  tech: Spring AI、DashScope、上下文组装
+  work: 将岗位技能、可用的简历文本与当前轮次要求写入系统提示词，另附历史问答和本轮回答，让下一次追问能接续候选人的经历。
+- module: 实时语音
+  tech: WebSocket、DashScope SDK 2.22.7、Qwen3 ASR / TTS Flash Realtime
+  work: 识别端接收 16 kHz PCM 音频，服务端按静音时间断句。合成端返回 24 kHz PCM，供浏览器播放提问。
+- module: 数字面试官
+  tech: Three.js、three-vrm 3、Web Audio API
+  work: 加载 VRM 人物，从播放波形计算均方根振幅，映射为张嘴幅度。说话与思考状态分别驱动人物动作。
+- module: 面部动作
+  tech: MediaPipe Face Landmarker、Blendshape
+  work: 在浏览器提取面部动作系数，统计嘴部运动、头部移动和有效跟踪比例。按会话上传累计摘要，供评审检查样本质量。
+- module: 实时评审
+  tech: CompletableFuture、Semaphore、置信度加权
+  work: 并行评审最近几轮问答，限制同时请求数。部分超时时只汇总有效评分，全部失败时保留可用的历史快照。
+- module: 会话存储
+  tech: Spring Data JPA、PostgreSQL 16、Redisson 4
+  work: 将会话、轮次和消息写入数据库，通过 Redisson 的 RBucket 将活跃会话缓存在 Redis 中。阶段切换时同步刷新缓存。
+- module: 后台任务
+  tech: Redis 7、Redis Streams、消费者组
+  work: 简历分析、知识库向量化和面试报告评估分别进入消息流，交给后台消费者处理。语音评估任务重试时携带会话编号和重试次数重新入队。
+- module: 原件与解析
+  tech: MinIO、AWS S3 SDK、Apache Tika 2.9
+  work: 通过 S3 接口把简历和知识库原件写到不同路径。Tika 识别文档类型并提取正文，让后续分析和检索可以直接使用文本。
+- module: 知识库问答
+  tech: Spring AI 2.0.0-M4、pgvector
+  work: 限定知识库范围，按相似度门槛和返回数量筛选片段，再把检索到的内容交给模型作为回答依据。
+- module: 构建与联调
+  tech: Gradle、Vite 5、Docker Compose
+  work: 用 Gradle 的 bootJar 打包后端，Vite 构建前端。Compose 配置将前后端与 PostgreSQL、Redis、MinIO 一起启动，方便本地联调。
+- module: 会话收尾
+  tech: React Hooks、Promise、Axios、JUnit 5
+  work: 串行上传累计摘要，退出时冻结快照。提交失败可保留原值重试，暂停或结束得到确认后才断开 WebSocket。
 alove:
-  - {module: '桌面启动', tech: 'Python、pywebview 6、WebView2', work: '先检查本机服务的健康状态和门户版本。桌面窗口无法打开时，尝试用默认浏览器访问同一页面。'}
-  - {module: '网页交互', tech: 'HTML、CSS、JavaScript、Fetch API', work: '通过同源接口操作个人资料和聊天记录。长辈模式保留在当前浏览器，历史对话按登录账号从服务端读取。'}
-  - {module: '会话与存储', tech: 'FastAPI、StaticFiles、SQLite、SQLAlchemy', work: '两个入口使用相同数据库路径，接口先校验会话归属再继续对话。管理接口支持本机数据库备份。'}
-  - {module: '网页朗读', tech: 'edge-tts、asyncio、Web Speech API', work: '服务端向语音服务请求音频并设置超时。在线生成失败时尝试设备端朗读，用户可以停止播放。'}
-  - {module: '家庭客户端', tech: 'Flutter、Dart 3、Riverpod 2、GoRouter、Dio 5', work: '管理登录状态和页面路由，连接家庭资料、授权与对话接口。提问时先上传图片，再随文字发送媒体编号。'}
-  - {module: '身份与授权', tech: 'Python 3.12+、FastAPI、PyJWT', work: '校验登录身份和家庭成员关系。长辈读取他人资料时，还要检查共享范围、授权对象、撤销状态与有效期。'}
-  - {module: '文档入库', tech: 'pypdf 6、python-docx 1、重叠分块', work: '提取 PDF 和 Word 正文，优先在句末或换行处分段。默认每段最多 700 字符，相邻段重叠 100 字符，保留跨句信息。'}
-  - {module: '向量索引', tech: '本地 n-gram 哈希向量、OpenAI 兼容嵌入接口', work: '将标题与片段一起编码，记录向量及模型名。离线时可用本地特征，切换嵌入模型后支持重建索引。'}
-  - {module: '家庭 RAG', tech: '余弦相似度、查询词覆盖率', work: '对可见分块按向量相似度 65%、词项覆盖率 35% 打分，再与已确认的个人记忆等来源合并排序，默认最多取四条证据。'}
-  - {module: '多模态对话', tech: 'DeepSeek、HTTPX、Chat Completions', work: '先检查输入风险，再用文字检索。生成时组合历史消息、资料片段和本轮图文，向手机返回回答及来源信息。'}
-  - {module: '语音交互', tech: 'speech_to_text、flutter_tts、百炼 Qwen 声线适配', work: '支持语音输入和设备朗读。声线样本单独授权，云端声线不可用时可切回手机系统朗读。'}
-  - {module: '关怀周报', tech: 'asyncio、SQLAlchemy、授权检查', work: '后台定期检查仍有摘要授权的长辈，跳过非活跃账号及最近六天已生成报告的账号。在线程中生成覆盖七天的摘要，避免阻塞异步事件循环。'}
-  - {module: '本地提醒', tech: 'flutter_local_notifications、timezone', work: '向设备申请通知权限，读取提醒规则并按时区安排本地通知。提醒由设备定时触发，无需长辈一直停留在应用页面。'}
-  - {module: '数据与迁移', tech: 'SQLAlchemy 2、SQLite / PostgreSQL、Alembic、Fernet', work: '本地可用 SQLite，也支持 PostgreSQL。迁移脚本管理表结构，文档正文与分块文本加密保存。'}
-  - {module: '服务部署方案', tech: 'Docker Compose、Caddy 2、Nginx、Uvicorn', work: '容器配置由 Caddy 分流请求，Nginx 提供 Flutter Web 静态文件。后端容器先执行数据库迁移，成功后再启动 Uvicorn。'}
-  - {module: '接口验证', tech: 'pytest 8、FastAPI TestClient', work: '通过上传和检索用例检查命中标题、得分与状态码，另测表达样本未获授权时的拒绝响应和声线服务回退。'}
-
+- module: 桌面启动
+  tech: Python、pywebview 6、WebView2
+  work: 先检查本机服务的健康状态和门户版本。桌面窗口无法打开时，尝试用默认浏览器访问同一页面。
+- module: 网页交互
+  tech: HTML、CSS、JavaScript、Fetch API
+  work: 通过同源接口操作个人资料和聊天记录。长辈模式保留在当前浏览器，历史对话按登录账号从服务端读取。
+- module: 会话与存储
+  tech: FastAPI、StaticFiles、SQLite、SQLAlchemy
+  work: 两个入口使用相同数据库路径，接口先校验会话归属再继续对话。管理接口支持本机数据库备份。
+- module: 网页朗读
+  tech: edge-tts、asyncio、Web Speech API
+  work: 服务端向语音服务请求音频并设置超时。在线生成失败时尝试设备端朗读，用户可以停止播放。
+- module: 家庭客户端
+  tech: Flutter、Dart 3、Riverpod 2、GoRouter、Dio 5
+  work: 管理登录状态和页面路由，连接家庭资料、授权与对话接口。提问时先上传图片，再随文字发送媒体编号。
+- module: 身份与授权
+  tech: Python 3.12+、FastAPI、PyJWT
+  work: 校验登录身份和家庭成员关系。长辈读取他人资料时，还要检查共享范围、授权对象、撤销状态与有效期。
+- module: 文档入库
+  tech: pypdf 6、python-docx 1、重叠分块
+  work: 提取 PDF 和 Word 正文，优先在句末或换行处分段。默认每段最多 700 字符，相邻段重叠 100 字符，保留跨句信息。
+- module: 向量索引
+  tech: 本地 n-gram 哈希向量、OpenAI 兼容嵌入接口
+  work: 将标题与片段一起编码，记录向量及模型名。离线时可用本地特征，切换嵌入模型后支持重建索引。
+- module: 家庭 RAG
+  tech: 余弦相似度、查询词覆盖率
+  work: 对可见分块按向量相似度 65%、词项覆盖率 35% 打分，再与已确认的个人记忆等来源合并排序，默认最多取四条证据。
+- module: 多模态对话
+  tech: DeepSeek、HTTPX、Chat Completions
+  work: 先检查输入风险，再用文字检索。生成时组合历史消息、资料片段和本轮图文，向手机返回回答及来源信息。
+- module: 语音交互
+  tech: speech_to_text、flutter_tts、百炼 Qwen 声线适配
+  work: 支持语音输入和设备朗读。声线样本单独授权，云端声线不可用时可切回手机系统朗读。
+- module: 资料回看
+  tech: SQLAlchemy、HMAC、Alembic
+  work: 随回答保存来源编号、类型和校验值。查看时重核授权与内容，排除过期记忆、已撤销或已变更的资料。旧消息不回填。
+- module: 关怀周报
+  tech: asyncio、SQLAlchemy、授权检查
+  work: 后台定期检查仍有摘要授权的长辈，跳过非活跃账号及最近六天已生成报告的账号。在线程中生成覆盖七天的摘要，避免阻塞异步事件循环。
+- module: 本地提醒
+  tech: flutter_local_notifications、timezone
+  work: 向设备申请通知权限，读取提醒规则并按时区安排本地通知。提醒由设备定时触发，无需长辈一直停留在应用页面。
+- module: 数据与迁移
+  tech: SQLAlchemy 2、SQLite / PostgreSQL、Alembic、Fernet
+  work: 本地可用 SQLite，也支持 PostgreSQL。迁移脚本管理表结构，文档正文与分块文本加密保存。
+- module: 服务部署方案
+  tech: Docker Compose、Caddy 2、Nginx、Uvicorn
+  work: 容器配置由 Caddy 分流请求，Nginx 提供 Flutter Web 静态文件。后端容器先执行数据库迁移，成功后再启动 Uvicorn。
+- module: 接口验证
+  tech: pytest 8、FastAPI TestClient
+  work: 通过上传和检索用例检查命中标题、得分与状态码，另测表达样本未获授权时的拒绝响应和声线服务回退。
 vision:
-  - {module: '文件上传', tech: 'Vue 3、Element Plus 2、FormData', work: '将图片和视频分开选择，用表单提交文件，让两类输入共用上传接口。'}
-  - {module: '推理接口', tech: 'Python、Flask、Flask-CORS', work: '检查文件是否存在、文件名是否为空以及扩展名是否允许。通过校验后调用检测程序，返回结果文件路径。'}
-  - {module: '目标检测', tech: 'Ultralytics YOLOv5', work: '对图片或视频帧定位猪只。MP4 处理结束后，服务端在运行检测程序的电脑上打开播放器。'}
-  - {module: '轨迹绘制', tech: 'OpenCV、检测框中心点距离关联', work: '独立脚本读取逐帧标签，按距离连接检测框中心。每条路径最多回看 15 段，只画短于 20 像素的线段。'}
-
+- module: 操作界面
+  tech: Vue 3、Vite、Element Plus、Axios
+  work: 查询本机模型配置，提交媒体与可选标签。当前标签页保存任务信息，刷新后可继续查看结果。
+- module: 任务接口
+  tech: Python、Flask、Werkzeug
+  work: 限制为本机使用，检查请求来源、上传体积及媒体类型。任务使用独立临时目录，失败时清理文件。
+- module: 检测与导入
+  tech: YOLOv5 ONNX、OpenCV DNN、ZIP
+  work: 本机模型逐帧推理，同类框执行非极大值抑制。导入已有标签时检查帧号和归一化坐标，缺号按空帧处理。
+- module: 轨迹关联
+  tech: 中心距离、同类一对一匹配
+  work: 按距离从小到大分配。最多容忍连续漏两帧，重接后清空尾迹。交叉时可能出现编号交换。
+- module: 回放与导出
+  tech: OpenCV、imageio-ffmpeg、H.264、HTTP Range
+  work: 叠加框和短轨迹，编码后校验帧数。网页可拖动进度、下载无声视频及逐帧标签，或删除结果。
 parking:
-  - {module: '司机端', tech: '微信小程序、JavaScript、WXML、WXSS、Vant Weapp', work: '收集目的地、到达时间和排序方式。列表页携带分页参数请求 /forecast/resultAndSort，附近车库使用单独的 /admin/parking/nearby 接口。'}
-  - {module: '管理端', tech: 'Vue 2.7、Vue Router、Vuex、Element UI、Axios、ECharts、Moment', work: '登录、注册和车库分页对接 Java 接口。车辆流水、反馈和首页图表使用前端示例数据。'}
-  - {module: '业务服务', tech: 'Java 17、Spring Boot 2.7、Spring MVC、RestTemplate', work: '按车库取数，把时间和计数序列封装为 multipart 请求，解析 Flask 返回的四列预测结果并回写。'}
-  - {module: '时序建模', tech: 'Python、Flask、pandas、NumPy、Prophet（原 fbprophet）', work: '按小时向前预测 720 步，返回时刻、点估计和区间上下界。回测在真实采样时刻单独计算。'}
-  - {module: '数据访问', tech: 'MySQL 8、MyBatis-Plus、XML Mapper、Druid、PageHelper', work: '按停车场地址筛选候选，再匹配到达时间前后各 30 分钟的记录。按请求规则在当前结果页内排序。'}
-  - {module: '数据复原', tech: 'CSV、SQL、时间留出法、平均绝对误差', work: '核对 UCI 伯明翰停车记录并计算可用车位。单独生成三个虚拟车库的历史记录，用于接口联调。'}
-
+- module: 司机端
+  tech: 微信小程序、JavaScript、WXML、WXSS、Vant Weapp
+  work: 收集目的地、到达时间和排序方式。列表页携带分页参数请求 /forecast/resultAndSort，附近车库使用单独的 /admin/parking/nearby 接口。
+- module: 管理端
+  tech: Vue 2.7、Vue Router、Vuex、Element UI、Axios、ECharts、Moment
+  work: 登录、注册和车库分页对接 Java 接口。车辆流水、反馈和首页图表使用前端示例数据。
+- module: 业务服务
+  tech: Java 17、Spring Boot 2.7、Spring MVC、RestTemplate
+  work: 按库读取历史，独立编码 CSV，通过 multipart 请求发送。校验所有车库的时间序列后再开启事务，避免部分写入。
+- module: 时序建模
+  tech: Python、Flask、pandas、NumPy、Prophet（原 fbprophet）
+  work: 按小时向前预测 720 步，返回时刻、点估计和区间上下界。回测在真实采样时刻单独计算。
+- module: 数据访问
+  tech: MySQL 8、MyBatis-Plus、XML Mapper、Druid、PageHelper
+  work: 以车库和预测时刻为唯一键插入或更新。到达查询先按地址和前后 30 分钟的窗口筛选，再排序、分页并返回总条数。
+- module: 数据复原
+  tech: CSV、SQL、时间留出法、平均绝对误差
+  work: 核对 UCI 伯明翰停车记录并计算可用车位。单独生成三个虚拟车库的历史记录，用于接口联调。
+- module: 接口验证
+  tech: H2、JUnit 5、pytest、Node.js
+  work: 实测两个批次并发重跑，逐条核对记录编号。另测区间宽度为零、错误时刻、分页顺序和小程序重试。
 forest:
-  - {module: '监测界面', tech: 'Vue、Spring Boot', work: '系统提供视频上传和摄像头两种输入入口。上传页选择本地视频，摄像头页提供启动与关闭控制。'}
-  - {module: '火焰检测', tech: '图像标注、YOLOv5、目标检测', work: '整理近千张火焰图像，完成训练环境搭建、300 轮训练与部署，提取画面中的火情线索。'}
-  - {module: '蔓延模型', tech: '马尔可夫链、状态转移矩阵', work: '结合可燃物类型与风向确定各方向传播概率，设置起火点，逐步更新网格状态。'}
-  - {module: '情景推演', tech: 'MATLAB、网格可视化', work: '在不同可燃物、风向和迭代次数下绘制火场范围，为讨论隔离带布局提供依据。'}
-
+- module: 监测界面
+  tech: Vue、Spring Boot
+  work: 系统提供视频上传和摄像头两种输入入口。上传页选择本地视频，摄像头页提供启动与关闭控制。
+- module: 火焰检测
+  tech: 图像标注、YOLOv5、目标检测
+  work: 整理近千张火焰图像，完成训练环境搭建、300 轮训练与部署，提取画面中的火情线索。
+- module: 蔓延模型
+  tech: 马尔可夫链、状态转移矩阵
+  work: 结合可燃物类型与风向确定各方向传播概率，设置起火点，逐步更新网格状态。
+- module: 情景推演
+  tech: MATLAB、网格可视化
+  work: 在不同可燃物、风向和迭代次数下绘制火场范围，为讨论隔离带布局提供依据。
+- module: 教学模型
+  tech: JavaScript、八邻域元胞自动机、确定性采样
+  work: 重新实现 90 × 68 的双网格。两侧共享起点、地形和随机数，单独改变右侧条带，比较同一步的边界。
+- module: 交互回放
+  tech: Canvas 2D、TypedArray、浏览器事件
+  work: 按步缓存状态，支持暂停、单步、倍速和回看。曲线展示累计过火格数，两侧同时显示正在燃烧的格数。
 orders:
-  - {module: '订单接口', tech: 'Java 11、Spring Boot 2.7.5、Spring MVC', work: '创建接口接收顾客和门店编号，保存后返回订单号。确认、取消和支付接口分别更新本地订单状态。'}
-  - {module: '业务服务', tech: 'Spring Service、实体关联', work: '沿用项目已有服务基类，关联顾客、门店与新订单。查单时先定位门店，再获取该门店的订单集合。'}
-  - {module: '数据访问', tech: 'Spring Data JPA、MySQL Connector/J', work: '复用通用数据访问层保存订单，按订单号查找明细，避免前端自行拼接多张业务表的数据。'}
-  - {module: '明细返回', tech: 'DTO 数据传输对象', work: '逐条填充明细编号和数量，继承的日期和删除标记等字段仍会以空值返回。'}
-  - {module: '接口联调', tech: '嵌入式 Tomcat、H2 内存数据库', work: '在独立的测试环境里创建两家门店的订单。核对按店查单、明细数量和取消后的状态变化。'}
-
+- module: 接口与错误
+  tech: Java 11、Spring Boot 2.7.5、Spring MVC
+  work: 保留课程下单请求和成功文本，支持可选商品列表。参数错误、实体缺失和状态冲突分别返回 400、404 和 409。
+- module: 业务事务
+  tech: Spring Service、@Transactional
+  work: 校验顾客、门店、商品归属和数量。订单与新明细在同一事务中保存。只允许软删除未支付订单。
+- module: 并发写入
+  tech: Spring Data JPA、@Modifying、条件 UPDATE
+  work: 按订单编号、原状态和删除标记更新，根据影响行数判断成功与否。支付、确认和取消均复用该操作。
+- module: 订单与明细
+  tech: EntityGraph、批量查询、DTO
+  work: 按门店读取订单及商品，按订单编号批量补齐旧明细。返回来源、数量和时间，新明细另含商品名称及当前标价。
+- module: 回归验证
+  tech: JUnit 5、内嵌 Tomcat、H2 内存库
+  work: 自动化测试覆盖非法输入、跨店商品、删除和支付竞争。独立启动打包后的服务，用 30 次 HTTP 请求复查状态和明细。
 drama:
-  - {module: '应用入口', tech: 'Python 3.12+、FastAPI、Uvicorn', work: '建立 ASGI 服务入口，提供异步 GET /health 路由，用固定 JSON 响应验证应用可访问。'}
-  - {module: '接口测试', tech: 'pytest 9、FastAPI TestClient', work: '向应用发起测试请求，分别断言 HTTP 200 和完整 JSON 内容，捕获状态码正确但字段变动的情况。'}
-  - {module: '工程配置', tech: 'setuptools、pyproject.toml、Ruff', work: '在项目配置中指定后端包路径、运行依赖和测试目录，并设置 Python 目标版本和代码行宽。'}
-
+- module: 工作台
+  tech: HTML、CSS Grid、JavaScript
+  work: 管理场景顺序、对白和角色小传，逐镜修改景别、时长和审阅状态。时间线随内容更新。
+- module: 项目接口
+  tech: Python 3.12、FastAPI、Pydantic
+  work: 校验原文和分镜文档。创建、读取与更新共用结构定义，拒绝空镜头、无效时长和未登记的角色。
+- module: 本地拆分
+  tech: Planner 接口、LinePlanner
+  work: 按行识别场景和对白，整理角色表，按文本长度估算对白时长。作者可保留原稿另建拆分版本。
+- module: 持久化
+  tech: SQLite、参数化 SQL
+  work: 按项目编号和版本号更新文档。写入过期版本时返回 HTTP 409，防止旧页面覆盖新稿。
+- module: 导出与验证
+  tech: CSV、TXT、pytest、TestClient
+  work: 按保存顺序导出剧本与分镜。14 项自动化测试覆盖版本冲突、重开项目、异常输入和导出内容等场景。
 portfolio:
-  - module: 内容构建
-    tech: Jekyll、Liquid、YAML、Markdown
-    work: 项目和文章分别维护，按模板输出详情页、目录、全文索引和 Atom 订阅。
-  - module: 前端布局
-    tech: HTML、CSS Grid、Flexbox、JavaScript
-    work: 适配宽窄屏，提供键盘切换、滚动进度、原生对话框和减少动态效果选项。
-  - module: 实时渲染
-    tech: WebGL 2、GLSL、Pointer Events
-    work: 绘制可拖动的立体曲线，画布离开视口时用 IntersectionObserver 暂停绘制。
-  - module: 异步数据
-    tech: Fetch API、GitHub REST API、AbortController
-    work: 按需读取全文索引和提交记录，切换仓库时终止旧请求，并核对响应归属。
-  - module: 缓存与回退
-    tech: sessionStorage、静态快照
-    work: 分仓库缓存最近的个人提交，接口不可用时标明状态并保留对应提交的直达链接。
-  - module: 发布与验证
-    tech: GitHub Pages、Playwright
-    work: 合并到主分支后自动构建。用浏览器检查不同宽度下的导航、交互和网络失败状态。
+- module: 内容构建
+  tech: Jekyll、Liquid、YAML、Markdown
+  work: 项目和文章分别维护，按模板输出详情页、目录、全文索引和 Atom 订阅。
+- module: 前端布局
+  tech: HTML、CSS Grid、Flexbox、JavaScript
+  work: 适配宽窄屏，提供键盘切换、滚动进度、原生对话框和减少动态效果选项。
+- module: 实时渲染
+  tech: WebGL 2、GLSL、Pointer Events
+  work: 绘制可拖动的立体曲线，画布离开视口时用 IntersectionObserver 暂停绘制。
+- module: 异步数据
+  tech: Fetch API、GitHub REST API、AbortController
+  work: 按需读取全文索引和提交记录，切换仓库时终止旧请求，并核对响应归属。
+- module: 缓存与回退
+  tech: sessionStorage、静态快照
+  work: 分仓库缓存最近的个人提交，接口不可用时标明状态并保留对应提交的直达链接。
+- module: 发布与验证
+  tech: GitHub Pages、Playwright
+  work: 合并到主分支后自动构建。用浏览器检查不同宽度下的导航、交互和网络失败状态。

@@ -12,7 +12,7 @@
       <article id="skill-services" data-topic="RAG 与后端">
         <h3>家庭问答中，哪些资料可以发给模型？</h3>
         <ul class="tools"><li>FastAPI</li><li>DeepSeek</li><li>混合检索</li><li>Spring Boot</li><li>JPA</li></ul>
-        <p>我在归音里先校验家庭成员身份、文档范围和长辈授权，再结合向量相似度与查询词覆盖率挑选证据。服务端返回来源和回答，手机端展示资料标题。另用 Java 开发了门店订单和明细查询接口。</p>
+        <p>归音先检查家庭关系和文档权限，再结合向量相似度与查询词覆盖率选取片段。重新打开历史消息时，服务会复核授权和原文。门店订单服务则把状态校验放进同一条数据库更新语句，避免并发重复支付。</p>
         <ol><li>文档分块</li><li>筛选权限</li><li>混合排序</li><li>返回来源</li></ol>
         <div><a href="/posts/family-rag/#rag-demo">试用检索示例</a><a href="/projects/alove/">归音架构</a><a href="/projects/orders/">订单接口</a></div>
       </article>
@@ -28,7 +28,7 @@
         <ul class="tools"><li>JavaScript</li><li>Fetch API</li><li>AbortController</li><li>WebGL 2</li><li>React</li></ul>
         <p>本站用 WebGL 2 绘制可拖动的首页动画。打开项目提交记录时，我先取消上一次请求，再查当前仓库的会话缓存。缓存超过五分钟就重新请求 GitHub，八秒还没返回则中止请求。</p>
         <ol><li>取消旧请求</li><li>查会话缓存</li><li>按需请求</li><li>更新列表</li></ol>
-        <div><a href="/projects/portfolio/">本站架构</a><a href="https://github.com/c1519278237/c1519278237.github.io/blob/main/assets/commits.js">异步请求源码</a><a href="https://github.com/c1519278237/c1519278237.github.io/blob/main/assets/field.js">动画源码</a></div>
+        <div><a href="/projects/portfolio/">本站架构</a><a href="/projects/drama/#demo">短剧分镜编辑器</a><a href="https://github.com/c1519278237/c1519278237.github.io/blob/main/assets/commits.js">异步请求源码</a><a href="https://github.com/c1519278237/c1519278237.github.io/blob/main/assets/field.js">动画源码</a></div>
       </article>
       <article id="skill-modeling" data-topic="算法建模与竞赛">
         <h3>预测出空车位后，怎么帮司机选停车场？</h3>
@@ -42,7 +42,7 @@
         <ul class="tools"><li>项目分工</li><li>数据集制作</li><li>YOLOv5</li><li>火势蔓延建模</li></ul>
         <p>在天眼卫林项目中，我作为负责人制定框架、安排分工并负责答辩，也参与数据集制作和检测模型部署。我们用马尔可夫链描述火势转移，把不同林地与风向下的推演交给 MATLAB 展示，讨论隔离带选址。</p>
         <ol><li>划分任务</li><li>制作数据集</li><li>检测火情</li><li>模拟蔓延</li></ol>
-        <div><a href="/projects/forest/">天眼卫林</a><a href="/projects/forest/#demo">火势推演图</a><a href="/#media">数字媒体作品</a></div>
+        <div><a href="/projects/forest/">天眼卫林</a><a href="/labs/forest/">试用双网格实验</a><a href="/#media">数字媒体作品</a></div>
       </article>
     </div>
   </div>

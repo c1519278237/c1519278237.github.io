@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="877" viewBox="0 0 1200 877" role="img" aria-labelledby="title desc">
-<title id="title">归音 · 家庭知识与对话  /  技术架构</title><desc id="desc">手机和桌面共用对话编排，桌面启动器不碰模型。家庭授权在检索阶段重新检查，撤销权限无需重做索引。向量模型若更换，历史分块需要重新编码。</desc>
+<title id="title">归音 · 家庭知识与对话  /  技术架构</title><desc id="desc">三端复用对话编排。检索时服务端先筛选，查看时再核对共享范围和片段内容。每条引用只保存来源编号、类型与校验值，避免在历史记录中复制原文。</desc>
 <style>text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}.pulse{animation:flow 1.6s linear infinite;stroke-dasharray:6 8}@keyframes flow{to{stroke-dashoffset:-28}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
 <rect x="0" y="0" width="1200" height="877" fill="#f6f9fe" stroke="none" rx="0" />
 <rect x="0" y="0" width="1200" height="68" fill="#112b50" stroke="none" rx="0" />
@@ -42,8 +42,8 @@
 <text x="185" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#2457cb">桌面会话</text>
 <text x="185" y="414" font-size="16" font-weight="550" text-anchor="start" fill="#405775">portal.py</text>
 <rect x="152" y="447" width="6" height="25" fill="#2457cb" stroke="none" rx="3" />
-<text x="171" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">会话恢复</text>
-<text x="346" y="466" font-size="15.67" font-weight="480" text-anchor="middle" fill="#405775">按 owner_user_id 过滤</text>
+<text x="171" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">历史会话</text>
+<text x="346" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">按账号取最近 20 条</text>
 <path d="M150 492h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="152" y="512" width="6" height="25" fill="#2457cb" stroke="none" rx="3" />
 <text x="171" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">本轮对话</text>
@@ -55,7 +55,7 @@
 <rect x="130" y="760" width="318" height="94" fill="#fff" stroke="#bdcde5" rx="10" />
 <path d="M3 6a9 4 0 1 0 18 0a9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6 M3 12a9 4 0 0 0 18 0" stroke="#2457cb" stroke-width="1.9" fill="none" transform="translate(148 777) scale(0.9)"/>
 <text x="299" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">SQLite · guiyin.db</text>
-<text x="289" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">本机账号、会话与消息</text>
+<text x="289" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">账号、消息与资料引用</text>
 <path d="M289 629V723" stroke="#8299b7" stroke-width="1.8" fill="none" />
 <path d="M289 629V718" stroke="#2457cb" stroke-width="2" fill="none" class="pulse"/>
 <rect x="178" y="714" width="222" height="30" fill="#e6edf9" stroke="none" rx="7" />
@@ -126,8 +126,8 @@
 <text x="1056" y="531" font-size="15.46" font-weight="480" text-anchor="middle" fill="#405775">合并历史与至多 4 条证据</text>
 <path d="M860 557h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="862" y="577" width="6" height="25" fill="#6542ad" stroke="none" rx="3" />
-<text x="881" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">模型适配</text>
-<text x="1056" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">回答审核 · 附带出处</text>
+<text x="881" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">资料回看</text>
+<text x="1056" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">复核授权与内容校验值</text>
 <rect x="840" y="760" width="318" height="94" fill="#fff" stroke="#bdcde5" rx="10" />
 <path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18" stroke="#6542ad" stroke-width="1.9" fill="none" transform="translate(858 777) scale(0.9)"/>
 <text x="1009" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">DeepSeek / 本地回退</text>

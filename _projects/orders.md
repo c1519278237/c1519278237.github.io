@@ -2,31 +2,35 @@
 layout: project
 key: orders
 title: 门店订单管理后端
-description: 基于已有 Java 工程新增门店、商品和订单模块，按顾客和门店创建订单，支持门店查单、明细查询与状态更新。
+description: 我在课程工程中开发门店订单模块，复现取消后仍能确认的问题，用条件更新保护订单状态，并发验证重复支付只能成功一次。
 role: 订单业务模块开发
 group: 服务端
-stack: ["Java 11", "Spring Boot 2.7.5", "Spring MVC", "Spring Data JPA", "MySQL Connector/J"]
-flow: ["提交订单", "关联顾客和门店", "保存订单", "返回订单号"]
+stack: ["Java 11", "Spring Boot 2.7.5", "Spring MVC", "Spring Data JPA", "条件更新", "H2", "JUnit 5"]
+flow: ["校验门店与商品", "保存订单和明细", "按原状态更新", "查单核对结果"]
 repo: https://github.com/c1519278237/jiagou
 order: 5
 ---
 
-## 我做的工作
+## 取消之后，为什么还能确认？
 
-我在已有的 Spring Boot 工程上沿用通用数据访问和服务基类，[新增门店、门店商品、订单和订单明细模块](https://github.com/c1519278237/jiagou/commit/f362fb2d20a030cad7b4869bddbed663face08fb)。顾客下单时需要指定门店，店员则从本店订单列表进入具体订单，查看每条明细的数量。
+我在 Spring Boot 课程工程上[新增门店、门店商品和订单模块](https://github.com/c1519278237/jiagou/commit/f362fb2d20a030cad7b4869bddbed663face08fb)。复查旧代码时，我用两个门店跑了 12 次 HTTP 请求。每次都返回 200，但同一笔订单却能从未支付变成已取消，再变成已确认、已支付。
 
-## 一笔订单如何写入
+原来的接口按订单号直接覆盖状态。即使先查出当前状态再判断，两个请求仍可能同时看到“已支付”，一个确认，另一个取消。要让结果唯一，判断和写入就得放进同一次数据库操作。
 
-[订单控制器](https://github.com/c1519278237/jiagou/blob/master/src/main/java/com/example/cxy/achitectureclass/controller/OrderController.java)用 `POST /order/create` 接收顾客和门店的 ID。[订单服务](https://github.com/c1519278237/jiagou/blob/master/src/main/java/com/example/cxy/achitectureclass/service/OrderService.java)分别取得两个实体的引用，关联到新订单并保存。控制器从保存结果中取出订单号，随成功消息返回。
+## 把业务规则写进更新条件
 
-## 订单查询和状态更新
+[订单服务](https://github.com/c1519278237/jiagou/blob/master/src/main/java/com/example/cxy/achitectureclass/service/OrderService.java)限定未支付订单可以支付或软删除，已支付订单可以确认或取消。确认和取消都是终态。支付与退款只在本地记账，未接入资金渠道。
 
-查单时，服务先按门店 ID 获取门店，再读取关联的订单集合。[明细服务](https://github.com/c1519278237/jiagou/blob/master/src/main/java/com/example/cxy/achitectureclass/service/LineItemService.java)按订单号查询，只填充明细 ID 和数量，继承的日期和删除标记等字段仍会以空值返回。
+以取消为例，[订单仓储](https://github.com/c1519278237/jiagou/blob/master/src/main/java/com/example/cxy/achitectureclass/dao/OrderDao.java)在同一条 UPDATE 中检查订单号、原状态 3 和未删除标记，匹配后写入 2。若影响行数为零，服务再区分订单缺失或已删除（404）与状态冲突（409）。
 
-确认、取消和支付接口分别把状态写为 1、2、3。支付操作只更新本地记录，未接入支付渠道。确认和取消也没有校验前置状态，仍需补充状态转换规则。
+## 下单和查单如何衔接
 
-## 取消后的订单还能确认吗？
+旧客户端仍可只传顾客和门店编号。提交商品时，服务逐项检查所属门店、上架状态和数量，再把订单与明细放在同一个事务中保存。跨店商品会使整笔下单失败。
 
-我用原业务代码、Spring Boot 内嵌 Tomcat 和临时 H2 数据库跑了 12 个 HTTP 请求。两家门店分别查到各自的订单，第一笔订单的两条预置明细分别返回数量 2 和 5。测试跳过了 Swagger 配置，没有连接线上数据库或支付渠道。
+门店列表与单笔明细共用[明细映射](https://github.com/c1519278237/jiagou/blob/master/src/main/java/com/example/cxy/achitectureclass/dto/LineItemInfo.java)。旧表只记录数量，没有商品关联，对应字段留空。新表能查到商品名称和当前标价，仍缺少下单时的成交价快照。
 
-12 次请求都返回 HTTP 200，但第一笔订单的状态依次为 0、2、1、3。取消之后再次确认仍然成功，说明现在的接口允许覆盖终态。下一步我会给更新操作增加前置状态条件，再用“取消后确认”和“重复确认”两条用例检查状态与返回结果。
+## 用并发请求复查终态
+
+修复后，我独立启动打包的服务，在 H2 内存库上发出 30 次 HTTP 请求。四次并发支付只有一次成功，另三次返回 409。确认与取消同时提交也只有一个成功。另一笔订单取消后再次确认返回 409，查单仍是已取消。
+
+[自动化测试](https://github.com/c1519278237/jiagou/blob/master/src/test/java/com/example/cxy/achitectureclass/OrderLifecycleTest.java)还覆盖支付和软删除竞争。按门店筛选只限制查询范围，课程工程尚未校验调用者的门店权限。

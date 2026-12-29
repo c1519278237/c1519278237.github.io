@@ -1,0 +1,79 @@
+.order-lab {
+  --order-mono: "Cascadia Code", Consolas, monospace;
+  margin-top: 20px;
+  border: 1px solid #d4dfef;
+  border-radius: 18px;
+  background: white;
+  padding: clamp(16px, 2.4vw, 32px);
+  box-shadow: 0 8px 32px #234a8c0a;
+}
+.order-pick {display:flex; flex-wrap:wrap; gap:6px; border-bottom:1px solid var(--line); padding-bottom:18px}
+.order-pick button {
+  border-radius:8px;
+  padding:8px clamp(10px, 1vw, 16px);
+  font:600 15px/1.6 var(--font);
+  color:#435a78;
+  transition: background .18s, color .18s;
+}
+.order-pick button:hover {background:var(--paper)}
+.order-pick button[aria-pressed=true] {background:var(--blue); color:white}
+.order-overview {margin:22px 0}
+.order-overview h3 {font:700 clamp(21px, 2vw, 27px)/1.45 var(--font); color:var(--ink)}
+.order-overview p {margin-top:6px; font-size:15px; color:var(--text)}
+.order-grid {display:grid; grid-template-columns:minmax(238px, 33%) minmax(0, 1fr); gap:24px}
+.order-steps {display:grid; align-content:start; gap:6px; counter-reset:step}
+.order-steps button {
+  display:flex; gap:12px; align-items:center;
+  border:1px solid transparent;
+  border-radius:10px;
+  font-size:15px;
+  padding:11px 14px;
+  text-align:left;
+  line-height:1.6;
+  counter-increment:step;
+  transition:color .2s, background .2s;
+}
+.order-steps button::before {content:counter(step,decimal-leading-zero); color:#697b97; font:14px var(--order-mono)}
+.order-steps button:hover {background:var(--paper)}
+.order-steps button[aria-pressed=true] {font-weight:650; color:#1648d1; background:#edf3ff; border-color:#bfd2ff}
+.order-steps button[aria-pressed=true]::before {color:inherit}
+.order-lab [data-ok] {margin-left:auto; font:600 14px/1.6 var(--order-mono); padding:1px 8px; border-radius:6px; color:#a04b0c; background:#fff0dd}
+.order-lab [data-ok=true] {color:#096a56; background:#def6ec}
+.order-detail {background:#f6f9ff; border:1px solid #dae4f5; border-radius:12px; min-width:0; align-self:stretch}
+.order-detail > div {display:flex; align-items:center; gap:8px; padding:16px 20px 10px; font-size:15px}
+.order-detail code {display:flex; align-items:baseline; gap:12px; background:none; padding:5px 20px 16px; overflow-wrap:anywhere; font:16px/1.6 var(--order-mono); color:#15346a}
+.order-detail code b {color:var(--blue); font-size:15px}
+.order-detail pre {
+  border-top:1px solid #dce5f3;
+  margin:0;
+  padding:15px 20px 22px;
+  color:#1c3556;
+  font:15px/1.75 var(--order-mono);
+  max-height:300px;
+  overflow:auto;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  scrollbar-color:#b8c9e2 transparent;
+}
+.order-detail pre span {display:block; font:600 14px/1.8 var(--font); color:#576d90; margin:14px 0 6px}
+.order-detail pre span:first-child {margin-top:0}
+@media (prefers-reduced-motion:no-preference) {
+  .order-enter pre,.order-enter code {animation:order-enter .23s ease-out}
+  @keyframes order-enter {from {opacity:.4; transform:translateY(4px)}}
+}
+@media (max-width:760px) {
+  .order-lab {padding:12px; border-radius:13px}
+  .order-grid {grid-template-columns:minmax(0,1fr); gap:14px}
+  .order-pick {gap:2px; padding-bottom:10px}
+  .order-pick button {font-size:14px; padding:10px 8px}
+  .order-overview {margin:14px 2px}
+  .order-overview p {font-size:14px}
+  .order-steps {gap:4px; grid-template-columns:repeat(auto-fit,minmax(min(142px,100%),1fr))}
+  .order-steps button {padding:9px 6px; background:#f7f9fd; gap:4px; font-size:14px}
+  .order-steps button::before {display:none}
+  .order-steps [data-ok] {font-size:12px; padding:2px 4px}
+  .order-detail > div {padding:12px; font-size:14px}
+  .order-detail > div span {font-size:13px; white-space:nowrap}
+  .order-detail code {padding:0 12px 12px; font-size:14px; gap:8px}
+  .order-detail pre {font-size:13px; padding:10px 12px}
+}

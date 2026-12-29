@@ -1,137 +1,437 @@
 [
   {
-    "request": "POST /order/create {\"customerId\":1,\"shopId\":1}",
+    "method": "POST",
+    "path": "/order/create",
+    "body": {
+      "customerId": 1,
+      "shopId": 1,
+      "items": [
+        {
+          "shopItemId": 1,
+          "quantity": 2
+        }
+      ]
+    },
     "status": 200,
     "response": "订单创建成功，订单ID: 1"
   },
   {
-    "request": "POST /order/create {\"customerId\":1,\"shopId\":2}",
+    "method": "POST",
+    "path": "/order/create",
+    "body": {
+      "customerId": 1,
+      "shopId": 2
+    },
     "status": 200,
     "response": "订单创建成功，订单ID: 2"
   },
   {
-    "request": "GET /order/shop/orders?shopId=1",
+    "method": "GET",
+    "path": "/order/shop/orders?shopId=1",
+    "body": null,
     "status": 200,
     "response": [
       {
         "id": 1,
-        "createTime": "2026-12-29T13:03:52.837+00:00",
-        "updateTime": "2026-12-29T13:03:52.837+00:00",
+        "shopId": 1,
+        "customerId": 1,
+        "state": 0,
+        "createTime": "2026-12-29T13:57:25.546+00:00",
+        "updateTime": "2026-12-29T13:57:25.546+00:00",
         "deletedTime": null,
         "isDeleted": 0,
-        "state": 0,
-        "orderDetails": []
+        "orderDetails": [
+          {
+            "source": "order_detail",
+            "id": 1,
+            "orderId": 1,
+            "itemId": 1,
+            "itemName": "东店示例商品",
+            "price": "12.50",
+            "quantity": 2,
+            "createTime": "2026-12-29T13:57:25.550+00:00",
+            "updateTime": "2026-12-29T13:57:25.550+00:00",
+            "deletedTime": null,
+            "isDeleted": 0,
+            "num": 2
+          }
+        ]
       }
     ]
   },
   {
-    "request": "GET /order/shop/orders?shopId=2",
+    "method": "POST",
+    "path": "/lineItem/getLineItemsInfoForOrder?orderId=1",
+    "body": null,
+    "status": 200,
+    "response": [
+      {
+        "source": "order_detail",
+        "id": 1,
+        "orderId": 1,
+        "itemId": 1,
+        "itemName": "东店示例商品",
+        "price": "12.50",
+        "quantity": 2,
+        "createTime": "2026-12-29T13:57:25.550+00:00",
+        "updateTime": "2026-12-29T13:57:25.550+00:00",
+        "deletedTime": null,
+        "isDeleted": 0,
+        "num": 2
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/order/shop/orders?shopId=2",
+    "body": null,
     "status": 200,
     "response": [
       {
         "id": 2,
-        "createTime": "2026-12-29T13:03:52.872+00:00",
-        "updateTime": "2026-12-29T13:03:52.872+00:00",
+        "shopId": 2,
+        "customerId": 1,
+        "state": 0,
+        "createTime": "2026-12-29T13:57:25.571+00:00",
+        "updateTime": "2026-12-29T13:57:25.571+00:00",
         "deletedTime": null,
         "isDeleted": 0,
-        "state": 0,
         "orderDetails": []
       }
     ]
   },
   {
-    "request": "POST /lineItem/getLineItemsInfoForOrder?orderId=1",
+    "method": "POST",
+    "path": "/order/confirmOrder?orderId=1",
+    "body": null,
+    "status": 409,
+    "response": {
+      "message": "当前订单状态不允许此操作",
+      "code": "CONFLICT"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/order/payorder?orderId=1",
+    "body": null,
+    "status": 200,
+    "response": true
+  },
+  {
+    "method": "POST",
+    "path": "/order/payorder?orderId=1",
+    "body": null,
+    "status": 409,
+    "response": {
+      "message": "当前订单状态不允许此操作",
+      "code": "CONFLICT"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/order/shop/orders?shopId=1",
+    "body": null,
     "status": 200,
     "response": [
       {
         "id": 1,
-        "createTime": null,
-        "updateTime": null,
+        "shopId": 1,
+        "customerId": 1,
+        "state": 3,
+        "createTime": "2026-12-29T13:57:25.546+00:00",
+        "updateTime": "2026-12-29T13:57:25.711+00:00",
         "deletedTime": null,
-        "isDeleted": null,
-        "quantity": 2
+        "isDeleted": 0,
+        "orderDetails": [
+          {
+            "source": "order_detail",
+            "id": 1,
+            "orderId": 1,
+            "itemId": 1,
+            "itemName": "东店示例商品",
+            "price": "12.50",
+            "quantity": 2,
+            "createTime": "2026-12-29T13:57:25.550+00:00",
+            "updateTime": "2026-12-29T13:57:25.550+00:00",
+            "deletedTime": null,
+            "isDeleted": 0,
+            "num": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/order/cancelOrder?orderId=1",
+    "body": null,
+    "status": 200,
+    "response": true
+  },
+  {
+    "method": "POST",
+    "path": "/order/confirmOrder?orderId=1",
+    "body": null,
+    "status": 409,
+    "response": {
+      "message": "当前订单状态不允许此操作",
+      "code": "CONFLICT"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/order/shop/orders?shopId=1",
+    "body": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "shopId": 1,
+        "customerId": 1,
+        "state": 2,
+        "createTime": "2026-12-29T13:57:25.546+00:00",
+        "updateTime": "2026-12-29T13:57:25.737+00:00",
+        "deletedTime": null,
+        "isDeleted": 0,
+        "orderDetails": [
+          {
+            "source": "order_detail",
+            "id": 1,
+            "orderId": 1,
+            "itemId": 1,
+            "itemName": "东店示例商品",
+            "price": "12.50",
+            "quantity": 2,
+            "createTime": "2026-12-29T13:57:25.550+00:00",
+            "updateTime": "2026-12-29T13:57:25.550+00:00",
+            "deletedTime": null,
+            "isDeleted": 0,
+            "num": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/order/payorder?orderId=2",
+    "body": null,
+    "status": 200,
+    "response": true
+  },
+  {
+    "method": "POST",
+    "path": "/order/confirmOrder?orderId=2",
+    "body": null,
+    "status": 200,
+    "response": true
+  },
+  {
+    "method": "POST",
+    "path": "/order/cancelOrder?orderId=2",
+    "body": null,
+    "status": 409,
+    "response": {
+      "message": "当前订单状态不允许此操作",
+      "code": "CONFLICT"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/order/shop/orders?shopId=2",
+    "body": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 2,
+        "shopId": 2,
+        "customerId": 1,
+        "state": 1,
+        "createTime": "2026-12-29T13:57:25.571+00:00",
+        "updateTime": "2026-12-29T13:57:25.766+00:00",
+        "deletedTime": null,
+        "isDeleted": 0,
+        "orderDetails": []
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/order/create",
+    "body": {
+      "customerId": 1,
+      "shopId": 1
+    },
+    "status": 200,
+    "response": "订单创建成功，订单ID: 3"
+  },
+  {
+    "method": "POST",
+    "path": "/order/deleteOrder?orderId=3",
+    "body": null,
+    "status": 200,
+    "response": true
+  },
+  {
+    "method": "POST",
+    "path": "/order/payorder?orderId=3",
+    "body": null,
+    "status": 404,
+    "response": {
+      "message": "订单不存在或已删除",
+      "code": "NOT_FOUND"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/order/create",
+    "body": {
+      "customerId": 1,
+      "shopId": 0
+    },
+    "status": 400,
+    "response": {
+      "message": "编号必须是正整数",
+      "code": "BAD_REQUEST"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/order/create",
+    "body": {
+      "customerId": 1,
+      "shopId": 2,
+      "items": [
+        {
+          "shopItemId": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    "status": 404,
+    "response": {
+      "message": "本店没有该商品",
+      "code": "NOT_FOUND"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/order/create",
+    "body": {
+      "customerId": 100000,
+      "shopId": 2
+    },
+    "status": 404,
+    "response": {
+      "message": "顾客不存在或已删除",
+      "code": "NOT_FOUND"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/order/create",
+    "body": {
+      "customerId": 1,
+      "shopId": 1
+    },
+    "status": 200,
+    "response": "订单创建成功，订单ID: 4"
+  },
+  {
+    "method": "POST",
+    "path": "/order/payorder?orderId=4",
+    "body": null,
+    "status": 200,
+    "response": true
+  },
+  {
+    "method": "POST",
+    "path": "/order/payorder?orderId=4",
+    "body": null,
+    "status": 409,
+    "response": {
+      "message": "当前订单状态不允许此操作",
+      "code": "CONFLICT"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/order/payorder?orderId=4",
+    "body": null,
+    "status": 409,
+    "response": {
+      "message": "当前订单状态不允许此操作",
+      "code": "CONFLICT"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/order/payorder?orderId=4",
+    "body": null,
+    "status": 409,
+    "response": {
+      "message": "当前订单状态不允许此操作",
+      "code": "CONFLICT"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/order/confirmOrder?orderId=4",
+    "body": null,
+    "status": 200,
+    "response": true
+  },
+  {
+    "method": "POST",
+    "path": "/order/cancelOrder?orderId=4",
+    "body": null,
+    "status": 409,
+    "response": {
+      "message": "当前订单状态不允许此操作",
+      "code": "CONFLICT"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/order/shop/orders?shopId=1",
+    "body": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "shopId": 1,
+        "customerId": 1,
+        "state": 2,
+        "createTime": "2026-12-29T13:57:25.546+00:00",
+        "updateTime": "2026-12-29T13:57:25.737+00:00",
+        "deletedTime": null,
+        "isDeleted": 0,
+        "orderDetails": [
+          {
+            "source": "order_detail",
+            "id": 1,
+            "orderId": 1,
+            "itemId": 1,
+            "itemName": "东店示例商品",
+            "price": "12.50",
+            "quantity": 2,
+            "createTime": "2026-12-29T13:57:25.550+00:00",
+            "updateTime": "2026-12-29T13:57:25.550+00:00",
+            "deletedTime": null,
+            "isDeleted": 0,
+            "num": 2
+          }
+        ]
       },
       {
-        "id": 2,
-        "createTime": null,
-        "updateTime": null,
-        "deletedTime": null,
-        "isDeleted": null,
-        "quantity": 5
-      }
-    ]
-  },
-  {
-    "request": "GET /order/cancelOrder?orderId=1",
-    "status": 200,
-    "response": true
-  },
-  {
-    "request": "GET /order/shop/orders?shopId=1",
-    "status": 200,
-    "response": [
-      {
-        "id": 1,
-        "createTime": "2026-12-29T13:03:52.837+00:00",
-        "updateTime": "2026-12-29T13:03:52.968+00:00",
-        "deletedTime": null,
-        "isDeleted": 0,
-        "state": 2,
-        "orderDetails": []
-      }
-    ]
-  },
-  {
-    "request": "GET /order/confirmOrder?orderId=1",
-    "status": 200,
-    "response": true
-  },
-  {
-    "request": "GET /order/shop/orders?shopId=1",
-    "status": 200,
-    "response": [
-      {
-        "id": 1,
-        "createTime": "2026-12-29T13:03:52.837+00:00",
-        "updateTime": "2026-12-29T13:03:52.986+00:00",
-        "deletedTime": null,
-        "isDeleted": 0,
+        "id": 4,
+        "shopId": 1,
+        "customerId": 1,
         "state": 1,
-        "orderDetails": []
-      }
-    ]
-  },
-  {
-    "request": "GET /order/payorder?orderId=1",
-    "status": 200,
-    "response": true
-  },
-  {
-    "request": "GET /order/shop/orders?shopId=1",
-    "status": 200,
-    "response": [
-      {
-        "id": 1,
-        "createTime": "2026-12-29T13:03:52.837+00:00",
-        "updateTime": "2026-12-29T13:03:52.996+00:00",
+        "createTime": "2026-12-29T13:57:25.835+00:00",
+        "updateTime": "2026-12-29T13:57:25.854+00:00",
         "deletedTime": null,
         "isDeleted": 0,
-        "state": 3,
-        "orderDetails": []
-      }
-    ]
-  },
-  {
-    "request": "GET /order/shop/orders?shopId=2",
-    "status": 200,
-    "response": [
-      {
-        "id": 2,
-        "createTime": "2026-12-29T13:03:52.872+00:00",
-        "updateTime": "2026-12-29T13:03:52.872+00:00",
-        "deletedTime": null,
-        "isDeleted": 0,
-        "state": 0,
         "orderDetails": []
       }
     ]

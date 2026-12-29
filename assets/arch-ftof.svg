@@ -88,8 +88,8 @@
 <text x="701" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">记录问答所在轮次</text>
 <path d="M505 557h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="507" y="577" width="6" height="25" fill="#006f68" stroke="none" rx="3" />
-<text x="526" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">结束会话</text>
-<text x="701" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">发送报告评估任务</text>
+<text x="526" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">会话收尾</text>
+<text x="701" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">先确认状态再断连</text>
 <rect x="485" y="760" width="318" height="94" fill="#fff" stroke="#bdcde5" rx="10" />
 <path d="M3 6a9 4 0 1 0 18 0a9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6 M3 12a9 4 0 0 0 18 0" stroke="#006f68" stroke-width="1.9" fill="none" transform="translate(503 777) scale(0.9)"/>
 <text x="654" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">PostgreSQL / Redis</text>
@@ -109,7 +109,7 @@
 <text x="1012" y="204" font-size="16" font-weight="580" text-anchor="start" fill="#6542ad">累计摘要</text>
 <rect x="840" y="223" width="318" height="83" fill="#f2eeff" stroke="#6542ad" rx="10" />
 <text x="999" y="257" font-size="20" font-weight="650" text-anchor="middle" fill="#6542ad">POST · expression-metrics</text>
-<text x="999" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">按会话串行上传 · 结束前刷新</text>
+<text x="999" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">串行保存 · 失败可重试</text>
 <path d="M999 307V357" stroke="#6542ad" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#6542ad" transform="translate(999 362) rotate(0)"/>
 <rect x="840" y="363" width="318" height="265" fill="#fff" stroke="#6542ad" rx="11" />

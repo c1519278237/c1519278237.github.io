@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="905" viewBox="0 0 1200 905" role="img" aria-labelledby="title desc">
-<title id="title">健康检查契约  /  实现架构</title><desc id="desc">测试直接向应用发送请求，分别检查状态码和完整响应体。固定返回值仅说明路由可用，未探测数据库或模型服务。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1202" viewBox="0 0 1200 1202" role="img" aria-labelledby="title desc">
+<title id="title">改稿与导出  /  实现架构</title><desc id="desc">保存时校验版本，导出前再核对一次，避免另一个窗口的修改被静默覆盖或混入下载文件。</desc>
 <style>text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}.pulse{animation:flow 1.6s linear infinite;stroke-dasharray:6 8}@keyframes flow{to{stroke-dashoffset:-28}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
-<rect x="0" y="0" width="1200" height="905" fill="#f6f9fe" stroke="none" rx="0" />
+<rect x="0" y="0" width="1200" height="1202" fill="#f6f9fe" stroke="none" rx="0" />
 <rect x="0" y="0" width="1200" height="68" fill="#112b50" stroke="none" rx="0" />
 <rect x="24" y="16" width="50" height="36" fill="#305584" stroke="none" rx="8" />
 <text x="49" y="41" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">02</text>
-<text x="94" y="44" font-size="26" font-weight="650" text-anchor="start" fill="#fff">健康检查契约  /  实现架构</text>
+<text x="94" y="44" font-size="26" font-weight="650" text-anchor="start" fill="#fff">改稿与导出  /  实现架构</text>
 <path d="M773 34h38" stroke="#aaccff" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#aaccff" transform="translate(813 34) rotate(-90)"/>
 <text x="851" y="41" font-size="17" font-weight="550" text-anchor="middle" fill="#fff">调用</text>
@@ -16,87 +16,120 @@
 <path d="M-5 -9L0 0 5 -9Z" fill="#ffd6a3" transform="translate(1094 34) rotate(-90)"/>
 <text x="1132" y="41" font-size="17" font-weight="550" text-anchor="middle" fill="#fff">分支</text>
 <rect x="26" y="86" width="212" height="75" fill="#ecf2ff" stroke="#c6d7e9" rx="10" />
-<text x="132" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#2457cb">测试运行器</text>
-<text x="132" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">pytest</text>
-<path d="M132 162V885" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
-<rect x="113" y="885" width="38" height="5" fill="#2457cb" stroke="none" rx="2" />
+<text x="132" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#2457cb">作者</text>
+<text x="132" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">浏览器</text>
+<path d="M132 162V1182" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="113" y="1182" width="38" height="5" fill="#2457cb" stroke="none" rx="2" />
 <rect x="260" y="86" width="212" height="75" fill="#e6f6f0" stroke="#c6d7e9" rx="10" />
-<text x="366" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#006f68">接口用例</text>
-<text x="366" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">test_health.py</text>
-<path d="M366 162V885" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
-<rect x="347" y="885" width="38" height="5" fill="#006f68" stroke="none" rx="2" />
+<text x="366" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#006f68">分镜编辑页</text>
+<text x="366" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">studio.js</text>
+<path d="M366 162V1182" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="347" y="1182" width="38" height="5" fill="#006f68" stroke="none" rx="2" />
 <rect x="494" y="86" width="212" height="75" fill="#f2eeff" stroke="#c6d7e9" rx="10" />
-<text x="600" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#6542ad">测试客户端</text>
-<text x="600" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">TestClient</text>
-<path d="M600 162V885" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
-<rect x="581" y="885" width="38" height="5" fill="#6542ad" stroke="none" rx="2" />
+<text x="600" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#6542ad">项目接口</text>
+<text x="600" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">FastAPI</text>
+<path d="M600 162V1182" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="581" y="1182" width="38" height="5" fill="#6542ad" stroke="none" rx="2" />
 <rect x="728" y="86" width="212" height="75" fill="#e6f6f0" stroke="#c6d7e9" rx="10" />
-<text x="834" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#006f68">应用路由</text>
-<text x="834" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">FastAPI</text>
-<path d="M834 162V885" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
-<rect x="815" y="885" width="38" height="5" fill="#006f68" stroke="none" rx="2" />
+<text x="834" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#006f68">文档存储</text>
+<text x="834" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">SQLiteStore</text>
+<path d="M834 162V1182" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="815" y="1182" width="38" height="5" fill="#006f68" stroke="none" rx="2" />
 <rect x="962" y="86" width="212" height="75" fill="#ecf2ff" stroke="#c6d7e9" rx="10" />
-<text x="1068" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#2457cb">处理函数</text>
-<text x="1068" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">health</text>
-<path d="M1068 162V885" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
-<rect x="1049" y="885" width="38" height="5" fill="#2457cb" stroke="none" rx="2" />
+<text x="1068" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#2457cb">文件转换</text>
+<text x="1068" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">storyboard</text>
+<path d="M1068 162V1182" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<rect x="1049" y="1182" width="38" height="5" fill="#2457cb" stroke="none" rx="2" />
 <rect x="18" y="174" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
 <rect x="27" y="179" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
 <text x="50" y="201" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">01</text>
-<text x="88" y="202" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">构造请求</text>
-<text x="1159" y="201" font-size="17" font-weight="540" text-anchor="end" fill="#405775">在测试进程内绑定应用并发起健康检查</text>
+<text x="88" y="202" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">提交改稿</text>
+<text x="1159" y="201" font-size="17" font-weight="540" text-anchor="end" fill="#405775">把当前分镜与读取时的版本一起提交</text>
 <path d="M132 258H360" stroke="#2457cb" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(366 258) rotate(-90)"/>
-<text x="249.0" y="247" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">执行健康检查用例</text>
+<text x="249.0" y="247" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">导出分镜表</text>
 <rect x="128.5" y="229" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
-<path d="M366 306H594" stroke="#2457cb" stroke-width="2" fill="none" />
-<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(600 306) rotate(-90)"/>
-<text x="483.0" y="295" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">TestClient(app)</text>
-<rect x="362.5" y="277" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
-<path d="M366 354H594" stroke="#2457cb" stroke-width="2" fill="none" />
-<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(600 354) rotate(-90)"/>
-<text x="483.0" y="343" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">get(&quot;/health&quot;)</text>
-<rect x="362.5" y="325" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<text x="60" y="300" font-size="16" font-weight="650" text-anchor="middle" fill="#6749b4">异步</text>
+<path d="M366 306H594" stroke="#6749b4" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#6749b4" transform="translate(600 306) rotate(-90)"/>
+<text x="483.0" y="295" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">提交整稿与版本号</text>
+<rect x="362.5" y="277" width="7" height="33" fill="#6749b4" stroke="none" rx="2" />
+<path d="M600 327h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(600 353) rotate(90)"/>
+<text x="638" y="346" font-size="17" font-weight="600" text-anchor="start" fill="#405775">校验角色和镜头</text>
+<rect x="596.5" y="325" width="7" height="33" fill="#405775" stroke="none" rx="2" />
 <rect x="18" y="375" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
 <rect x="27" y="380" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
 <text x="50" y="402" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">02</text>
-<text x="88" y="403" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">处理健康检查</text>
-<text x="1159" y="402" font-size="17" font-weight="540" text-anchor="end" fill="#405775">验证异步路由能够返回约定的状态字段</text>
+<text x="88" y="403" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">写入当前版本</text>
+<text x="1159" y="402" font-size="17" font-weight="540" text-anchor="end" fill="#405775">用同一条更新语句防止过期写入</text>
 <path d="M600 459H828" stroke="#2457cb" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(834 459) rotate(-90)"/>
-<text x="717.0" y="448" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">GET /health</text>
+<text x="717.0" y="448" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">save(uid,plan,v)</text>
 <rect x="596.5" y="430" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
-<path d="M834 507H1062" stroke="#2457cb" stroke-width="2" fill="none" />
-<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 507) rotate(-90)"/>
-<text x="951.0" y="496" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">await health()</text>
-<rect x="830.5" y="478" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
-<path d="M1068 555H840" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
-<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(834 555) rotate(90)"/>
-<text x="951.0" y="544" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">{&quot;status&quot;:&quot;ok&quot;}</text>
-<rect x="1064.5" y="526" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
-<path d="M834 603H606" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
-<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(600 603) rotate(90)"/>
-<text x="717.0" y="592" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">200 与 JSON</text>
-<rect x="830.5" y="574" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
-<rect x="18" y="624" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
-<rect x="27" y="629" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
-<text x="50" y="651" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">03</text>
-<text x="88" y="652" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">断言响应</text>
-<text x="1159" y="651" font-size="17" font-weight="540" text-anchor="end" fill="#405775">分别捕获状态码异常和响应字段变化</text>
-<path d="M600 708H372" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
-<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(366 708) rotate(90)"/>
-<text x="483.0" y="697" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">返回响应对象</text>
-<rect x="596.5" y="679" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
-<path d="M366 729h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
-<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(366 755) rotate(90)"/>
-<text x="404" y="748" font-size="17" font-weight="600" text-anchor="start" fill="#405775">断言状态码为200</text>
-<rect x="362.5" y="727" width="7" height="33" fill="#405775" stroke="none" rx="2" />
-<path d="M366 777h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
-<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(366 803) rotate(90)"/>
-<text x="404" y="796" font-size="17" font-weight="600" text-anchor="start" fill="#405775">断言完整字典相等</text>
-<rect x="362.5" y="775" width="7" height="33" fill="#405775" stroke="none" rx="2" />
-<path d="M366 852H138" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
-<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(132 852) rotate(90)"/>
-<text x="249.0" y="841" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">报告用例结果</text>
-<rect x="362.5" y="823" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<path d="M834 480h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(834 506) rotate(90)"/>
+<text x="872" y="499" font-size="17" font-weight="600" text-anchor="start" fill="#405775">匹配版本并加一</text>
+<rect x="830.5" y="478" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<rect x="22" y="521" width="1156" height="43" fill="#fff0df" stroke="none" rx="7" />
+<text x="60" y="549" font-size="16" font-weight="650" text-anchor="middle" fill="#a94a11">分支</text>
+<path d="M834 555H606" stroke="#a94a11" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#a94a11" transform="translate(600 555) rotate(90)"/>
+<text x="717.0" y="544" font-size="18" font-weight="540" text-anchor="middle" fill="#a94a11">版本不符抛出冲突</text>
+<rect x="830.5" y="526" width="7" height="33" fill="#a94a11" stroke="none" rx="2" />
+<rect x="22" y="569" width="1156" height="43" fill="#fff0df" stroke="none" rx="7" />
+<text x="60" y="597" font-size="16" font-weight="650" text-anchor="middle" fill="#a94a11">分支</text>
+<path d="M600 603H372" stroke="#a94a11" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#a94a11" transform="translate(366 603) rotate(90)"/>
+<text x="483.0" y="592" font-size="18" font-weight="540" text-anchor="middle" fill="#a94a11">冲突返回 409 并停止</text>
+<rect x="596.5" y="574" width="7" height="33" fill="#a94a11" stroke="none" rx="2" />
+<path d="M600 651H372" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(366 651) rotate(90)"/>
+<text x="483.0" y="640" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">成功返回新版文档</text>
+<rect x="596.5" y="622" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<rect x="18" y="672" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="677" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="699" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">03</text>
+<text x="88" y="700" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">按版本下载</text>
+<text x="1159" y="699" font-size="17" font-weight="540" text-anchor="end" fill="#405775">按作者确认的顺序逐镜计算起始时间</text>
+<text x="60" y="750" font-size="16" font-weight="650" text-anchor="middle" fill="#6749b4">异步</text>
+<path d="M366 756H594" stroke="#6749b4" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#6749b4" transform="translate(600 756) rotate(-90)"/>
+<text x="483.0" y="745" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">请求分镜表及版本</text>
+<rect x="362.5" y="727" width="7" height="33" fill="#6749b4" stroke="none" rx="2" />
+<path d="M600 804H828" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(834 804) rotate(-90)"/>
+<text x="717.0" y="793" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">get(uid)</text>
+<rect x="596.5" y="775" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M834 852H606" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(600 852) rotate(90)"/>
+<text x="717.0" y="841" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">当前文档和版本</text>
+<rect x="830.5" y="823" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<path d="M600 873h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(600 899) rotate(90)"/>
+<text x="638" y="892" font-size="17" font-weight="600" text-anchor="start" fill="#405775">核对导出版本</text>
+<rect x="596.5" y="871" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<path d="M600 948H1062" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 948) rotate(-90)"/>
+<rect x="629.0" y="915" width="410" height="28" fill="#f6f9fe" stroke="none" rx="5" />
+<text x="834.0" y="937" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">storyboard(plan)</text>
+<rect x="596.5" y="919" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<rect x="18" y="969" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="974" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="996" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">04</text>
+<text x="88" y="997" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">交付清单</text>
+<text x="1159" y="996" font-size="17" font-weight="540" text-anchor="end" fill="#405775">将已保存文档转换为可打开的分镜表</text>
+<path d="M1068 1053H606" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(600 1053) rotate(90)"/>
+<rect x="629.0" y="1020" width="410" height="28" fill="#f6f9fe" stroke="none" rx="5" />
+<text x="834.0" y="1042" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">带表头的 CSV 文本</text>
+<rect x="1064.5" y="1024" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<path d="M600 1101H372" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(366 1101) rotate(90)"/>
+<text x="483.0" y="1090" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">返回文件内容</text>
+<rect x="596.5" y="1072" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<path d="M366 1149H138" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(132 1149) rotate(90)"/>
+<text x="249.0" y="1138" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">下载分镜表</text>
+<rect x="362.5" y="1120" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
 </svg>

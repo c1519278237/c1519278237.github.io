@@ -38,6 +38,12 @@ date: 2026-12-29 21:08:00 +0800
 
 ![归音网页版重新打开测试会话](/assets/alove-history.png)
 
-本地后端的 18 项测试通过。其中[新增的三个测试](https://github.com/c1519278237/Alove/blob/446d3a5b417378e9c97ba7660fe668fafbafad77/services/api/tests/test_portal.py)覆盖管理员权限和密钥隐藏、重新建立客户端后的资料与会话恢复、首页资源和头像格式校验。测试还用另一个账号尝试继续第一位用户的会话，接口返回 404。
+桌面版首次接入时，本地后端的 18 项测试通过。其中[新增的三个测试](https://github.com/c1519278237/Alove/blob/446d3a5b417378e9c97ba7660fe668fafbafad77/services/api/tests/test_portal.py)覆盖管理员权限和密钥隐藏、重新建立客户端后的资料与会话恢复、首页资源和头像格式校验。测试还用另一个账号尝试继续第一位用户的会话，接口返回 404。
+
+## 回到历史对话，还能看到当时的资料吗？
+
+现在可以在网页上只读打开已结束的会话。新消息保存资料引用和校验值。每次点开，服务端都会重新检查访问权限和原片段。资料已撤回、内容已变或记忆已过期时，这条引用就不再显示。此前已发出的回答仍然保留。旧消息没有引用记录，系统也不会重新检索后补写。
+
+加入[历史引用测试](https://github.com/c1519278237/Alove/blob/main/services/api/tests/test_message_evidence.py)后，后端通过 21 项测试，Flutter 客户端通过 4 项测试。
 
 目前管理功能提供接口，图形界面仍在开发。在线模型和语音服务需要单独验证。可以按[本地运行说明](https://github.com/c1519278237/Alove/blob/446d3a5b417378e9c97ba7660fe668fafbafad77/docs/PORTAL.md)复现这次的两个入口。

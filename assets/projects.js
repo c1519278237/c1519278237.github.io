@@ -43,9 +43,9 @@
     filter();
   }
 
-  const video = document.querySelector('.capture video');
-  if (video && document.querySelector('.chapters')) {
-    const controls = document.querySelector('.chapters');
+  for (const controls of document.querySelectorAll('.capture .chapters')) {
+    const video = controls.closest('.capture').querySelector('video');
+    if (!video) continue;
     const chapters = Array.from(controls.querySelectorAll('button'));
     controls.hidden = false;
     for (const button of chapters) {

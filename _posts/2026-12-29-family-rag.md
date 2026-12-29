@@ -28,6 +28,8 @@ date: 2026-12-29 20:10:00 +0800
 
 [现有用例](https://github.com/c1519278237/Alove/blob/704683edce1ee7155d919b710462bbfadab546c4/services/api/tests/test_rag_voice_calls.py#L5-L31)检查了上传成功、首条标题和正分。即使分块没有生效，[整文回退](https://github.com/c1519278237/Alove/blob/704683edce1ee7155d919b710462bbfadab546c4/services/api/app/ai/retrieval.py#L137-L152)也可能让这些断言通过。尤其当所有分块都停用、父文档仍然活跃时，检索会重新读取整篇正文。
 
-我会补两组测试。第一组固定问题和日程，只改变授权状态，撤销或到期后检查所有返回证据，确保没有这份文档及其分块。第二组在分块有效时断言来源类型为 `knowledge_chunk`，再停用全部分块，单独验证整文回退。如果产品需要撤下整份资料，就应同时停用父文档。
+我又在[历史资料回看测试](https://github.com/c1519278237/Alove/blob/main/services/api/tests/test_message_evidence.py)中检查了撤回授权的情形。原消息检索到四条资料，后来一条改写、一条删除，重新打开只剩两条。撤回授权后，原消息的可查看资料减为零。这个检查验证了回看权限，已经发出的回答文字仍然存在。
+
+检索阶段还有一个值得单测的边界。分块有效时先断言来源类型为 `knowledge_chunk`，再停用全部分块，单独验证整文回退。如果产品需要撤下整份资料，就应同时停用父文档。
 
 [我的归音项目提交 · 704683e](https://github.com/c1519278237/Alove/commit/704683edce1ee7155d919b710462bbfadab546c4)

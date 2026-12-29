@@ -20,6 +20,10 @@
     <small>在本机运行新版 FastAPI 与网页，使用虚构账号和内置演示回复。未调用云端模型。</small>
     <a href="/assets/alove-history.png" data-shot>查看刷新后恢复的消息 ↗</a></div>
   </div>
+  <div class="capture">
+    <a data-shot href="/assets/alove-evidence.png"><img src="/assets/alove-evidence.png" width="1440" height="930" loading="lazy" alt="重新打开已结束会话，逐项查看家庭聚餐的四条检索资料"></a>
+    <div><h3>重新打开一段已结束的对话</h3><p>这轮对话检索到了四份聚餐安排。刷新网页后，从历史记录进入只读会话，仍能逐项核对时间、接送安排、饺子馅和饭后散步。</p><small>使用虚构家庭资料和本地演示模型。每次打开窗口都会重新检查权限，检索到的片段不一定都被回答采用。</small></div>
+  </div>
   <div class="heading"><h2>Flutter 客户端实录</h2><a href="/posts/family-rag/#rag-demo">试用检索示例 {% include icon.html name="arrow" %}</a></div>
   <div class="capture vertical">
     <video controls playsinline muted preload="none" poster="/assets/alove-knowledge.png" width="440" height="910" src="/assets/alove-knowledge.mp4" aria-label="切换到知识库，新增周六出行安排并回读记录"></video>
@@ -37,23 +41,24 @@
 </section>
 {% elsif page.key == 'vision' %}
 <section id="demo">
-  <div class="heading"><h2>轨迹算法回放</h2><a href="https://github.com/c1519278237/yolov5/blob/master/thetest.py">轨迹源码 {% include icon.html name="out" %}</a></div>
+  <div class="heading"><h2>轨迹回放实录</h2><a href="https://github.com/c1519278237/yolov5_frontend">Vue 前端源码 {% include icon.html name="out" %}</a></div>
   <div class="capture">
-    <video controls playsinline muted preload="none" poster="/assets/vision-track.png" width="960" height="540" src="/assets/vision-track.mp4" aria-label="三组模拟检测框的中心点关联回放，绿色线为原脚本输出"></video>
-    <div><h3>120 帧中心点关联</h3><p>把三组模拟检测框喂给原始轨迹脚本，用 OpenCV 绘制最近 15 段路径。观察三个目标靠近和分开时的连线。</p>
-    <small>模拟标签用于测试轨迹代码，没有使用实拍视频或运行 YOLO 检测。</small></div>
-  </div>
-  <div class="heading"><h2>视频检测前端</h2><a href="https://github.com/c1519278237/yolov5_frontend">前端源码 {% include icon.html name="out" %}</a></div>
-  <div class="capture">
-    <a data-shot href="/assets/vision-screen.png"><img src="/assets/vision-screen.png" width="1280" height="800" loading="lazy" alt="视频处理页已选中本地 MP4 文件，等待确认上传"></a>
-    <div><h3>上传前的状态</h3><p>在本地运行 Vue 客户端，切换到视频处理并选中测试文件。点击确认后才提交到 Flask 接口。</p><small>截图展示文件选择步骤。本次没有运行模型推理。</small></div>
+    <video controls playsinline muted preload="none" poster="/assets/vision-screen.png" width="1350" height="920" src="/assets/vision-vue.mp4" aria-label="Vue 前端上传模拟视频与逐帧标签，播放本机 Flask 服务生成的轨迹"></video>
+    <div><h3>从两份文件到三段轨迹</h3><p>导入一段 6 秒视频和逐帧标签，后端逐帧关联并合成可拖动的 MP4。前端读回 120 帧、360 个框、3 段轨迹。下载的标签包可再次导入。</p>
+    <small>这段录屏使用<a href="https://github.com/c1519278237/yolov5/blob/master/web/example.py">代码生成的模拟框</a>。实拍检测需要配套的 ONNX 权重，录屏不衡量识别精度。</small></div>
   </div>
 </section>
 {% elsif page.key == 'parking' %}
 {% include parking.html %}
 {% elsif page.key == 'forest' %}
 <section id="demo">
-  <h2>监测界面与火场推演</h2>
+  <div class="heading"><h2>相同风向下，隔离带会改变什么？</h2><a href="/labs/forest/">打开对照实验 {% include icon.html name="out" %}</a></div>
+  <div class="capture">
+    <a href="/labs/forest/"><img loading="lazy" src="/assets/forest-lab.png" width="1440" height="936" alt="并排观察相同初始场景里的两块林地，右侧加入隔离带"></a>
+    <div><h3>同时推演两片林地</h3><p>调整风向、地形和植被，两块网格共享起火位置和随机条件。右侧单独加入隔离带。暂停后逐步回看，比较累计过火格数和变化曲线。</p>
+    <small>按项目方法另写的教学模拟，采用示意参数。原答辩材料见下方。<a href="/labs/forest/">开始实验 →</a></small></div>
+  </div>
+  <h3 class="gallery-title">原项目监测界面与 MATLAB 推演</h3>
   <p class="caption">项目答辩时保存的两种监测入口，以及两次独立的 MATLAB 推演。点开图片可放大查看。</p>
   <div class="phones forest-gallery gallery-title">
     <a data-shot href="/assets/forest-upload.jpg"><img src="/assets/forest-upload.jpg" width="1244" height="643" loading="lazy" alt="天眼卫林视频文件上传页">视频上传入口</a>
@@ -64,18 +69,25 @@
 </section>
 {% elsif page.key == 'orders' %}
 <section id="demo">
-  <div class="heading"><h2>订单接口实测</h2><a href="/assets/orders-requests.json">查看 12 条请求与响应 {% include icon.html name="out" %}</a></div>
-  <div class="capture">
-    <a data-shot href="/assets/orders.png"><img width="1710" height="1074" loading="lazy" src="/assets/orders.png" alt="12 次真实订单接口调用摘要，状态从已取消回到已确认"></a>
-    <div><h3>为什么返回 200 仍有问题？</h3><p>取消之后继续调用确认接口，订单状态从 2 变回了 1。服务成功处理了请求，却没阻止已取消订单被再次确认。</p><small>原 Spring Boot 业务代码与临时 H2 内存库。图表从 HTTP 响应中摘录，支付接口只更新本地状态。</small></div>
+  <div class="heading"><h2>订单接口实测</h2><a href="/assets/orders-requests.json">30 条请求与响应 {% include icon.html name="out" %}</a></div>
+  <p class="caption">选择场景和请求，查看 Spring Boot 与 H2 的实测响应。测试使用合成顾客和门店数据，支付与退款只更新本地状态。</p>
+  <div class="order-lab" data-orders>
+    <div class="order-pick" aria-label="回放场景" role="group"></div>
+    <div class="order-overview"><h3></h3><p></p></div>
+    <div class="order-grid"><div class="order-steps" aria-label="实测请求" role="group"></div>
+      <div class="order-detail" aria-live="polite"><div><strong></strong><span></span></div><code></code><pre tabindex="0"></pre></div>
+    </div>
   </div>
+  <noscript>取消后再次确认收到 HTTP 409，再次查单仍为已取消。四次并发支付只有一次成功。</noscript>
 </section>
 {% elsif page.key == 'drama' %}
 <section id="demo">
-  <h2>接口调用实录</h2>
+  <div class="heading"><h2>分镜工作台实录</h2><a href="https://github.com/c1519278237/OpenDramaFlow/blob/main/backend/opendramaflow/planning.py">拆场与导出源码 {% include icon.html name="out" %}</a></div>
   <div class="capture">
-    <video controls playsinline muted preload="none" poster="/assets/drama-health.png" width="1112" height="920" src="/assets/drama.mp4" aria-label="使用 Swagger UI 请求健康检查，得到 HTTP 200 响应"></video>
-    <div><h3>GET /health</h3><p>在本地启动 FastAPI 服务，通过 Swagger UI 请求健康检查接口，收到 HTTP 200 和 <code>{"status":"ok"}</code>。</p><small>这一步验证了服务路由与返回格式。</small></div>
+    <video controls playsinline muted preload="none" poster="/assets/drama.png" width="1440" height="900" src="/assets/drama.mp4" aria-label="将潮汐邮局拆成三场戏，编辑角色和镜头，保存后重开并导出"></video>
+    <div><h3>《潮汐邮局》的 14 个镜头</h3><p>从故事原文提取场次和角色，逐镜设置景别、画面、秒数与审阅状态。保存到 SQLite 后刷新页面，核对修改，再导出剧本和分镜表。</p>
+    <div class="chapters" hidden><button data-time="0">00:00　原文拆场</button><button data-time="3.6">00:04　逐镜修订</button><button data-time="7.8">00:08　重开与导出</button></div>
+    <small>本机 FastAPI 实录。拆场使用确定性文本规则，导出 TXT 与 CSV。</small></div>
   </div>
 </section>
 {% endif %}

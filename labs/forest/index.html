@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>天眼卫林 · 森林火势蔓延对照实验</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./model.js"></script>
+<script defer src="./lab.js"></script>
+</head>
+<body>
+<header><div class="wrap head"><a href="/projects/forest/">← 返回天眼卫林</a><span>教学仿真　/　仅在浏览器运行</span></div></header>
+<main class="wrap">
+<div class="intro">
+  <div><h1>森林火势蔓延对照实验</h1>
+  <p>两侧使用相同的虚拟林地、起点和随机数。只改变右图的隔离带，观察火场边界何时出现差异。</p></div>
+  <button id="method">模型与限制　↗</button>
+</div>
+<div class="layout">
+<section class="controls card" aria-label="实验设置">
+ <div class="line"><h2>实验设置</h2><button id="defaults">恢复默认</button></div>
+ <fieldset><legend>风向 <small>箭头指向吹去的方向</small></legend>
+ <div id="wind" role="group" aria-label="风向">
+ <button data-wind="nw" aria-label="吹向西北">↖</button><button data-wind="n" aria-label="吹向北">↑</button><button data-wind="ne" aria-label="吹向东北">↗</button>
+ <button data-wind="w" aria-label="吹向西">←</button><button data-wind="none" aria-label="无风">无风</button><button data-wind="e" aria-label="吹向东">→</button>
+ <button data-wind="sw" aria-label="吹向西南">↙</button><button data-wind="s" aria-label="吹向南">↓</button><button data-wind="se" aria-label="吹向东南">↘</button>
+ </div>
+ </fieldset>
+ <label>地形<select id="terrain"><option value="ridge">起伏山脊</option><option value="flat">平地</option><option value="east">向东抬升</option><option value="north">向北抬升</option></select></label>
+ <label>植被<select id="fuel"><option value="mixed">混合林地</option><option value="light">稀疏植被</option><option value="dense">密集植被</option></select></label>
+ <label>右图隔离带<select id="barrier"><option value="double">双层 · 减缓与阻断</option><option value="single">单层 · 阻断带</option><option value="gap">单层 · 中部留口</option><option value="none">无 · 一致性检查</option></select></label>
+ <div class="line seedline"><label for="seed">随机种子</label><button id="random">换一组 ↻</button></div>
+ <input id="seed" type="number" min="1" max="999999" step="1" value="2718">
+ <small>修改参数后重新计算到当前步。同一组设置可以复现。</small>
+</section>
+<div class="results">
+ <section class="toolbar card" aria-label="回放控制">
+  <button id="play" class="primary">▶ 播放</button>
+  <button id="next">单步</button>
+  <button id="reset">回到起点</button>
+  <input id="step" aria-label="推演步数" type="range" value="30" min="0" max="72" step="1">
+  <output id="time" for="step"></output>
+  <select id="speed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+ </section>
+ <div class="maps">
+  <section class="map card"><div class="line"><h2><b>A</b> 基准林地</h2><span>无隔离带</span></div>
+   <canvas id="left" width="1080" height="816" aria-label="无隔离带模拟网格"></canvas>
+   <dl id="statsA"></dl>
+  </section>
+  <section class="map card"><div class="line"><h2><b>B</b> 对照林地</h2><span id="band"></span></div>
+   <canvas id="right" width="1080" height="816" aria-label="选定隔离带的模拟网格"></canvas>
+   <dl id="statsB"></dl>
+  </section>
+ </div>
+ <div class="legend" aria-label="地图图例"><span>林地</span><span>正在燃烧</span><span>已燃尽</span><span>减缓带</span><span>阻断带</span><span>起点</span></div>
+ <section class="chart card">
+  <div class="line"><h2>累计过火格数</h2><strong id="difference"></strong></div>
+  <div class="line note"><span><i>A 基准</i> <i>B 对照</i></span><small>横轴为推演步数，竖线标出当前进度</small></div>
+  <canvas id="chart" height="155" aria-label="两侧累计过火格数随步数的变化"></canvas>
+ </section>
+</div>
+</div>
+<p class="disclaimer"><strong>仅供教学。</strong>依据天眼卫林项目材料重新编写，使用合成地形和示意参数。未使用实测数据、原 MATLAB 程序或检测权重。格数和步数没有现实尺度，不可用于火情研判、现场处置或隔离带选址。</p>
+</main>
+<dialog id="details">
+ <div class="line"><h2>如何阅读这组对照</h2><button id="close" aria-label="关闭说明">×</button></div>
+ <h3>同一张网格，两种布局</h3>
+ <p>每侧 90 × 68 格，起点固定在西侧。颜色较亮的林地区域代表较高的虚拟地势，细线是示意等高线。植被改变每格的相对易燃程度。箭头表示风吹向的方向。</p>
+ <h3>每步如何更新</h3>
+ <p>一个燃烧格保持 3 步，随后燃尽。相邻八格的状态、风向、地势变化和植被共同决定未燃格进入燃烧状态的概率。随机数由种子、格号和步数共同决定，左右两侧在同一位置用同一个随机数。</p>
+ <p>右图黄色条带降低进入燃烧状态的概率，浅色条带不能燃烧。条带没有覆盖整个地图，边界可能从两端绕行。选择“无”可以验证两侧完全一致。</p>
+ <h3>如何读数</h3>
+ <p>累计过火格数包括燃烧和燃尽两种状态。占比使用全图 6120 格作分母，包含隔离带。差值为 A 减 B，仅描述当前模拟设置。曲线显示截至当前步的历史，固定横轴为 72 步。</p>
+ <p>本实验不处理飞火、灭火作业或现场天气。只使用教学规则和虚拟网格，没有实际防火指导意义。</p>
+</dialog>
+</body>
+</html>

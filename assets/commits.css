@@ -37,8 +37,13 @@
   background: #f4f7fc;
   border-radius: 50%;
 }
-.gh-switch { display: flex; gap: 4px; background: #f1f5fb; padding: 4px; border-radius: 12px; margin: 16px 0 4px; }
-.gh-dialog .gh-project { flex: 1; min-height: 40px; color: #44536d; border-radius: 9px; }
+.gh-switch { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4px; background: #f1f5fb; padding: 4px; border-radius: 12px; margin: 16px 0 4px; }
+.gh-dialog .gh-project { min-height: 40px; overflow-wrap: anywhere; color: #44536d; border-radius: 9px; }
+@media (max-width: 490px) {
+  .gh-switch { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .gh-dialog .gh-project { font-size: 13px; }
+  .gh-dialog .gh-status { overflow-wrap: anywhere; }
+}
 .gh-dialog .gh-project[aria-pressed=true] { background: white; color: #2454df; box-shadow: 0 1px 5px #101d371a; }
 .gh-bar, .gh-date { font-size: 13px; color: #526481; }
 .gh-dialog .gh-refresh { min-width: 44px; min-height: 44px; }

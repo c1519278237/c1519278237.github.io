@@ -8,7 +8,7 @@ group: Web 开发
 stack: [Jekyll, Liquid, Markdown, YAML, HTML, CSS, JavaScript, WebGL 2, GLSL, Fetch API, AbortController, sessionStorage, GitHub Pages]
 flow: [编写内容, 构建静态页面, 按需取数, 交互展示]
 repo: https://github.com/c1519278237/c1519278237.github.io
-order: 4
+order: 7
 ---
 ## 为什么把检索和提交记录分开
 

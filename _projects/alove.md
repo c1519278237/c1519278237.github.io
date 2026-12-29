@@ -2,11 +2,11 @@
 layout: project
 key: alove
 title: 归音 · 家庭 AI 助手
-description: 我为异地家庭开发了带授权校验的知识问答和语音交互。桌面窗口与浏览器共用一个本机服务，手机端可上传资料、拍图提问和收听回答。
+description: 我为异地家庭开发了带授权校验的知识问答和语音交互。桌面窗口与浏览器共用一个本机服务，手机端可上传资料、拍图提问，回答下方能逐条核对检索到的原文。
 role: 全栈开发
 group: AI 应用
 stack: ["pywebview", "WebView2", "JavaScript", "Flutter", "Riverpod", "Dio", "Python 3.12+", "FastAPI", "DeepSeek", "混合检索 RAG", "SQLAlchemy 2", "SQLite / PostgreSQL", "asyncio", "Docker Compose"]
-flow: [家人上传资料, 分块建立索引, 按授权检索, 回答并朗读]
+flow: [家人上传资料, 分块建立索引, 按授权检索, 回看原文]
 repo: https://github.com/c1519278237/Alove
 post: /posts/guiyin-portal/
 order: 1
@@ -34,10 +34,16 @@ order: 1
 
 这也暴露了一个具体问题。“谁来帮我拿”省略了“快递”，检索时又看不到照片，可能漏掉日程。我的下一步是对比这句问法和“周三谁帮我拿快递”，记录目标片段在两次检索中的排名。
 
-## 测试与可追溯性
+## 第四条资料也能打开吗
 
-[接口测试](https://github.com/c1519278237/Alove/blob/704683edce1ee7155d919b710462bbfadab546c4/services/api/tests/test_rag_voice_calls.py#L5-L115)覆盖日程上传与搜索、表达样本授权和声线服务回退。搜索用例检查首条标题与分数，回答是否忠于原文还需要单独验证。
+一次提问默认最多检索四条资料。早期手机只显示前三个标题，如果关于“女儿代取”的安排排在第四，长辈就没法核对。我给[手机对话](https://github.com/c1519278237/Alove/blob/main/apps/mobile/lib/features/conversation/evidence_sheet.dart)和[网页、桌面窗口](https://github.com/c1519278237/Alove/blob/main/apps/portal/app.js)加了「查看检索资料」。同一账号在网页里打开最近的历史对话，也能回看手机上已结束的会话。
 
-服务默认最多取四条证据，[手机端](https://github.com/c1519278237/Alove/blob/704683edce1ee7155d919b710462bbfadab546c4/apps/mobile/lib/features/conversation/conversation_screen.dart#L370-L381)显示总数和前三个标题。如果支撑“女儿代取”的恰好是第四条，长辈就看不到它。我会优先补上全部来源的展开入口和原文片段，方便逐条核对。
+如果女儿改了安排，今天的文字不该出现在昨天的回答下面。我让[会话服务](https://github.com/c1519278237/Alove/blob/main/services/api/app/routers/conversations.py)只保存资料类型、编号和校验值。每次点开，服务都要[重新检查](https://github.com/c1519278237/Alove/blob/main/services/api/app/ai/retrieval.py)家庭关系、资料可见范围、授权和原片段。内容变了、授权撤回了或个人记忆过期了，这一条就不再显示。已经发送的回答仍然保留。
+
+## 如何验证
+
+[回归测试](https://github.com/c1519278237/Alove/blob/main/services/api/tests/test_message_evidence.py)先让长辈检索到四条资料，结束对话后重新打开，再修改一条、删除一条，确认只剩原来的后两条。撤销授权后，能查看的条目降为零。同一家庭的另一位成员也不能用消息编号读取这份记录。
+
+本次在隔离的 SQLite 和演示模型下跑通 21 项后端测试、4 项 Flutter 测试。检索记录说明系统当时取回了哪些资料。要判断回答有没有忠实复述原文，还需单独对照核验。旧版消息没有保存引用，升级后也不会用新资料补写来源。
 
 技术依据　[客户端依赖](https://github.com/c1519278237/Alove/blob/704683edce1ee7155d919b710462bbfadab546c4/apps/mobile/pubspec.yaml) · [后端依赖](https://github.com/c1519278237/Alove/blob/704683edce1ee7155d919b710462bbfadab546c4/services/api/pyproject.toml) · [周报调度](https://github.com/c1519278237/Alove/blob/704683edce1ee7155d919b710462bbfadab546c4/services/api/app/jobs.py)

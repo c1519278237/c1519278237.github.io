@@ -1,26 +1,30 @@
 ---
 layout: project
 key: drama
-title: OpenDramaFlow 早期后端
-description: 为 AI 短剧工作流搭建最小 FastAPI 服务，用健康检查和自动化测试验证请求路由、响应状态与 JSON 内容。
-role: 后端原型与接口测试
-group: 原型
-stack: ["Python 3.12+", "FastAPI", "Uvicorn", "TestClient", "pytest 9", "Ruff"]
-flow: ["发起请求", "匹配路由", "返回状态", "校验响应"]
+title: OpenDramaFlow · 本地短剧策划工作台
+description: 输入原创故事，按场景和对白拆出文字分镜。作者可以调整人物、镜头顺序和时长，逐镜审阅后导出剧本与拍摄清单。
+role: 工作流设计与全栈开发
+group: Web 开发
+stack: ["Python 3.12+", "FastAPI", "Pydantic", "SQLite", "JavaScript", "CSS Grid", "pytest"]
+flow: ["拆分故事", "编辑分镜", "保存版本", "导出剧本"]
 repo: https://github.com/c1519278237/OpenDramaFlow
-order: 8
+order: 4
 ---
 
-## 我做的工作
+## 从《潮汐邮局》的一句对白开始
 
-OpenDramaFlow 的长期目标是支持 AI 短剧制作。我从最小后端开始，配置 Python 项目、实现健康检查，并为第一个接口写了自动化测试。
+“今天是最后一班邮船了。”同一句话，可以拍林岚的近景，也可以拍她按住被风掀起的邮戳簿。工作台先把对白拆成一镜，作者再决定拍什么、说多久，以及这一镜是否定稿。
 
-## 请求如何处理
+我把原先只有健康检查的 FastAPI 服务扩展成一个本地策划工具。打开[项目说明](https://github.com/c1519278237/OpenDramaFlow#readme)按步骤启动服务，选择“试用原创示例”，就能编辑这部三场、十四镜的短剧。
 
-[应用入口](https://github.com/c1519278237/OpenDramaFlow/blob/main/backend/opendramaflow/main.py)创建 FastAPI 实例，将 `GET /health` 绑定到异步函数。函数直接返回 `{"status": "ok"}`。这个响应能说明应用可以接收请求，但没有检查数据库或模型服务。
+## 原稿与分镜分开保存
 
-## 如何验证
+[拆分器](https://github.com/c1519278237/OpenDramaFlow/blob/main/backend/opendramaflow/planning.py)把以 `#` 开头的行当作场景标题，从“角色名：对白”收集人物，其他内容行默认作为画面动作。对白按每秒四字估算时长。这个规则可以在本机重复运行，遇到“时间：清晨”这样的说明也会误认角色，需要人工校订。
 
-[接口测试](https://github.com/c1519278237/OpenDramaFlow/blob/main/backend/tests/test_health.py)使用 TestClient 向应用发送请求，分别断言 HTTP 状态码为 200、解析后的 JSON 与预期完全一致。这样，即使接口仍返回 200，字段名发生变化也会触发测试失败。
+[编辑页](https://github.com/c1519278237/OpenDramaFlow/blob/main/backend/opendramaflow/static/studio.js)支持改名、复制镜头、调整顺序和切换审阅状态。改动一镜的时长，后续镜头的起始秒跟着更新。修改原文时可以保留人工调整过的分镜，也可以另建项目重新拆分。
 
-[进度记录](https://github.com/c1519278237/OpenDramaFlow/blob/main/PROJECT_STATUS.md)列出的下一步是用内存存储实现项目创建与查询。当前原型尚未接入剧本生成或视频制作。
+## 怎样避免两次修改互相覆盖
+
+[SQLite 存储层](https://github.com/c1519278237/OpenDramaFlow/blob/main/backend/opendramaflow/store.py)用项目编号和版本号共同限定更新。两个窗口打开同一版时，第一个窗口保存成功，第二个窗口再保存会收到 HTTP 409。数据库只保留当前文档，旧版冲突需要手工合并。
+
+[自动化测试](https://github.com/c1519278237/OpenDramaFlow/blob/main/backend/tests/test_studio.py)覆盖重新打开数据库、无效输入、版本冲突和导出内容等场景。浏览器实测中，我为林岚补写动作，保存并刷新，再分别下载 TXT 和 CSV，确认两个文件都保留了这次修改。当前实现止于文字分镜，未调用生成模型或合成视频。

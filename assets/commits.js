@@ -3,23 +3,47 @@
   if (!triggers.length) return;
 
   const owner = 'c1519278237';
+  const branches = new Map([
+    ['Alove', 'main'], ['qyqx', 'main'], ['FtoF', 'main'],
+    ['jiagou', 'master'], ['OpenDramaFlow', 'main'], ['yolov5', 'master']
+  ]);
   const snapshots = {
     Alove: [
+      ['20582c96c28260b7af562461c694ddb4d5e74712', '2026-12-29T22:08:44+08:00', 'Recheck family permissions when reviewing retrieved excerpts across clients'],
       ['446d3a5b417378e9c97ba7660fe668fafbafad77', '2026-12-29T13:07:49Z', 'Sync Guiyin desktop and web portal with local launcher, shared chat history and API tests'],
       ['704683edce1ee7155d919b710462bbfadab546c4', '2026-09-01T20:39:29+08:00', 'feat: complete RAG voice cloning and quick family calls'],
       ['9cb5901cf3b1b5478eccb33cb7ed346fea7a29e7', '2026-09-01T17:18:45+08:00', 'feat: enable DeepSeek vision conversations']
     ],
     qyqx: [
+      ['e0203c848a152e40813c86bfe9f23ab30f0e6f81', '2026-12-29T22:13:48+08:00', 'Show predicted availability, remove probability claims and link both system diagrams'],
+      ['eac2818927810e8955e24ad7930212d6847b7cfc', '2026-12-29T22:10:41+08:00', 'Document isolated requests, transactional replay and ordered recommendation results'],
+      ['7f7a6eb4ad5a374c3d327d817e11c22361127d27', '2026-12-29T22:08:08+08:00', 'Check for duplicate prediction pairs before upgrading existing demo tables'],
+      ['dba6a3d30f9988d9f650cfa8de35a67ab6202700', '2026-12-29T22:03:49+08:00', 'Isolate forecast requests, replay batches transactionally and sort before paging'],
       ['27155728764066d15761eca70b5b4629094620a2', '2026-12-29T21:45:26+08:00', 'Separate forecasts from recorded counts, test the view mapping and document both architectures'],
       ['4b0a0472d685585173377e27dbca754a542cb664', '2026-12-29T21:31:28+08:00', 'Restore QYQX parking clients, services, verified UCI data and reproducible integration tests']
     ],
     FtoF: [
+      ['fc67185cfd1c579ab95d7a98977c6570729a28fd', '2026-12-29T22:07:40+08:00', 'Queue the final expression snapshot and acknowledge interview closure before disconnecting'],
       ['4620c24c6ed352a2fe8a8e8c234b4bb1b0689882', '2026-09-09T10:36:38+08:00', 'feat: integrate real-time facial expression analysis'],
       ['276c4fc811c55dc323b200b55f3c9bf043e31bc8', '2026-09-06T19:33:16+08:00', 'feat: add multi-round interviews and VRM digital interviewer']
+    ],
+    jiagou: [
+      ['d9913e991308e4cd4d8d3cab4c89052253c6f77b', '2026-12-29T21:58:09+08:00', 'Guard local order transitions and verify concurrent HTTP workflows']
+    ],
+    OpenDramaFlow: [
+      ['66b34f637d227b3a33cd98b0d37643b4626f98f3', '2026-12-29T21:59:10+08:00', 'Build a local short drama planning studio with versioned SQLite edits and text exports']
+    ],
+    yolov5: [
+      ['ef928b713f6368762dd3bb94b7d391985d1c3a1f', '2026-12-29T22:00:06+08:00', 'Add local YOLOv5 ONNX inference, label replay and browser track exports']
     ]
   };
   const projects = Object.keys(snapshots);
   const base = 'https://github.com/' + owner + '/';
+  function historyUrl(name) {
+    if (!/^[\w.-]+$/.test(name) || name === '.' || name === '..') return base;
+    const branch = branches.get(name);
+    return base + name + '/commits/' + (branch ? branch + '/' : '');
+  }
   const dateFormat = new Intl.DateTimeFormat('zh-CN', {
     year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Shanghai'
   });
@@ -96,8 +120,8 @@
     active = null;
     repo = name;
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.textContent === repo)));
-    all.href = base + repo + '/commits/main/';
-    const key = 'gh-commits-v2-' + repo;
+    all.href = historyUrl(repo);
+    const key = 'gh-commits-v3-' + repo;
     if (!fresh) {
       try {
         const cached = JSON.parse(sessionStorage.getItem(key));
@@ -122,7 +146,7 @@
     let reason = 'GitHub 暂不可用';
     try {
       const response = await fetch('https://api.github.com/repos/' + owner + '/' + repo +
-        '/commits?per_page=30', {
+        '/commits?per_page=30&sha=' + branches.get(repo), {
           signal: request.signal, cache: 'no-store', credentials: 'omit'
         });
       if (!response.ok) {
@@ -165,9 +189,8 @@
   };
   triggers.forEach(trigger => {
     const name = trigger.dataset.repo;
-    if (!projects.includes(name)) return;
     trigger.onclick = () => {
-      if (!dialog.showModal) return location.assign(base + name + '/commits/main/');
+      if (!projects.includes(name) || !dialog.showModal) return location.assign(historyUrl(name));
       trigger.focus({preventScroll: true});
       dialog.showModal();
       load(name);

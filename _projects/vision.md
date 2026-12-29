@@ -2,31 +2,35 @@
 layout: project
 key: vision
 title: 猪群视频检测与轨迹绘制
-description: 用 Vue 和 Flask 串联视频上传、目标检测和本地回放，另用独立脚本将逐帧检测框中心连成猪群运动轨迹。
-role: 检测应用集成与轨迹脚本
+description: 我把视频上传、检测框关联和轨迹回放接到同一张网页。可以调用本机 YOLOv5，也可以用已有标签反复检查轨迹。
+role: 检测应用集成与轨迹回放
 group: 计算机视觉
-stack: ["Vue 3", "Element Plus", "Python", "Flask", "YOLOv5", "OpenCV", "中心点关联"]
-flow: ["上传视频", "校验格式", "目标检测", "本地回放"]
+stack: ["Vue 3", "Element Plus", "Python", "Flask", "YOLOv5", "OpenCV DNN", "ONNX", "FFmpeg", "中心点关联"]
+flow: ["上传视频", "检测或导入标签", "逐帧关联", "回放与下载"]
 repo: https://github.com/c1519278237/yolov5
 order: 6
 ---
 
-## 我做的工作
+## 检测框和轨迹为什么要分开保存
 
-查看猪群活动时，单帧检测框能标出猪的位置，但很难看出它刚才往哪走。我基于 [Ultralytics YOLOv5](https://github.com/ultralytics/yolov5) 搭建了图片和视频检测界面，又写了独立的轨迹脚本，尝试把连续几帧的位置变化画回原视频。
+看一帧画面能知道猪在哪儿。想知道它刚才从哪边走来，还要判断相邻两帧里的框是否对应同一头猪。早期我用[独立脚本](https://github.com/c1519278237/yolov5/blob/master/thetest.py)连线，遇到标签缺号就可能提前结束。现在上传一次视频，就能在浏览器里看轨迹，还可以把逐帧检测框另存为 ZIP。改动连线规则后，重新导入同一份标签，就能单独检查轨迹变化。
 
-## 从上传到回放
+## 从一个视频到两份可下载结果
 
-[Vue 页面](https://github.com/c1519278237/yolov5_frontend/blob/master/src/App.vue)把选中的文件放入 FormData。[Flask 接口](https://github.com/c1519278237/yolov5/blob/master/web/app.py)在 `/upload` 检查文件名和扩展名，再调用[检测入口](https://github.com/c1519278237/yolov5/blob/master/detect.py)处理文件。服务端返回结果文件路径。对于 MP4，服务端还会在运行检测程序的电脑上打开播放器。
+[Vue 页面](https://github.com/c1519278237/yolov5_frontend/blob/master/src/App.vue)先检查本机有没有配置 ONNX 模型。配置后，[OpenCV DNN](https://github.com/c1519278237/yolov5/blob/master/web/detector.py)可逐帧运行 YOLOv5，过滤低置信度和同类别的重复框。手头已有标签时，用户也可以选一组 TXT 或一个 ZIP，直接进入[同一条合成流程](https://github.com/c1519278237/yolov5/blob/master/web/pipeline.py)。
 
-## 轨迹如何绘制
+[Flask 服务](https://github.com/c1519278237/yolov5/blob/master/web/app.py)返回帧数、检测框数、轨迹数和结果地址。网页可以拖动回放，下载带轨迹的无声 MP4 和逐帧标签。标签只存检测框，轨迹编号画在视频上。删除任务会清理服务端的结果文件，原始素材仍留在用户电脑上。
 
-上传接口不会自动生成轨迹。[独立脚本](https://github.com/c1519278237/yolov5/blob/master/thetest.py)读取逐帧标签，用首帧检测框的中心初始化路径，再根据位置距离尝试关联后续帧。绘制时，脚本按画面宽高还原像素坐标，每条路径最多回看 15 段，只画长度小于 20 像素的线段。
+## 漏掉一帧，下一帧该怎么接
 
-## 120 帧离线回放
+[轨迹关联模块](https://github.com/c1519278237/yolov5/blob/master/web/tracking.py)只在同类别中比较框中心的距离。候选按距离从小到大分配，同一帧里每条轨迹和每个框最多用一次。距离超出门限的框会获得新编号。
 
-我从公开脚本中保留原始 PositionTest 类，给它输入三组模拟的逐帧检测框。120 帧的中心坐标逐点核对通过，绿色轨迹由原脚本绘制。输入中的序号用于区分测试样本。画面没有经过 YOLO 推理，不能据此推断实拍准确率。
+假设第 30 帧有框，第 31 帧没有标签，第 32 帧又出现了一个相近的框。程序会保留第 31 帧，在第 32 帧尝试沿用原编号，同时清空旧尾迹，避免画出一段没有观测依据的连线。连续漏掉两帧仍可尝试重接，超过两帧就重新编号。
 
-## 实拍视频还要验证什么
+## 这段实录验证了什么
 
-用一段包含两头猪交叉经过的短视频，先对照原片检查检测框，再逐帧查看轨迹输出。重点检查交叉前后是否连到了另一头猪。绘制时过滤长线段仍可能保留短距离误连，遮挡后的个体身份连续性还需单独评估。
+实录用[示例生成器](https://github.com/c1519278237/yolov5/blob/master/web/example.py)绘制三个移动矩形，6 秒共 120 帧。网页导入 360 个框，合成 3 条轨迹。浏览器测试覆盖播放、两种下载、窄屏刷新、删除后无法访问和错误标签提示。[后端测试](https://github.com/c1519278237/yolov5/blob/master/web/test_playback.py)还用固定输出的测试网络检查了 ONNX 处理流程。
+
+这些数字验证的是程序如何处理给定输入。实拍中两头猪交叉时，距离最近的框可能属于另一头猪。要衡量识别与跟踪质量，还需要匹配猪群的权重、带标注的实拍片段和遮挡前后的身份核对。
+
+[运行说明](https://github.com/c1519278237/yolov5/blob/master/web/README.md) · [Vue 客户端](https://github.com/c1519278237/yolov5_frontend) · [上游 Ultralytics YOLOv5](https://github.com/ultralytics/yolov5)

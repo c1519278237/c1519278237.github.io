@@ -26,12 +26,18 @@ order: 3
 
 **让人物跟着问题开口。** 候选人的声音经 WebSocket 发往后端。识别、生成和合成完成后，浏览器播放面试官的语音。[渲染组件](https://github.com/c1519278237/FtoF/blob/276c4fc811c55dc323b200b55f3c9bf043e31bc8/frontend/src/components/DigitalInterviewerVRM.tsx#L131-L146)读取音频波形，计算均方根振幅，再映射到 VRM 的张嘴幅度。声音越强，嘴张得越大。这个办法能跟随停顿，无法区分具体音素的口型。
 
-**让视觉反馈独立更新。** [跟踪组件](https://github.com/c1519278237/FtoF/blob/4620c24c6ed352a2fe8a8e8c234b4bb1b0689882/frontend/src/components/FacialExpressionTracker.tsx#L318-L355)把推理间隔限制在至少 160 毫秒，每五秒发布一次累计摘要，记录跟踪比例、嘴部和头部动作等。页面对[常规上传](https://github.com/c1519278237/FtoF/blob/4620c24c6ed352a2fe8a8e8c234b4bb1b0689882/frontend/src/pages/VideoInterviewPage.tsx#L99-L136)另设七秒间隔，并让相邻请求按顺序执行，避免旧摘要晚到覆盖新结果。
+**让视觉反馈独立更新。** [跟踪组件](https://github.com/c1519278237/FtoF/blob/main/frontend/src/components/FacialExpressionTracker.tsx)每次推理至少间隔 160 毫秒，每五秒发布一次累计摘要，记录跟踪比例、嘴部和头部动作。常规上传间隔至少七秒。如果网络响应慢，[队列](https://github.com/c1519278237/FtoF/blob/main/frontend/src/utils/summaryQueue.ts)只保留一个在途请求和一份最新快照。
 
-## 测试边界与不足
+## 暂停面试，为什么不能先断开连接？
 
-我会优先测两个边界。第一，固定回答和跟踪时长，让有效样本从 19 个增加到 20 个，观察[视觉评分](https://github.com/c1519278237/FtoF/blob/4620c24c6ed352a2fe8a8e8c234b4bb1b0689882/app/src/main/java/interview/guide/modules/voiceinterview/service/VoiceExpressionMetricsService.java#L65-L108)是否只在时长和跟踪比例也达标时参与加权。面部动作只能用来回看表达习惯，无法据此判断求职者是否紧张。
+服务端会自动结束失去连接的进行中会话。如果浏览器先关闭 WebSocket，暂停请求到达时，面试可能已经结束。
 
-第二，在上传途中[结束面试](https://github.com/c1519278237/FtoF/blob/4620c24c6ed352a2fe8a8e8c234b4bb1b0689882/frontend/src/pages/VideoInterviewPage.tsx#L678-L710)。页面会等最后一次摘要请求结束，但失败时只记警告。下一步应模拟网络中断，对照报告中的样本数，并让候选人看见视觉数据是否保存完整。
+[视频面试页](https://github.com/c1519278237/FtoF/blob/main/frontend/src/pages/VideoInterviewPage.tsx)现在先读取末次快照、停止采集、等待前序请求，再保存这份摘要。失败时可以重试，也可以明确跳过末次摘要。服务器确认暂停或结束后，页面才断开连接并跳转。浏览器接口测试分别让两种操作第一次返回失败，均保留重试入口，第二次成功后才跳转。强制关闭标签页仍可能丢失末次数据。
+
+## 19 个有效样本与 20 个的差别
+
+[评分单测](https://github.com/c1519278237/FtoF/blob/main/app/src/test/java/interview/guide/modules/voiceinterview/service/VoiceExpressionMetricsServiceTest.java)覆盖 19 与 20 个有效样本的边界。达到 20 个还需要至少 5 秒采样，且上报跟踪率与按计数计算的跟踪率均不低于 35%。不达标时保留内容分。面部动作反馈用于回顾表达习惯，不能据此推断心理状态。
+
+在隔离环境中运行了 40 项 Java 用例和 3 项前端队列测试。评估派发使用测试替身，浏览器用模拟接口验证收尾时序，未调用云端语音服务。
 
 技术依据　[前端依赖](https://github.com/c1519278237/FtoF/blob/4620c24c6ed352a2fe8a8e8c234b4bb1b0689882/frontend/package.json) · [后端构建](https://github.com/c1519278237/FtoF/blob/4620c24c6ed352a2fe8a8e8c234b4bb1b0689882/app/build.gradle) · [语音评估任务](https://github.com/c1519278237/FtoF/blob/4620c24c6ed352a2fe8a8e8c234b4bb1b0689882/app/src/main/java/interview/guide/modules/voiceinterview/listener/VoiceEvaluateStreamConsumer.java)

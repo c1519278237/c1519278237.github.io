@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="877" viewBox="0 0 1200 877" role="img" aria-labelledby="title desc">
-<title id="title">门店订单 · 交易与查询  /  技术架构</title><desc id="desc">控制器只接收标识，服务负责关联和状态更新，仓储封装持久化。创建与状态变更仍在同一服务类中。取消后再次确认的实测结果表明，状态转换还缺少统一守卫。</desc>
+<title id="title">门店订单 · 交易与查询  /  技术架构</title><desc id="desc">服务层定义允许的状态变化，仓储把原状态检查和写入合成一条 SQL。未支付订单可软删除，确认或取消只能成功一次。旧明细没有商品关联，映射时保留空值。</desc>
 <style>text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}.pulse{animation:flow 1.6s linear infinite;stroke-dasharray:6 8}@keyframes flow{to{stroke-dashoffset:-28}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
 <rect x="0" y="0" width="1200" height="877" fill="#f6f9fe" stroke="none" rx="0" />
 <rect x="0" y="0" width="1200" height="68" fill="#112b50" stroke="none" rx="0" />
@@ -27,13 +27,13 @@
 <rect x="130" y="90" width="318" height="84" fill="#fff" stroke="#cedcec" rx="11" />
 <path d="M2 3h20v14H2z M12 17v4 M7 21h10" stroke="#2457cb" stroke-width="1.9" fill="none" transform="translate(148 108) scale(0.92)"/>
 <text x="297" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">下单请求</text>
-<text x="289" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">顾客 ID · 门店 ID</text>
+<text x="289" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">顾客 · 门店 · 可选商品</text>
 <path d="M289 174V218" stroke="#2457cb" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(289 222) rotate(0)"/>
 <text x="302" y="204" font-size="14.42" font-weight="580" text-anchor="start" fill="#2457cb">POST /order/create</text>
 <rect x="130" y="223" width="318" height="83" fill="#ecf2ff" stroke="#2457cb" rx="10" />
 <text x="289" y="257" font-size="20" font-weight="650" text-anchor="middle" fill="#2457cb">订单创建入口</text>
-<text x="289" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">提取关联标识</text>
+<text x="289" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">接收编号与商品数量</text>
 <path d="M289 307V357" stroke="#2457cb" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(289 362) rotate(0)"/>
 <rect x="130" y="363" width="318" height="265" fill="#fff" stroke="#2457cb" rx="11" />
@@ -42,24 +42,24 @@
 <text x="185" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#2457cb">创建订单</text>
 <text x="185" y="414" font-size="16" font-weight="550" text-anchor="start" fill="#405775">OrderService</text>
 <rect x="152" y="447" width="6" height="25" fill="#2457cb" stroke="none" rx="3" />
-<text x="171" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">解析输入</text>
-<text x="346" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">拆分两个关联标识</text>
+<text x="171" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">校验输入</text>
+<text x="346" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">编号与数量为正整数</text>
 <path d="M150 492h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="152" y="512" width="6" height="25" fill="#2457cb" stroke="none" rx="3" />
-<text x="171" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">对象装配</text>
-<text x="346" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">引用顾客与门店实体</text>
+<text x="171" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">门店商品</text>
+<text x="346" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">核对归属与上架状态</text>
 <path d="M150 557h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="152" y="577" width="6" height="25" fill="#2457cb" stroke="none" rx="3" />
-<text x="171" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">保存结果</text>
-<text x="346" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">返回订单编号</text>
+<text x="171" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">事务保存</text>
+<text x="346" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">订单与明细一起写入</text>
 <rect x="130" y="760" width="318" height="94" fill="#fff" stroke="#bdcde5" rx="10" />
-<path d="M3 6a9 4 0 1 0 18 0a9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6 M3 12a9 4 0 0 0 18 0" stroke="#2457cb" stroke-width="1.9" fill="none" transform="translate(148 777) scale(0.9)"/>
-<text x="299" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">顾客与门店 DAO</text>
-<text x="289" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">Spring Data JPA 实体引用</text>
+<path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18" stroke="#2457cb" stroke-width="1.9" fill="none" transform="translate(148 777) scale(0.9)"/>
+<text x="299" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">顾客、门店与商品</text>
+<text x="289" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">Spring Data JPA · 实体查询</text>
 <path d="M289 629V723" stroke="#8299b7" stroke-width="1.8" fill="none" />
 <path d="M289 629V718" stroke="#2457cb" stroke-width="2" fill="none" class="pulse"/>
 <rect x="178" y="714" width="222" height="30" fill="#e6edf9" stroke="none" rx="7" />
-<text x="289" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">实体引用</text>
+<text x="289" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">校验关联</text>
 <path d="M289 744v10" stroke="#2457cb" stroke-width="1.8" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(289 759) rotate(0)"/>
 <rect x="485" y="90" width="318" height="84" fill="#fff" stroke="#cedcec" rx="11" />
@@ -77,27 +77,27 @@
 <rect x="485" y="363" width="318" height="265" fill="#fff" stroke="#006f68" rx="11" />
 <rect x="486" y="364" width="316" height="63" fill="#e6f6f0" stroke="none" rx="10" />
 <path d="M2 2h8v8H2z M14 2h8v8h-8z M2 14h8v8H2z M14 14h8v8h-8z" stroke="#006f68" stroke-width="1.9" fill="none" transform="translate(502 383) scale(1)"/>
-<text x="540" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#006f68">生命周期</text>
+<text x="540" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#006f68">状态更新</text>
 <text x="540" y="414" font-size="16" font-weight="550" text-anchor="start" fill="#405775">OrderService</text>
 <rect x="507" y="447" width="6" height="25" fill="#006f68" stroke="none" rx="3" />
-<text x="526" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">订单定位</text>
-<text x="701" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">按订单号取得引用</text>
+<text x="526" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">允许路径</text>
+<text x="701" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">未支付到已支付</text>
 <path d="M505 492h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="507" y="512" width="6" height="25" fill="#006f68" stroke="none" rx="3" />
-<text x="526" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">状态赋值</text>
-<text x="701" y="531" font-size="15.85" font-weight="480" text-anchor="middle" fill="#405775">确认 1、取消 2、支付 3</text>
+<text x="526" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">终态互斥</text>
+<text x="701" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">确认或取消已支付订单</text>
 <path d="M505 557h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="507" y="577" width="6" height="25" fill="#006f68" stroke="none" rx="3" />
-<text x="526" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">缺口</text>
-<text x="701" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">没有校验前置状态</text>
+<text x="526" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">冲突处理</text>
+<text x="701" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">区分 404 与 409</text>
 <rect x="485" y="760" width="318" height="94" fill="#fff" stroke="#bdcde5" rx="10" />
 <path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18" stroke="#006f68" stroke-width="1.9" fill="none" transform="translate(503 777) scale(0.9)"/>
-<text x="654" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">OrderDao / Order</text>
-<text x="644" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">保存订单关联与当前状态</text>
+<text x="654" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">OrderDao / orders</text>
+<text x="644" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">按原状态和删除标记更新</text>
 <path d="M644 629V723" stroke="#8299b7" stroke-width="1.8" fill="none" />
 <path d="M644 629V718" stroke="#2457cb" stroke-width="2" fill="none" class="pulse"/>
 <rect x="533" y="714" width="222" height="30" fill="#e6edf9" stroke="none" rx="7" />
-<text x="644" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">读写状态</text>
+<text x="644" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">条件更新</text>
 <path d="M644 744v10" stroke="#2457cb" stroke-width="1.8" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(644 759) rotate(0)"/>
 <rect x="840" y="90" width="318" height="84" fill="#fff" stroke="#cedcec" rx="11" />
@@ -118,24 +118,24 @@
 <text x="895" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#6542ad">明细映射</text>
 <text x="895" y="414" font-size="16" font-weight="550" text-anchor="start" fill="#405775">LineItemService</text>
 <rect x="862" y="447" width="6" height="25" fill="#6542ad" stroke="none" rx="3" />
-<text x="881" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">门店订单</text>
-<text x="1056" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">读取关联订单集合</text>
+<text x="881" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">按店查单</text>
+<text x="1056" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">过滤软删除订单</text>
 <path d="M860 492h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="862" y="512" width="6" height="25" fill="#6542ad" stroke="none" rx="3" />
-<text x="881" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">订单明细</text>
-<text x="1056" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">按订单号查询项目</text>
+<text x="881" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">两类明细</text>
+<text x="1056" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">按订单编号分组</text>
 <path d="M860 557h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="862" y="577" width="6" height="25" fill="#6542ad" stroke="none" rx="3" />
-<text x="881" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">DTO 投影</text>
-<text x="1056" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">仅填明细编号与数量</text>
+<text x="881" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">DTO 映射</text>
+<text x="1056" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">区分来源与商品信息</text>
 <rect x="840" y="760" width="318" height="94" fill="#fff" stroke="#bdcde5" rx="10" />
 <path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18" stroke="#6542ad" stroke-width="1.9" fill="none" transform="translate(858 777) scale(0.9)"/>
-<text x="1009" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">明细实体与 DTO</text>
-<text x="999" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">H2 本地验证 · MySQL 驱动</text>
+<text x="1009" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">两类明细表</text>
+<text x="999" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">order_detail · line_item</text>
 <path d="M999 629V723" stroke="#8299b7" stroke-width="1.8" fill="none" />
 <path d="M999 629V718" stroke="#2457cb" stroke-width="2" fill="none" class="pulse"/>
 <rect x="888" y="714" width="222" height="30" fill="#e6edf9" stroke="none" rx="7" />
-<text x="999" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">按订单查询</text>
+<text x="999" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">读取明细</text>
 <path d="M999 744v10" stroke="#2457cb" stroke-width="1.8" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(999 759) rotate(0)"/>
 <path d="M377 629V650H555V754" stroke="#fff" stroke-width="6" fill="none" />
