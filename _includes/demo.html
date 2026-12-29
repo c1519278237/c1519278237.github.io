@@ -13,7 +13,20 @@
 </section>
 {% elsif page.key == 'alove' %}
 <section id="demo">
-  <div class="heading"><h2>家庭协作实机界面</h2><a href="/posts/family-rag/#rag-demo">试用检索示例 {% include icon.html name="arrow" %}</a></div>
+  <div class="heading"><h2>网页版实录</h2><a href="/posts/guiyin-portal/">双入口开发记录 {% include icon.html name="arrow" %}</a></div>
+  <div class="capture">
+    <video controls playsinline muted preload="none" poster="/assets/alove-portal.png" width="1280" height="826" src="/assets/alove-portal.mp4" aria-label="归音网页版切换长辈模式、收发消息、重新打开历史会话"></video>
+    <div><h3>关掉对话，再找回来</h3><p>在新版网页里切换长辈模式，发送一条散步看花的消息，再从历史记录里打开同一段对话。</p>
+    <small>在本机运行新版 FastAPI 与网页，使用虚构账号和内置演示回复。未调用云端模型。</small>
+    <a href="/assets/alove-history.png" data-shot>查看刷新后恢复的消息 ↗</a></div>
+  </div>
+  <div class="heading"><h2>Flutter 客户端实录</h2><a href="/posts/family-rag/#rag-demo">试用检索示例 {% include icon.html name="arrow" %}</a></div>
+  <div class="capture vertical">
+    <video controls playsinline muted preload="none" poster="/assets/alove-knowledge.png" width="440" height="910" src="/assets/alove-knowledge.mp4" aria-label="切换到知识库，新增周六出行安排并回读记录"></video>
+    <div><h3>把周六出行安排加入知识库</h3><p>进入家庭工具，切换到知识库，填写集合时间和地点。保存后，新增条目出现在原有的家庭聚餐日程上方。</p>
+    <small>在 Flutter Web 和本地 FastAPI 测试库中录制。写入返回 201，回读返回 200，记录编号、标题和正文一致。</small></div>
+  </div>
+  <h3 class="gallery-title">长辈端与子女端</h3>
   <div class="phones">
     <a data-shot href="/assets/alove-elder.png"><img loading="lazy" src="/assets/alove-elder.png" width="660" height="1365" alt="长辈首页，提供语音对话和呼叫入口">长辈首页</a>
     <a data-shot href="/assets/alove-child.png"><img loading="lazy" src="/assets/alove-child.png" width="660" height="1365" alt="子女端，长辈未授权时不显示关怀摘要">子女端授权状态</a>
@@ -24,17 +37,31 @@
 </section>
 {% elsif page.key == 'vision' %}
 <section id="demo">
+  <div class="heading"><h2>轨迹算法回放</h2><a href="https://github.com/c1519278237/yolov5/blob/master/thetest.py">轨迹源码 {% include icon.html name="out" %}</a></div>
+  <div class="capture">
+    <video controls playsinline muted preload="none" poster="/assets/vision-track.png" width="960" height="540" src="/assets/vision-track.mp4" aria-label="三组模拟检测框的中心点关联回放，绿色线为原脚本输出"></video>
+    <div><h3>120 帧中心点关联</h3><p>把三组模拟检测框喂给原始轨迹脚本，用 OpenCV 绘制最近 15 段路径。观察三个目标靠近和分开时的连线。</p>
+    <small>模拟标签用于测试轨迹代码，没有使用实拍视频或运行 YOLO 检测。</small></div>
+  </div>
   <div class="heading"><h2>视频检测前端</h2><a href="https://github.com/c1519278237/yolov5_frontend">前端源码 {% include icon.html name="out" %}</a></div>
   <div class="capture">
     <a data-shot href="/assets/vision-screen.png"><img src="/assets/vision-screen.png" width="1280" height="800" loading="lazy" alt="视频处理页已选中本地 MP4 文件，等待确认上传"></a>
     <div><h3>上传前的状态</h3><p>在本地运行 Vue 客户端，切换到视频处理并选中测试文件。点击确认后才提交到 Flask 接口。</p><small>截图展示文件选择步骤。本次没有运行模型推理。</small></div>
   </div>
 </section>
+{% elsif page.key == 'orders' %}
+<section id="demo">
+  <div class="heading"><h2>订单接口实测</h2><a href="/assets/orders-requests.json">查看 12 条请求与响应 {% include icon.html name="out" %}</a></div>
+  <div class="capture">
+    <a data-shot href="/assets/orders.png"><img width="1710" height="1074" loading="lazy" src="/assets/orders.png" alt="12 次真实订单接口调用摘要，状态从已取消回到已确认"></a>
+    <div><h3>为什么返回 200 仍有问题？</h3><p>取消之后继续调用确认接口，订单状态从 2 变回了 1。服务成功处理了请求，却没阻止已取消订单被再次确认。</p><small>原 Spring Boot 业务代码与临时 H2 内存库。图表从 HTTP 响应中摘录，支付接口只更新本地状态。</small></div>
+  </div>
+</section>
 {% elsif page.key == 'drama' %}
 <section id="demo">
   <h2>接口调用实录</h2>
   <div class="capture">
-    <a data-shot href="/assets/drama-health.png"><img src="/assets/drama-health.png" width="1668" height="1343" loading="lazy" alt="Swagger UI 实际请求 GET /health，状态码 200，响应字段 status 为 ok"></a>
+    <video controls playsinline muted preload="none" poster="/assets/drama-health.png" width="1112" height="920" src="/assets/drama.mp4" aria-label="使用 Swagger UI 请求健康检查，得到 HTTP 200 响应"></video>
     <div><h3>GET /health</h3><p>在本地启动 FastAPI 服务，通过 Swagger UI 请求健康检查接口，收到 HTTP 200 和 <code>{"status":"ok"}</code>。</p><small>这一步验证了服务路由与返回格式。</small></div>
   </div>
 </section>

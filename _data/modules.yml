@@ -13,6 +13,10 @@ ftof:
   - {module: '构建与联调', tech: 'Gradle、Vite 5、Docker Compose', work: '用 Gradle 的 bootJar 打包后端，Vite 构建前端。Compose 配置将前后端与 PostgreSQL、Redis、MinIO 一起启动，方便本地联调。'}
 
 alove:
+  - {module: '桌面启动', tech: 'Python、pywebview 6、WebView2', work: '先检查本机服务的健康状态和门户版本。桌面窗口无法打开时，尝试用默认浏览器访问同一页面。'}
+  - {module: '网页交互', tech: 'HTML、CSS、JavaScript、Fetch API', work: '通过同源接口操作个人资料和聊天记录。长辈模式保留在当前浏览器，历史对话按登录账号从服务端读取。'}
+  - {module: '会话与存储', tech: 'FastAPI、StaticFiles、SQLite、SQLAlchemy', work: '两个入口使用相同数据库路径，接口先校验会话归属再继续对话。管理接口支持本机数据库备份。'}
+  - {module: '网页朗读', tech: 'edge-tts、asyncio、Web Speech API', work: '服务端向语音服务请求音频并设置超时。在线生成失败时尝试设备端朗读，用户可以停止播放。'}
   - {module: '家庭客户端', tech: 'Flutter、Dart 3、Riverpod 2、GoRouter、Dio 5', work: '管理登录状态和页面路由，连接家庭资料、授权与对话接口。提问时先上传图片，再随文字发送媒体编号。'}
   - {module: '身份与授权', tech: 'Python 3.12+、FastAPI、PyJWT', work: '校验登录身份和家庭成员关系。长辈读取他人资料时，还要检查共享范围、授权对象、撤销状态与有效期。'}
   - {module: '文档入库', tech: 'pypdf 6、python-docx 1、重叠分块', work: '提取 PDF 和 Word 正文，优先在句末或换行处分段。默认每段最多 700 字符，相邻段重叠 100 字符，保留跨句信息。'}
@@ -51,7 +55,8 @@ orders:
   - {module: '订单接口', tech: 'Java 11、Spring Boot 2.7.5、Spring MVC', work: '创建接口接收顾客和门店编号，保存后返回订单号。确认、取消和支付接口分别更新本地订单状态。'}
   - {module: '业务服务', tech: 'Spring Service、实体关联', work: '沿用项目已有服务基类，关联顾客、门店与新订单。查单时先定位门店，再获取该门店的订单集合。'}
   - {module: '数据访问', tech: 'Spring Data JPA、MySQL Connector/J', work: '复用通用数据访问层保存订单，按订单号查找明细，避免前端自行拼接多张业务表的数据。'}
-  - {module: '明细返回', tech: 'DTO 数据传输对象', work: '把每条明细转换成只含明细编号和数量的对象，使接口返回字段与数据库实体分开。'}
+  - {module: '明细返回', tech: 'DTO 数据传输对象', work: '逐条填充明细编号和数量，继承的日期和删除标记等字段仍会以空值返回。'}
+  - {module: '接口联调', tech: '嵌入式 Tomcat、H2 内存数据库', work: '在独立的测试环境里创建两家门店的订单。核对按店查单、明细数量和取消后的状态变化。'}
 
 drama:
   - {module: '应用入口', tech: 'Python 3.12+、FastAPI、Uvicorn', work: '建立 ASGI 服务入口，提供异步 GET /health 路由，用固定 JSON 响应验证应用可访问。'}

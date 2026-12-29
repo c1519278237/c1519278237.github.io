@@ -15,14 +15,8 @@
     <article data-id="{{ item.key }}" data-label="{{ visual.label }}" aria-label="{{ item.title | escape }}"{% unless forloop.first %}{% if page.url != '/' or forloop.index > 2 %} hidden{% endif %}{% endunless %}>
       <h3><a href="{{ item.url }}">{{ item.title | escape }} {% include icon.html name="arrow" %}</a></h3>
       <a class="cover {{ item.key }}" draggable="false" href="{{ item.url }}{% if visual.demo %}#demo{% else %}#architecture{% endif %}" aria-label="{{ item.title | escape }} · {{ visual.action }}">
-        {% if item.key == 'alove' %}
-        <img draggable="false" src="/assets/alove-elder.png" alt="语音对话入口" width="660" height="1365">
-        <img draggable="false" src="/assets/alove-knowledge.png" alt="家庭知识库" width="660" height="1365">
-        <img draggable="false" src="/assets/alove-child.png" alt="子女端授权管理" width="660" height="1365">
-        {% else %}
         <img draggable="false" src="/assets/{{ visual.image }}" alt="{{ item.title | escape }} · {{ visual.action }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
-        {% endif %}
-        <span>{{ visual.action }} {% if item.key == 'ftof' %}▶{% else %}↗{% endif %}</span>
+        <span>{{ visual.action }} {% if visual.video %}▶{% else %}↗{% endif %}</span>
       </a>
       <div class="overview">
         <small>{{ item.role }}</small>

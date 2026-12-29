@@ -23,7 +23,7 @@ permalink: /projects/
       <div class="case-links">
         <a href="{{ item.url }}#architecture">技术框架</a>
         <a href="{{ item.url }}#technologies">分层技术栈</a>
-        {% if item.key == 'ftof' %}<a href="{{ item.url }}#demo">播放实录</a>{% elsif item.key == 'alove' or item.key == 'vision' or item.key == 'drama' %}<a href="{{ item.url }}#demo">实机界面</a>{% endif %}
+        {% assign media = site.data.projects[item.key] %}{% if media.demo %}<a href="{{ item.url }}#demo">{{ media.action }}</a>{% endif %}
         {% if item.repo %}<a href="{{ item.repo }}">源码 {% include icon.html name="out" %}</a>{% endif %}
       </div>
     </div>

@@ -44,7 +44,7 @@
   }
 
   const video = document.querySelector('.capture video');
-  if (video) {
+  if (video && document.querySelector('.chapters')) {
     const controls = document.querySelector('.chapters');
     const chapters = Array.from(controls.querySelectorAll('button'));
     controls.hidden = false;
@@ -61,6 +61,11 @@
     ['timeupdate','ended','play'].forEach(type=>video.addEventListener(type,update));
   }
 
+  document.querySelectorAll('#demo video').forEach(clip=>{
+    clip.addEventListener('play',()=>document.querySelectorAll('#demo video').forEach(other=>{
+      if (other!==clip && !other.paused) other.pause();
+    }));
+  });
   const shots = Array.from(document.querySelectorAll('[data-shot]'));
   if (!shots.length || !window.HTMLDialogElement) return;
   const dialog = document.createElement('dialog');

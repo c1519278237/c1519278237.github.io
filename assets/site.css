@@ -95,7 +95,7 @@ p {color:var(--text);overflow-wrap:anywhere}
 
 .cover img {flex:none;box-shadow:0 5px 24px #17377719;border-radius:10px}
 
-.cover.alove img:nth-child(2) {margin-top:3%}
+
 .cover span {position:absolute;right:14px;bottom:12px;background:#102444ea;color:white;font-size:13px;font-weight:550;border-radius:20px;padding:5px 14px}
 .post-project,details p a {color:var(--blue);font-size:15px;white-space:nowrap}
 details p a {margin-left:5px}

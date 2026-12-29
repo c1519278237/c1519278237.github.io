@@ -5,6 +5,7 @@
   const owner = 'c1519278237';
   const snapshots = {
     Alove: [
+      ['446d3a5b417378e9c97ba7660fe668fafbafad77', '2026-12-29T13:07:49Z', 'Sync Guiyin desktop and web portal with local launcher, shared chat history and API tests'],
       ['704683edce1ee7155d919b710462bbfadab546c4', '2026-09-01T20:39:29+08:00', 'feat: complete RAG voice cloning and quick family calls'],
       ['9cb5901cf3b1b5478eccb33cb7ed346fea7a29e7', '2026-09-01T17:18:45+08:00', 'feat: enable DeepSeek vision conversations']
     ],

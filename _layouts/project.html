@@ -10,13 +10,18 @@ layout: default
     <div class="case-links">
       <a href="#architecture">技术框架</a>
       <a href="#technologies">分层技术栈</a>
-      {% if page.key == 'ftof' %}<a href="#demo">播放实录</a>{% elsif page.key == 'alove' or page.key == 'vision' or page.key == 'drama' %}<a href="#demo">实机界面</a>{% elsif page.key == 'portfolio' %}<a href="/">访问首页</a>{% endif %}
+      {% assign media = site.data.projects[page.key] %}{% if media.demo %}<a href="#demo">{{ media.action }}</a>{% elsif page.key == 'portfolio' %}<a href="/">访问首页</a>{% endif %}
       <a href="#implementation">实现过程</a>
       {% if page.repo %}<a href="{{ page.repo }}">源码 {% include icon.html name="github" %}</a>{% endif %}
     </div>
   </header>
   <section id="architecture">
-    <div class="heading"><h2>技术框架</h2><a href="/assets/arch-{{ page.key }}.svg" target="_blank" rel="noopener">查看原图 {% include icon.html name="out" %}</a></div>
+    {% if page.key == 'alove' %}
+    <div class="heading"><h2>桌面与网页架构</h2><a href="/assets/arch-portal.svg" target="_blank" rel="noopener">查看原图 {% include icon.html name="out" %}</a></div>
+    <div class="diagram" tabindex="0" role="region" aria-label="桌面与网页架构，窄屏可横向滑动"><img src="/assets/arch-portal.svg" alt="pywebview 和默认浏览器共用本地 FastAPI、SQLite 和媒体目录"></div>
+    <p class="pan">左右滑动查看全图</p>
+    {% endif %}
+    <div class="heading"><h2>{% if page.key == 'alove' %}家庭知识问答架构{% else %}技术框架{% endif %}</h2><a href="/assets/arch-{{ page.key }}.svg" target="_blank" rel="noopener">查看原图 {% include icon.html name="out" %}</a></div>
     <div class="diagram" tabindex="0" role="region" aria-label="架构图，窄屏可横向滑动">
       <img src="/assets/arch-{{ page.key }}.svg" alt="{{ page.title | escape }}。{{ page.flow | join: ' → ' }}">
     </div>

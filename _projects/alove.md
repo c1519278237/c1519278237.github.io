@@ -2,17 +2,23 @@
 layout: project
 key: alove
 title: 归音 · 家庭 AI 助手
-description: 为异地家庭做可追溯的日常问答。我实现了家庭资料分块、授权过滤和混合检索，并在手机端接入图片提问与语音朗读。
+description: 我为异地家庭开发了带授权校验的知识问答和语音交互。桌面窗口与浏览器共用一个本机服务，手机端可上传资料、拍图提问和收听回答。
 role: 全栈开发
 group: AI 应用
-stack: ["Flutter", "Riverpod", "Dio", "Python 3.12+", "FastAPI", "DeepSeek", "混合检索 RAG", "SQLAlchemy 2", "SQLite / PostgreSQL", "asyncio", "Docker Compose"]
+stack: ["pywebview", "WebView2", "JavaScript", "Flutter", "Riverpod", "Dio", "Python 3.12+", "FastAPI", "DeepSeek", "混合检索 RAG", "SQLAlchemy 2", "SQLite / PostgreSQL", "asyncio", "Docker Compose"]
 flow: [家人上传资料, 分块建立索引, 按授权检索, 回答并朗读]
 repo: https://github.com/c1519278237/Alove
-post: /posts/family-rag/
+post: /posts/guiyin-portal/
 order: 2
 ---
 
-## 项目分工
+## 桌面和网页如何共用一次对话
+
+两个入口在启动时检查本机服务状态和版本，再决定是否启动 Uvicorn。pywebview 窗口和浏览器访问同一套页面，各自登录，用账号标识查找历史对话。我把 SQLite 和媒体目录的路径固定到项目根目录，避免从另一个快捷方式启动时读到新建的空数据库。
+
+[双入口实现与测试记录](/posts/guiyin-portal/) · [桌面与网页源码](https://github.com/c1519278237/Alove/commit/446d3a5b417378e9c97ba7660fe668fafbafad77) · [家庭知识库检索复盘](/posts/family-rag/)
+
+## 移动端与家庭知识库
 
 子女在异地，家里的事情常散落在几段聊天、一张便签和一份日程里。归音希望长辈能直接开口问，听完回答还能看到助手参考了哪些资料。项目处于 MVP 技术验证阶段，尚未开展家庭试点。
 

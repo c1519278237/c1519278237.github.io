@@ -1,0 +1,139 @@
+[
+  {
+    "request": "POST /order/create {\"customerId\":1,\"shopId\":1}",
+    "status": 200,
+    "response": "订单创建成功，订单ID: 1"
+  },
+  {
+    "request": "POST /order/create {\"customerId\":1,\"shopId\":2}",
+    "status": 200,
+    "response": "订单创建成功，订单ID: 2"
+  },
+  {
+    "request": "GET /order/shop/orders?shopId=1",
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "createTime": "2026-12-29T13:03:52.837+00:00",
+        "updateTime": "2026-12-29T13:03:52.837+00:00",
+        "deletedTime": null,
+        "isDeleted": 0,
+        "state": 0,
+        "orderDetails": []
+      }
+    ]
+  },
+  {
+    "request": "GET /order/shop/orders?shopId=2",
+    "status": 200,
+    "response": [
+      {
+        "id": 2,
+        "createTime": "2026-12-29T13:03:52.872+00:00",
+        "updateTime": "2026-12-29T13:03:52.872+00:00",
+        "deletedTime": null,
+        "isDeleted": 0,
+        "state": 0,
+        "orderDetails": []
+      }
+    ]
+  },
+  {
+    "request": "POST /lineItem/getLineItemsInfoForOrder?orderId=1",
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "createTime": null,
+        "updateTime": null,
+        "deletedTime": null,
+        "isDeleted": null,
+        "quantity": 2
+      },
+      {
+        "id": 2,
+        "createTime": null,
+        "updateTime": null,
+        "deletedTime": null,
+        "isDeleted": null,
+        "quantity": 5
+      }
+    ]
+  },
+  {
+    "request": "GET /order/cancelOrder?orderId=1",
+    "status": 200,
+    "response": true
+  },
+  {
+    "request": "GET /order/shop/orders?shopId=1",
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "createTime": "2026-12-29T13:03:52.837+00:00",
+        "updateTime": "2026-12-29T13:03:52.968+00:00",
+        "deletedTime": null,
+        "isDeleted": 0,
+        "state": 2,
+        "orderDetails": []
+      }
+    ]
+  },
+  {
+    "request": "GET /order/confirmOrder?orderId=1",
+    "status": 200,
+    "response": true
+  },
+  {
+    "request": "GET /order/shop/orders?shopId=1",
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "createTime": "2026-12-29T13:03:52.837+00:00",
+        "updateTime": "2026-12-29T13:03:52.986+00:00",
+        "deletedTime": null,
+        "isDeleted": 0,
+        "state": 1,
+        "orderDetails": []
+      }
+    ]
+  },
+  {
+    "request": "GET /order/payorder?orderId=1",
+    "status": 200,
+    "response": true
+  },
+  {
+    "request": "GET /order/shop/orders?shopId=1",
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "createTime": "2026-12-29T13:03:52.837+00:00",
+        "updateTime": "2026-12-29T13:03:52.996+00:00",
+        "deletedTime": null,
+        "isDeleted": 0,
+        "state": 3,
+        "orderDetails": []
+      }
+    ]
+  },
+  {
+    "request": "GET /order/shop/orders?shopId=2",
+    "status": 200,
+    "response": [
+      {
+        "id": 2,
+        "createTime": "2026-12-29T13:03:52.872+00:00",
+        "updateTime": "2026-12-29T13:03:52.872+00:00",
+        "deletedTime": null,
+        "isDeleted": 0,
+        "state": 0,
+        "orderDetails": []
+      }
+    ]
+  }
+]

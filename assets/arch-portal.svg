@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="344" viewBox="0 0 984 344" role="img" aria-labelledby="title desc"><title id="title">归音双入口与持久化</title>
+<desc id="desc">启动方式，桌面版，Python 启动器，网页版，启动器 --web。界面容器，pywebview，WebView2，默认浏览器，HTML · CSS · JS。同源服务，FastAPI，127.0.0.1:8018，会话归属检查。状态保存，SQLite，用户资料 · 对话历史，媒体目录，本地文件</desc>
+<defs>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#d4e1ed"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#406f9f"/></marker>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;text-anchor:middle}
+.head{font-size:17px;font-weight:600;fill:#476482}
+.title{font-size:20px;font-weight:650;fill:#162f4b}
+.body{font-size:16px;fill:#415e78}
+.key .title{fill:white}.key .body{fill:#e3f1ff}
+.flow{stroke:#60b6e8;stroke-width:3;stroke-dasharray:5 26;animation:run 2.3s linear infinite}
+@keyframes run{to{stroke-dashoffset:-31}}
+@media(prefers-reduced-motion:reduce){.flow{display:none}}
+</style></defs>
+<rect width="100%" height="100%" rx="18" fill="#f2f6fb"/><rect width="100%" height="100%" rx="18" fill="url(#dots)"/>
+<g fill="none"><path d="M224 120.0H246V120.0H264" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M224 120.0H246V120.0H264" class="flow"/></g>
+<g fill="none"><path d="M224 264.0H246V264.0H264" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M224 264.0H246V264.0H264" class="flow"/></g>
+<g fill="none"><path d="M470 120.0H492V192.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 120.0H492V192.0H510" class="flow"/></g>
+<g fill="none"><path d="M470 264.0H492V192.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 264.0H492V192.0H510" class="flow"/></g>
+<g fill="none"><path d="M716 192.0H738V120.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 192.0H738V120.0H756" class="flow"/></g>
+<g fill="none"><path d="M716 192.0H738V264.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 192.0H738V264.0H756" class="flow"/></g>
+<text x="123" y="36" class="head">启动方式</text>
+<g class="node"><rect x="22" y="68.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="123" y="113.0" class="title">桌面版</text>
+<text x="123" y="142.0" class="body">Python 启动器</text>
+</g>
+<g class="node"><rect x="22" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="123" y="257.0" class="title">网页版</text>
+<text x="123" y="286.0" class="body">启动器 --web</text>
+</g>
+<text x="369" y="36" class="head">界面容器</text>
+<g class="node"><rect x="268" y="68.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="369" y="113.0" class="title">pywebview</text>
+<text x="369" y="142.0" class="body">WebView2</text>
+</g>
+<g class="node"><rect x="268" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="369" y="257.0" class="title">默认浏览器</text>
+<text x="369" y="286.0" class="body">HTML · CSS · JS</text>
+</g>
+<text x="615" y="36" class="head">同源服务</text>
+<g class="key"><rect x="514" y="140.0" width="202" height="104" rx="14" fill="#174577" stroke="#174577" stroke-width="1.5"/>
+<text x="615" y="173.0" class="title">FastAPI</text>
+<text x="615" y="202.0" class="body">127.0.0.1:8018</text>
+<text x="615" y="225.0" class="body">会话归属检查</text>
+</g>
+<text x="861" y="36" class="head">状态保存</text>
+<g class="node"><rect x="760" y="68.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="861" y="113.0" class="title">SQLite</text>
+<text x="861" y="142.0" class="body">用户资料 · 对话历史</text>
+</g>
+<g class="node"><rect x="760" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="861" y="257.0" class="title">媒体目录</text>
+<text x="861" y="286.0" class="body">本地文件</text>
+</g>
+</svg>

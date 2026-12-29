@@ -4,7 +4,7 @@ layout: default
 <article class="reading">
   <div class="meta">{% include meta.html item=page %}</div>
   <h1>{{ page.title | escape }}</h1>
-  {% if page.url == '/posts/family-rag/' %}<a class="post-project" href="/projects/alove/">查看归音架构与实机界面 →</a>{% elsif page.url == '/posts/interview-feedback/' %}<a class="post-project" href="/projects/ftof/">查看 FtoF 架构与面试实录 →</a>{% endif %}
+  {% if page.url == '/posts/family-rag/' or page.url == '/posts/guiyin-portal/' %}<a class="post-project" href="/projects/alove/">查看归音架构与实机界面 →</a>{% elsif page.url == '/posts/interview-feedback/' %}<a class="post-project" href="/projects/ftof/">查看 FtoF 架构与面试实录 →</a>{% endif %}
   <div class="prose">{{ content }}</div>
   <nav class="end-links" aria-label="文章导航">
     <a href="{{ '/blog/' | relative_url }}">全部文章</a>

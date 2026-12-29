@@ -14,9 +14,10 @@
 .showcase .cover span {pointer-events:none}
 .showcase .cover:is(.ftof,.vision,.drama,.alove,.portfolio) {align-items:flex-start;padding-top:4%}
 .showcase .cover:is(.ftof,.vision,.drama,.portfolio) img {width:89%}
-.showcase .cover.alove img {width:28%}
+.showcase .cover:is(.alove,.orders) img {width:89%}
+.showcase .cover.orders {align-items:flex-start;padding-top:4%;background:#eaf1fc}
 .showcase .cover.ftof {background:#e4edff}
-.showcase .cover.alove {background:#deefed}
+.showcase .cover.alove {background:#e5edf7}
 .showcase .cover.vision {background:#e1eef5}
 .showcase .cover.portfolio {background:#e7eafd}
 .showcase .cover.drama {background:#e3f1ff}
