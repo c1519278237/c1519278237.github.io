@@ -9,7 +9,7 @@ stack: ["Java 21", "Spring Boot 4", "Spring AI", "React 18", "TypeScript", "WebS
 flow: [配置轮次, 语音问答, 汇总面部动作, 生成反馈]
 repo: https://github.com/c1519278237/FtoF
 post: /posts/interview-feedback/
-order: 1
+order: 3
 ---
 
 ## 项目分工

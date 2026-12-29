@@ -9,7 +9,7 @@ stack: ["pywebview", "WebView2", "JavaScript", "Flutter", "Riverpod", "Dio", "Py
 flow: [家人上传资料, 分块建立索引, 按授权检索, 回答并朗读]
 repo: https://github.com/c1519278237/Alove
 post: /posts/guiyin-portal/
-order: 2
+order: 1
 ---
 
 ## 桌面和网页如何共用一次对话

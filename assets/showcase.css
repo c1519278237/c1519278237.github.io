@@ -21,7 +21,7 @@
 .showcase .cover.vision {background:#e1eef5}
 .showcase .cover.portfolio {background:#e7eafd}
 .showcase .cover.drama {background:#e3f1ff}
-.cover:is(.parking,.forest,.firebreak,.orders) img {box-shadow:none}
+.cover:is(.parking,.forest,.orders) img {box-shadow:none}
 .overview {display:flex;flex-direction:column;flex:1;min-width:0}
 .overview small {font-weight:600;color:#2753bd;margin-bottom:5px;font-size:14px}
 .film {display:flex;gap:10px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#cdd9ec #fff;margin-top:18px;padding:5px 3px 12px}

@@ -49,6 +49,19 @@
     <div><h3>上传前的状态</h3><p>在本地运行 Vue 客户端，切换到视频处理并选中测试文件。点击确认后才提交到 Flask 接口。</p><small>截图展示文件选择步骤。本次没有运行模型推理。</small></div>
   </div>
 </section>
+{% elsif page.key == 'parking' %}
+{% include parking.html %}
+{% elsif page.key == 'forest' %}
+<section id="demo">
+  <h2>监测界面与火场推演</h2>
+  <p class="caption">项目答辩时保存的两种监测入口，以及两次独立的 MATLAB 推演。点开图片可放大查看。</p>
+  <div class="phones forest-gallery gallery-title">
+    <a data-shot href="/assets/forest-upload.jpg"><img src="/assets/forest-upload.jpg" width="1244" height="643" loading="lazy" alt="天眼卫林视频文件上传页">视频上传入口</a>
+    <a data-shot href="/assets/forest-camera.png"><img src="/assets/forest-camera.png" width="1920" height="992" loading="lazy" alt="天眼卫林实时摄像头启动页面">摄像头监测入口</a>
+    <a data-shot href="/assets/forest-west.jpg"><img src="/assets/forest-west.jpg" width="704" height="628" loading="lazy" alt="西风条件下枯枝落叶场景的模拟火场">枯枝落叶 · 西风 · 51 次迭代</a>
+    <a data-shot href="/assets/forest-east.jpg"><img src="/assets/forest-east.jpg" width="700" height="626" loading="lazy" alt="东风条件下云南松林场的模拟火场">云南松林场 · 东风 · 96 次迭代</a>
+  </div>
+</section>
 {% elsif page.key == 'orders' %}
 <section id="demo">
   <div class="heading"><h2>订单接口实测</h2><a href="/assets/orders-requests.json">查看 12 条请求与响应 {% include icon.html name="out" %}</a></div>

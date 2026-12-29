@@ -9,6 +9,9 @@
       ['704683edce1ee7155d919b710462bbfadab546c4', '2026-09-01T20:39:29+08:00', 'feat: complete RAG voice cloning and quick family calls'],
       ['9cb5901cf3b1b5478eccb33cb7ed346fea7a29e7', '2026-09-01T17:18:45+08:00', 'feat: enable DeepSeek vision conversations']
     ],
+    qyqx: [
+      ['4b0a0472d685585173377e27dbca754a542cb664', '2026-12-29T21:31:28+08:00', 'Restore QYQX parking clients, services, verified UCI data and reproducible integration tests']
+    ],
     FtoF: [
       ['4620c24c6ed352a2fe8a8e8c234b4bb1b0689882', '2026-09-09T10:36:38+08:00', 'feat: integrate real-time facial expression analysis'],
       ['276c4fc811c55dc323b200b55f3c9bf043e31bc8', '2026-09-06T19:33:16+08:00', 'feat: add multi-round interviews and VRM digital interviewer']

@@ -8,7 +8,7 @@ group: 服务端
 stack: ["Java 11", "Spring Boot 2.7.5", "Spring MVC", "Spring Data JPA", "MySQL Connector/J"]
 flow: ["提交订单", "关联顾客和门店", "保存订单", "返回订单号"]
 repo: https://github.com/c1519278237/jiagou
-order: 7
+order: 5
 ---
 
 ## 我做的工作

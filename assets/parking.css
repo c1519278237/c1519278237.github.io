@@ -1,0 +1,21 @@
+.parking-summary,.park-filters,.park-key,.park-cursor {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.parking-summary {margin:22px 0 10px;gap:clamp(13px,6vw,85px);font-variant-numeric:tabular-nums}
+.parking-summary small,.park-filters label,.park-cursor span {font-size:14px;color:#455875}
+.parking-summary b {display:block;font-size:clamp(19px,4vw,33px);line-height:1.45}
+.parking-summary div:first-child b {color:#087663}
+.park-chart {padding:clamp(12px,3vw,28px);margin:22px 0;border:1px solid #d5e1ef;border-radius:16px;min-width:0;font-variant-numeric:tabular-nums}
+.park-chart [hidden] {display:none}
+.park-filters select {display:block;font:inherit;color:var(--ink);padding:6px 12px;background:white;border:1px solid #c1cfe5;border-radius:8px;max-width:100%}
+.park-filters label {max-width:100%}
+#park-status,#park-reading {display:block;margin:14px 0 0;font-size:15px;color:#2c4664}
+.park-key {margin-top:14px;font-size:13px;gap:12px}
+.park-key span:before {content:"";background:#17324f;display:inline-block;width:14px;height:3px;margin:0 5px 3px 0}
+.park-key span:nth-child(2):before {background:#315ef8}
+.park-key span:nth-child(3):before {background:#12816c}
+#park-plot {width:100%;height:252px;display:block;touch-action:pan-y;cursor:crosshair}
+#park-plot text {font:12px "Segoe UI",sans-serif;fill:#455875}
+.park-cursor input {flex:1;min-width:90px;accent-color:var(--blue);cursor:pointer}
+#park-reading {border-radius:8px;background:var(--paper);padding:10px 12px}
+.forest-gallery {grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.forest-gallery img {width:100%;height:auto}
+@media(max-width:570px){.phones.forest-gallery {grid-template-columns:1fr}.park-key {gap:6px;font-size:12px}}

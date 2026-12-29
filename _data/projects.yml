@@ -24,16 +24,19 @@ vision:
   demo: true
 parking:
   label: 千预千寻
-  image: arch-parking.svg
-  action: 预测与推荐
+  github: qyqx
+  commit: 4b0a0472d685585173377e27dbca754a542cb664
+  image: parking.jpg
+  video: true
+  action: 小程序实录与回测
+  demo: true
+  text: 我把车位预测接入停车查询。Java 按车库整理历史序列，Flask 输出未来 720 小时的预测。用 28 个场库做留出回测，检查模型在哪些场景更准。
 forest:
   label: 天眼卫林
-  image: arch-forest.svg
-  action: 火情预警
-firebreak:
-  label: 火线“睛”英
-  image: arch-firebreak.svg
-  action: 隔离带建模
+  image: forest-upload.jpg
+  action: 系统界面与推演
+  demo: true
+  text: 我带队完成了火情检测系统。用 YOLOv5 识别监测画面中的火焰，再单独建模风向与可燃物对蔓延的影响，用 MATLAB 推演火场边界。
 orders:
   label: 门店订单
   image: orders.png

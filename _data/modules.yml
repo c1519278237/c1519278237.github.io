@@ -37,19 +37,18 @@ vision:
   - {module: '轨迹绘制', tech: 'OpenCV、检测框中心点距离关联', work: '独立脚本读取逐帧标签，按距离连接检测框中心。每条路径最多回看 15 段，只画短于 20 像素的线段。'}
 
 parking:
-  - {module: '数据准备', tech: '停车数据采集、数据集构建', work: '收集停车数据并构建数据集，为比较预测模型和后续调参提供输入。'}
-  - {module: '车位预测', tech: 'fbprophet 时间序列预测', work: '参与比较主流预测模型，选用 fbprophet，搭建运行环境、部署模型并调整参数。'}
-  - {module: '个性化推荐', tech: '价格、距离与车位功能综合推荐', work: '结合用户个人数据设计车位推荐算法，让停车费用、出行距离和具体功能需求共同影响选择。'}
+  - {module: '司机端', tech: '微信小程序、JavaScript、WXML、WXSS、Vant Weapp', work: '收集目的地、到达时间和排序方式。列表页携带分页参数请求 /forecast/resultAndSort，附近车库使用单独的 /admin/parking/nearby 接口。'}
+  - {module: '管理端', tech: 'Vue 2.7、Vue Router、Vuex、Element UI、Axios、ECharts、Moment', work: '登录、注册和车库分页对接 Java 接口。车辆流水、反馈和首页图表使用前端示例数据。'}
+  - {module: '业务服务', tech: 'Java 17、Spring Boot 2.7、Spring MVC、RestTemplate', work: '按车库取数，把时间和计数序列封装为 multipart 请求，解析 Flask 返回的四列预测结果并回写。'}
+  - {module: '时序建模', tech: 'Python、Flask、pandas、NumPy、Prophet（原 fbprophet）', work: '按小时向前预测 720 步，返回时刻、点估计和区间上下界。回测在真实采样时刻单独计算。'}
+  - {module: '数据访问', tech: 'MySQL 8、MyBatis-Plus、XML Mapper、Druid、PageHelper', work: '按停车场地址筛选候选，再匹配到达时间前后各 30 分钟的记录。按请求规则在当前结果页内排序。'}
+  - {module: '数据复原', tech: 'CSV、SQL、时间留出法、平均绝对误差', work: '核对 UCI 伯明翰停车记录并计算可用车位。单独生成三个虚拟车库的历史记录，用于接口联调。'}
 
 forest:
-  - {module: '数据与训练', tech: '数据集制作、YOLOv5 训练', work: '制作火情监测数据集，搭建后端模型运行环境并训练检测模型。'}
-  - {module: '监测预警', tech: 'YOLOv5 目标检测', work: '部署检测模型，构建森林防火预警检测系统，识别监测画面中的火情。'}
-  - {module: '火势推演', tech: '森林火势蔓延建模', work: '建立蔓延模型，描述火势随时间的变化，补充单帧检测只能提供当前位置信息的局限。'}
-
-firebreak:
-  - {module: '预测模型', tech: 'YOLOv8、卷积神经网络', work: '扩大数据集收集范围，将预测模型升级至 YOLOv8，为项目提供模型技术支持。'}
-  - {module: '火势推演', tech: '火势蔓延建模、马尔可夫链', work: '在项目的马尔可夫链研究框架下重建森林火势蔓延模型，关注不同时刻的火情变化。'}
-  - {module: '隔离带研究', tech: '林火动态管理、隔离带构建', work: '增加动态管理和隔离带构建功能，支持研究林火发展与隔离带位置之间的关系。'}
+  - {module: '监测界面', tech: 'Vue、Spring Boot', work: '系统提供视频上传和摄像头两种输入入口。上传页选择本地视频，摄像头页提供启动与关闭控制。'}
+  - {module: '火焰检测', tech: '图像标注、YOLOv5、目标检测', work: '整理近千张火焰图像，完成训练环境搭建、300 轮训练与部署，提取画面中的火情线索。'}
+  - {module: '蔓延模型', tech: '马尔可夫链、状态转移矩阵', work: '结合可燃物类型与风向确定各方向传播概率，设置起火点，逐步更新网格状态。'}
+  - {module: '情景推演', tech: 'MATLAB、网格可视化', work: '在不同可燃物、风向和迭代次数下绘制火场范围，为讨论隔离带布局提供依据。'}
 
 orders:
   - {module: '订单接口', tech: 'Java 11、Spring Boot 2.7.5、Spring MVC', work: '创建接口接收顾客和门店编号，保存后返回订单号。确认、取消和支付接口分别更新本地订单状态。'}

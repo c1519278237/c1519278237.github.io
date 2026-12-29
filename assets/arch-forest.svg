@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="984" height="344" viewBox="0 0 984 344" role="img" aria-labelledby="title desc"><title id="title">森林火情监测</title>
-<desc id="desc">基础资料，监测画面，制作火情数据集，初始火情，起始范围与时刻。模型构建，YOLOv5，训练与部署，火势蔓延模型，模拟火势变化。模型任务，目标检测，识别当前火情，范围推演，估计后续影响范围。系统用途，森林防火预警，当前火情监测，蔓延风险分析</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="344" viewBox="0 0 984 344" role="img" aria-labelledby="title desc"><title id="title">监测与火场推演</title>
+<desc id="desc">输入，监测画面，上传视频 · 摄像头，Vue 界面，起火场景，风向 · 可燃物，初始起火点。处理方法，YOLOv5，火焰图像标注，训练与部署，马尔可夫链，方向传播概率，状态转移矩阵。系统输出，火情监测，识别火焰区域，Spring Boot，MATLAB 模拟，迭代网格状态，绘制蔓延范围。应用，预警系统，监测画面，火情线索，方案研究，比较不同场景，讨论隔离带布局</desc>
 <defs>
 <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#d4e1ed"/></pattern>
 <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#406f9f"/></marker>
@@ -18,39 +18,50 @@ text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",s
 <g fill="none"><path d="M224 264.0H246V264.0H264" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M224 264.0H246V264.0H264" class="flow"/></g>
 <g fill="none"><path d="M470 120.0H492V120.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 120.0H492V120.0H510" class="flow"/></g>
 <g fill="none"><path d="M470 264.0H492V264.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 264.0H492V264.0H510" class="flow"/></g>
-<g fill="none"><path d="M716 120.0H738V192.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 120.0H738V192.0H756" class="flow"/></g>
-<g fill="none"><path d="M716 264.0H738V192.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 264.0H738V192.0H756" class="flow"/></g>
-<text x="123" y="36" class="head">基础资料</text>
+<g fill="none"><path d="M716 120.0H738V120.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 120.0H738V120.0H756" class="flow"/></g>
+<g fill="none"><path d="M716 264.0H738V264.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 264.0H738V264.0H756" class="flow"/></g>
+<text x="123" y="36" class="head">输入</text>
 <g class="node"><rect x="22" y="68.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="123" y="113.0" class="title">监测画面</text>
-<text x="123" y="142.0" class="body">制作火情数据集</text>
+<text x="123" y="101.0" class="title">监测画面</text>
+<text x="123" y="130.0" class="body">上传视频 · 摄像头</text>
+<text x="123" y="153.0" class="body">Vue 界面</text>
 </g>
 <g class="node"><rect x="22" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="123" y="257.0" class="title">初始火情</text>
-<text x="123" y="286.0" class="body">起始范围与时刻</text>
+<text x="123" y="245.0" class="title">起火场景</text>
+<text x="123" y="274.0" class="body">风向 · 可燃物</text>
+<text x="123" y="297.0" class="body">初始起火点</text>
 </g>
-<text x="369" y="36" class="head">模型构建</text>
+<text x="369" y="36" class="head">处理方法</text>
 <g class="key"><rect x="268" y="68.0" width="202" height="104" rx="14" fill="#174577" stroke="#174577" stroke-width="1.5"/>
-<text x="369" y="113.0" class="title">YOLOv5</text>
-<text x="369" y="142.0" class="body">训练与部署</text>
+<text x="369" y="101.0" class="title">YOLOv5</text>
+<text x="369" y="130.0" class="body">火焰图像标注</text>
+<text x="369" y="153.0" class="body">训练与部署</text>
 </g>
-<g class="node"><rect x="268" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="369" y="257.0" class="title">火势蔓延模型</text>
-<text x="369" y="286.0" class="body">模拟火势变化</text>
+<g class="key"><rect x="268" y="212.0" width="202" height="104" rx="14" fill="#174577" stroke="#174577" stroke-width="1.5"/>
+<text x="369" y="245.0" class="title">马尔可夫链</text>
+<text x="369" y="274.0" class="body">方向传播概率</text>
+<text x="369" y="297.0" class="body">状态转移矩阵</text>
 </g>
-<text x="615" y="36" class="head">模型任务</text>
+<text x="615" y="36" class="head">系统输出</text>
 <g class="node"><rect x="514" y="68.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="615" y="113.0" class="title">目标检测</text>
-<text x="615" y="142.0" class="body">识别当前火情</text>
+<text x="615" y="101.0" class="title">火情监测</text>
+<text x="615" y="130.0" class="body">识别火焰区域</text>
+<text x="615" y="153.0" class="body">Spring Boot</text>
 </g>
 <g class="node"><rect x="514" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="615" y="257.0" class="title">范围推演</text>
-<text x="615" y="286.0" class="body">估计后续影响范围</text>
+<text x="615" y="245.0" class="title">MATLAB 模拟</text>
+<text x="615" y="274.0" class="body">迭代网格状态</text>
+<text x="615" y="297.0" class="body">绘制蔓延范围</text>
 </g>
-<text x="861" y="36" class="head">系统用途</text>
-<g class="node"><rect x="760" y="140.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="861" y="173.0" class="title">森林防火预警</text>
-<text x="861" y="202.0" class="body">当前火情监测</text>
-<text x="861" y="225.0" class="body">蔓延风险分析</text>
+<text x="861" y="36" class="head">应用</text>
+<g class="node"><rect x="760" y="68.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="861" y="101.0" class="title">预警系统</text>
+<text x="861" y="130.0" class="body">监测画面</text>
+<text x="861" y="153.0" class="body">火情线索</text>
+</g>
+<g class="node"><rect x="760" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="861" y="245.0" class="title">方案研究</text>
+<text x="861" y="274.0" class="body">比较不同场景</text>
+<text x="861" y="297.0" class="body">讨论隔离带布局</text>
 </g>
 </svg>

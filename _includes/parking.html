@@ -1,0 +1,46 @@
+<section id="demo">
+  <div class="heading"><h2>小程序实录</h2><a href="https://github.com/c1519278237/qyqx/tree/main/miniprogram">查看小程序源码 {% include icon.html name="out" %}</a></div>
+  <div class="capture">
+    <video controls playsinline muted preload="none" poster="/assets/parking.jpg" width="960" height="540" src="/assets/parking.mp4" aria-label="在千预千寻小程序选择到达时间并打开停车场列表"></video>
+    <div><h3>出发前先选到达时间</h3><p>司机选择预计到达时刻，进入候选车库列表。停车场的当前空位和到达时刻的预测值有不同用途。</p><small>项目原始演示片段，7 秒，无声。下方是同期小程序页面。</small></div>
+  </div>
+  <div class="phones gallery-title">
+    <a data-shot href="/assets/parking-query.jpg"><img src="/assets/parking-query.jpg" width="454" height="806" alt="小程序的停车查询入口" loading="lazy">输入目的地</a>
+    <a data-shot href="/assets/parking-time.jpg"><img src="/assets/parking-time.jpg" width="453" height="807" alt="选择到达时间的滚轮" loading="lazy">选择时间</a>
+    <a data-shot href="/assets/parking-garages.jpg"><img src="/assets/parking-garages.jpg" width="463" height="819" alt="车库候选列表" loading="lazy">比较车库</a>
+    <a data-shot href="/assets/parking-feedback.jpg"><img src="/assets/parking-feedback.jpg" width="506" height="836" alt="小程序反馈入口" loading="lazy">提交反馈</a>
+  </div>
+  <div class="heading gallery-title"><h2>Java 与 Flask 联调</h2><a href="/assets/parking-response.json">查看实测响应 {% include icon.html name="out" %}</a></div>
+  <div class="capture">
+    <a data-shot href="/assets/parking-admin.png"><img width="2160" height="1050" src="/assets/parking-admin.png" loading="lazy" alt="本地管理后台的演示园区东库、西库和南库，容量分别是 120、180 和 240"></a>
+    <div><h3>管理端读到了哪些车库？</h3><p>我用测试账号在 Vue 页面注册、登录，打开车库总览。页面从 Spring Boot 接口读回三条记录，和 H2 库里的名称及容量一致。</p><small>本地构建实拍，点击可放大。</small></div>
+  </div>
+  <p>我按实体类和 SQL 查询复原了 10 张表，在 H2 内存库写入三座虚拟车库各 720 小时的历史记录。Spring Boot 请求 Flask 三次，成功写入 2,160 条预测。查询 7 月 1 日 09:00 的“演示园区”返回 3 座车库，缩小到“东门”后返回 1 座。</p>
+  <p class="caption">这次接口测试使用合成数据。下方回测使用英国伯明翰的历史观测，两组数据独立。</p>
+</section>
+<section id="backtest">
+  <div class="heading"><h2>模型比上周同期更准吗？</h2><a href="https://github.com/c1519278237/qyqx/blob/main/forecast/backtest.py">回测脚本 {% include icon.html name="out" %}</a></div>
+  <p>我留出 2016 年 12 月 13 日至 19 日，用此前的数据逐库拟合。在有训练和测试记录的 28 座车库中，Prophet 在 4 座的平均绝对误差低于上周同期法。合并全部 3,264 个观测点，上周同期法的平均误差最小。</p>
+  <div class="parking-summary">
+    <div><small>上周同期</small><b>72.00</b></div>
+    <div><small>Prophet</small><b>96.66</b></div>
+    <div><small>最近一次读数</small><b>236.70</b></div>
+  </div>
+  <p class="caption">平均绝对误差按车位数计算，越小越好。上周同一时刻前后 15 分钟内无读数时，使用训练期末次读数，共回退 153 次。</p>
+  <div class="park-chart">
+    <div class="park-filters" hidden>
+      <label>停车场<select id="park-lot"></select></label>
+      <label>观测日<select id="park-day"></select></label>
+    </div>
+    <p id="park-status" role="status">正在读取分场库的回测数据…</p>
+    <div id="park-panel" hidden>
+      <div class="park-key"><span>实际空位</span><span>Prophet</span><span>上周同期法</span></div>
+      <svg id="park-plot" role="img" aria-label="选中场库在当天各观测时刻的空位数及两种预测"></svg>
+      <label class="park-cursor"><span>逐点查看</span><input id="park-step" aria-label="选择观测时刻" type="range" min="0" step="1"></label>
+      <output id="park-reading" for="park-step"></output>
+    </div>
+    <noscript>启用 JavaScript 可逐点查看。也可直接打开下方回测明细。</noscript>
+  </div>
+  <p class="caption">折线连接当日已有观测，缺测时段没有补值。各车库容量不同，跨车库比较时需考虑规模。这里只评估留出周实际采样时刻的空位数，未评估整月逐小时预测。</p>
+  <p class="caption">数据来自 Daniel Stolfi 的 <a href="https://doi.org/10.24432/C51K5Z">Parking Birmingham</a>，由 Birmingham City Council 提供。按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 署名，已去重、过滤异常并换算空位。<a href="https://github.com/c1519278237/qyqx/blob/main/forecast/holdout.csv">查看全部回测明细</a> · <a href="/assets/parking-series.json">图表数据</a></p>
+</section>

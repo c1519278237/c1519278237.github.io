@@ -8,7 +8,7 @@ group: 计算机视觉
 stack: ["Vue 3", "Element Plus", "Python", "Flask", "YOLOv5", "OpenCV", "中心点关联"]
 flow: ["上传视频", "校验格式", "目标检测", "本地回放"]
 repo: https://github.com/c1519278237/yolov5
-order: 3
+order: 6
 ---
 
 ## 我做的工作

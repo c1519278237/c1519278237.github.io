@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="984" height="344" viewBox="0 0 984 344" role="img" aria-labelledby="title desc"><title id="title">车位预测和推荐</title>
-<desc id="desc">数据来源，停车记录，构建时间序列，用户个人数据，停车偏好。信息处理，fbprophet，模型选型与部署，调整预测参数，车位属性，价格、距离与功能。推荐依据，车位预测，估计未来车位情况，偏好匹配，比较候选车位。推荐结果，个性化推荐，给出车位排序</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="344" viewBox="0 0 984 344" role="img" aria-labelledby="title desc"><title id="title">车位预测与查询</title>
+<desc id="desc">业务输入，微信小程序，地点 · 到达时刻，Vant Weapp，运营与数据导入，Vue 2 管理界面，历史 CSV 接口。服务编排，Spring Boot，Java 17 · MVC，RestTemplate。存储与计算，MySQL 8，MyBatis-Plus，地址和时段过滤，Flask · Prophet，按车库单独拟合，逐小时预测。业务输出，候选车库，分页与排序，返回小程序，预测写回，点估计及上下界，保存到 MySQL</desc>
 <defs>
 <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#d4e1ed"/></pattern>
 <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#406f9f"/></marker>
@@ -14,43 +14,49 @@ text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",s
 @media(prefers-reduced-motion:reduce){.flow{display:none}}
 </style></defs>
 <rect width="100%" height="100%" rx="18" fill="#f2f6fb"/><rect width="100%" height="100%" rx="18" fill="url(#dots)"/>
-<g fill="none"><path d="M224 120.0H246V120.0H264" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M224 120.0H246V120.0H264" class="flow"/></g>
-<g fill="none"><path d="M224 264.0H246V264.0H264" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M224 264.0H246V264.0H264" class="flow"/></g>
-<g fill="none"><path d="M470 120.0H492V120.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 120.0H492V120.0H510" class="flow"/></g>
-<g fill="none"><path d="M470 264.0H492V264.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 264.0H492V264.0H510" class="flow"/></g>
-<g fill="none"><path d="M716 120.0H738V192.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 120.0H738V192.0H756" class="flow"/></g>
-<g fill="none"><path d="M716 264.0H738V192.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 264.0H738V192.0H756" class="flow"/></g>
-<text x="123" y="36" class="head">数据来源</text>
+<g fill="none"><path d="M224 120.0H246V192.0H264" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M224 120.0H246V192.0H264" class="flow"/></g>
+<g fill="none"><path d="M224 264.0H246V192.0H264" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M224 264.0H246V192.0H264" class="flow"/></g>
+<g fill="none"><path d="M470 192.0H492V120.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 192.0H492V120.0H510" class="flow"/></g>
+<g fill="none"><path d="M470 192.0H492V264.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 192.0H492V264.0H510" class="flow"/></g>
+<g fill="none"><path d="M716 120.0H738V120.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 120.0H738V120.0H756" class="flow"/></g>
+<g fill="none"><path d="M716 264.0H738V264.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 264.0H738V264.0H756" class="flow"/></g>
+<text x="123" y="36" class="head">业务输入</text>
 <g class="node"><rect x="22" y="68.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="123" y="113.0" class="title">停车记录</text>
-<text x="123" y="142.0" class="body">构建时间序列</text>
+<text x="123" y="101.0" class="title">微信小程序</text>
+<text x="123" y="130.0" class="body">地点 · 到达时刻</text>
+<text x="123" y="153.0" class="body">Vant Weapp</text>
 </g>
 <g class="node"><rect x="22" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="123" y="257.0" class="title">用户个人数据</text>
-<text x="123" y="286.0" class="body">停车偏好</text>
+<text x="123" y="245.0" class="title">运营与数据导入</text>
+<text x="123" y="274.0" class="body">Vue 2 管理界面</text>
+<text x="123" y="297.0" class="body">历史 CSV 接口</text>
 </g>
-<text x="369" y="36" class="head">信息处理</text>
-<g class="key"><rect x="268" y="68.0" width="202" height="104" rx="14" fill="#174577" stroke="#174577" stroke-width="1.5"/>
-<text x="369" y="101.0" class="title">fbprophet</text>
-<text x="369" y="130.0" class="body">模型选型与部署</text>
-<text x="369" y="153.0" class="body">调整预测参数</text>
+<text x="369" y="36" class="head">服务编排</text>
+<g class="key"><rect x="268" y="140.0" width="202" height="104" rx="14" fill="#174577" stroke="#174577" stroke-width="1.5"/>
+<text x="369" y="173.0" class="title">Spring Boot</text>
+<text x="369" y="202.0" class="body">Java 17 · MVC</text>
+<text x="369" y="225.0" class="body">RestTemplate</text>
 </g>
-<g class="node"><rect x="268" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="369" y="257.0" class="title">车位属性</text>
-<text x="369" y="286.0" class="body">价格、距离与功能</text>
-</g>
-<text x="615" y="36" class="head">推荐依据</text>
+<text x="615" y="36" class="head">存储与计算</text>
 <g class="node"><rect x="514" y="68.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="615" y="113.0" class="title">车位预测</text>
-<text x="615" y="142.0" class="body">估计未来车位情况</text>
+<text x="615" y="101.0" class="title">MySQL 8</text>
+<text x="615" y="130.0" class="body">MyBatis-Plus</text>
+<text x="615" y="153.0" class="body">地址和时段过滤</text>
 </g>
 <g class="node"><rect x="514" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="615" y="257.0" class="title">偏好匹配</text>
-<text x="615" y="286.0" class="body">比较候选车位</text>
+<text x="615" y="245.0" class="title">Flask · Prophet</text>
+<text x="615" y="274.0" class="body">按车库单独拟合</text>
+<text x="615" y="297.0" class="body">逐小时预测</text>
 </g>
-<text x="861" y="36" class="head">推荐结果</text>
-<g class="node"><rect x="760" y="140.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
-<text x="861" y="185.0" class="title">个性化推荐</text>
-<text x="861" y="214.0" class="body">给出车位排序</text>
+<text x="861" y="36" class="head">业务输出</text>
+<g class="node"><rect x="760" y="68.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="861" y="101.0" class="title">候选车库</text>
+<text x="861" y="130.0" class="body">分页与排序</text>
+<text x="861" y="153.0" class="body">返回小程序</text>
+</g>
+<g class="node"><rect x="760" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="861" y="245.0" class="title">预测写回</text>
+<text x="861" y="274.0" class="body">点估计及上下界</text>
+<text x="861" y="297.0" class="body">保存到 MySQL</text>
 </g>
 </svg>
