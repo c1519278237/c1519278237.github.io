@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="877" viewBox="0 0 1200 877" role="img" aria-labelledby="title desc">
-<title id="title">门店订单 · 交易与查询  /  技术架构</title><desc id="desc">服务层定义允许的状态变化，仓储把原状态检查和写入合成一条 SQL。未支付订单可软删除，确认或取消只能成功一次。旧明细没有商品关联，映射时保留空值。</desc>
+<title id="title">门店订单 · 工作台与状态更新  /  技术架构</title><desc id="desc">浏览器不预判哪个请求生效。服务端把原状态和删除标记写入更新条件，页面在请求结束后回查结果。演示工作台只连接本机 H2，支付与退款只改变订单状态。</desc>
 <style>text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}.pulse{animation:flow 1.6s linear infinite;stroke-dasharray:6 8}@keyframes flow{to{stroke-dashoffset:-28}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
 <rect x="0" y="0" width="1200" height="877" fill="#f6f9fe" stroke="none" rx="0" />
 <rect x="0" y="0" width="1200" height="68" fill="#112b50" stroke="none" rx="0" />
 <rect x="24" y="16" width="50" height="36" fill="#305584" stroke="none" rx="8" />
 <text x="49" y="41" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">01</text>
-<text x="94" y="44" font-size="26" font-weight="650" text-anchor="start" fill="#fff">门店订单 · 交易与查询  /  技术架构</text>
+<text x="94" y="44" font-size="26" font-weight="650" text-anchor="start" fill="#fff">门店订单 · 工作台与状态更新  /  技术架构</text>
 <path d="M828 34h41" stroke="#a6cbff" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#a6cbff" transform="translate(874 34) rotate(-90)"/>
 <text x="929" y="40" font-size="16" font-weight="500" text-anchor="middle" fill="#eaf3ff">直接依赖</text>
@@ -26,14 +26,14 @@
 <text x="66" y="827.0" font-size="17" font-weight="650" text-anchor="middle" fill="#405775">持久化</text>
 <rect x="130" y="90" width="318" height="84" fill="#fff" stroke="#cedcec" rx="11" />
 <path d="M2 3h20v14H2z M12 17v4 M7 21h10" stroke="#2457cb" stroke-width="1.9" fill="none" transform="translate(148 108) scale(0.92)"/>
-<text x="297" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">下单请求</text>
-<text x="289" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">顾客 · 门店 · 可选商品</text>
+<text x="297" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">演示工作台</text>
+<text x="289" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">HTML · JavaScript · Fetch</text>
 <path d="M289 174V218" stroke="#2457cb" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(289 222) rotate(0)"/>
-<text x="302" y="204" font-size="14.42" font-weight="580" text-anchor="start" fill="#2457cb">POST /order/create</text>
+<text x="302" y="204" font-size="16" font-weight="580" text-anchor="start" fill="#2457cb">下单 · POST</text>
 <rect x="130" y="223" width="318" height="83" fill="#ecf2ff" stroke="#2457cb" rx="10" />
-<text x="289" y="257" font-size="20" font-weight="650" text-anchor="middle" fill="#2457cb">订单创建入口</text>
-<text x="289" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">接收编号与商品数量</text>
+<text x="289" y="257" font-size="20" font-weight="650" text-anchor="middle" fill="#2457cb">演示目录与下单</text>
+<text x="289" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">demo 商品 · 创建订单</text>
 <path d="M289 307V357" stroke="#2457cb" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(289 362) rotate(0)"/>
 <rect x="130" y="363" width="318" height="265" fill="#fff" stroke="#2457cb" rx="11" />
@@ -64,14 +64,14 @@
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(289 759) rotate(0)"/>
 <rect x="485" y="90" width="318" height="84" fill="#fff" stroke="#cedcec" rx="11" />
 <path d="M2 3h20v14H2z M12 17v4 M7 21h10" stroke="#006f68" stroke-width="1.9" fill="none" transform="translate(503 108) scale(0.92)"/>
-<text x="652" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">订单操作</text>
-<text x="644" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">订单 ID · 目标操作</text>
+<text x="652" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">并发操作</text>
+<text x="644" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">Promise.allSettled</text>
 <path d="M644 174V218" stroke="#006f68" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(644 222) rotate(0)"/>
-<text x="657" y="204" font-size="15.71" font-weight="580" text-anchor="start" fill="#006f68">确认 / 取消 / 支付</text>
+<text x="657" y="204" font-size="16" font-weight="580" text-anchor="start" fill="#006f68">并发提交状态变更</text>
 <rect x="485" y="223" width="318" height="83" fill="#e6f6f0" stroke="#006f68" rx="10" />
 <text x="644" y="257" font-size="20" font-weight="650" text-anchor="middle" fill="#006f68">状态操作入口</text>
-<text x="644" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">将操作交给订单服务</text>
+<text x="644" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">按编号处理各自的请求</text>
 <path d="M644 307V357" stroke="#006f68" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(644 362) rotate(0)"/>
 <rect x="485" y="363" width="318" height="265" fill="#fff" stroke="#006f68" rx="11" />
@@ -92,8 +92,8 @@
 <text x="701" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">区分 404 与 409</text>
 <rect x="485" y="760" width="318" height="94" fill="#fff" stroke="#bdcde5" rx="10" />
 <path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18" stroke="#006f68" stroke-width="1.9" fill="none" transform="translate(503 777) scale(0.9)"/>
-<text x="654" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">OrderDao / orders</text>
-<text x="644" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">按原状态和删除标记更新</text>
+<text x="654" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">H2 · orders</text>
+<text x="644" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">核对原状态和删除标记</text>
 <path d="M644 629V723" stroke="#8299b7" stroke-width="1.8" fill="none" />
 <path d="M644 629V718" stroke="#2457cb" stroke-width="2" fill="none" class="pulse"/>
 <rect x="533" y="714" width="222" height="30" fill="#e6edf9" stroke="none" rx="7" />
@@ -102,14 +102,14 @@
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(644 759) rotate(0)"/>
 <rect x="840" y="90" width="318" height="84" fill="#fff" stroke="#cedcec" rx="11" />
 <path d="M2 3h20v14H2z M12 17v4 M7 21h10" stroke="#6542ad" stroke-width="1.9" fill="none" transform="translate(858 108) scale(0.92)"/>
-<text x="1007" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">查单请求</text>
-<text x="999" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">门店或订单 ID</text>
+<text x="1007" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">订单回查</text>
+<text x="999" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">门店列表与单笔明细</text>
 <path d="M999 174V218" stroke="#6542ad" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#6542ad" transform="translate(999 222) rotate(0)"/>
-<text x="1012" y="204" font-size="16" font-weight="580" text-anchor="start" fill="#6542ad">按店或按单查询</text>
+<text x="1012" y="204" font-size="16" font-weight="580" text-anchor="start" fill="#6542ad">等待两次响应后回查</text>
 <rect x="840" y="223" width="318" height="83" fill="#f2eeff" stroke="#6542ad" rx="10" />
 <text x="999" y="257" font-size="20" font-weight="650" text-anchor="middle" fill="#6542ad">查询入口</text>
-<text x="999" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">选择门店订单或订单明细</text>
+<text x="999" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">按门店或按订单编号查找</text>
 <path d="M999 307V357" stroke="#6542ad" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#6542ad" transform="translate(999 362) rotate(0)"/>
 <rect x="840" y="363" width="318" height="265" fill="#fff" stroke="#6542ad" rx="11" />

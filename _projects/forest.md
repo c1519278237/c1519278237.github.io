@@ -2,10 +2,10 @@
 layout: project
 key: forest
 title: 天眼卫林 · 森林火情监测与蔓延推演
-description: 我带队完成火情检测和蔓延建模。根据原项目材料另写了双网格教学实验，可固定风向、地形和植被，逐步比较不同隔离带布局。
+description: 我带队完成火情识别和蔓延建模。现在可以逐张复查公开模型的检测结果，再在双网格实验中固定风向、地形和植被，比较隔离带布局。
 role: 校级大创项目负责人 · 已结项
 group: 创新训练
-stack: ["YOLOv5", "Vue", "Spring Boot", "马尔可夫链", "MATLAB", "JavaScript", "Canvas 2D"]
+stack: ["YOLOv5", "YOLOv8n", "ONNX", "Python", "OpenCV DNN", "Vue", "Spring Boot", "马尔可夫链", "MATLAB", "JavaScript", "Canvas 2D"]
 flow: ["设定场景", "生成双网格", "同步推演", "比较边界"]
 repo: https://github.com/c1519278237/c1519278237.github.io/tree/main/labs/forest
 order: 8
@@ -16,6 +16,12 @@ order: 8
 2022 年 5 月至 2023 年 5 月，我担任校级大创项目负责人，搭建项目框架、安排分工并负责答辩。我参与制作火焰图像数据集，搭建 YOLOv5 训练环境并完成模型部署，同时研究不同可燃物和风向下的蔓延过程。
 
 检测框标出的是画面中的像素位置。把它转换为林地坐标，还需要相机标定和地形信息。原项目分别验证了监测界面和蔓延模型，推演从预设起火点开始。留存的两张 MATLAB 图分别迭代了 51 次和 96 次，风向、材料和步数都不同，无法单独判断一个条件的影响。
+
+## 公开模型能复现哪些步骤
+
+没有找到原版 YOLOv5 权重与标注后，我用[公开火烟模型](https://huggingface.co/tanzfisch/fire-smoke-yolov8n-onnx)重新跑了四张有明确使用许可的图片。[推理脚本](https://github.com/c1519278237/c1519278237.github.io/tree/main/labs/fire-detection)检查模型文件的校验值，执行缩放填充、推理、坐标还原和同类去重。网页保存了本次结果，改变阈值即可观察哪些框消失。
+
+[打开检测实验](/labs/fire-detection/)，选烟柱图，把阈值从 0.25 提高到 0.30。唯一的烟雾框会被筛掉。河面上高亮的倒影可能被误认，远处山脊的烟则没有检出。这四张图片只用来检查推理过程和错误案例。
 
 ## 怎样让两片虚拟林地可比较
 

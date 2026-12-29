@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="877" viewBox="0 0 1200 877" role="img" aria-labelledby="title desc">
-<title id="title">FtoF · 多模态模拟面试  /  技术架构</title><desc id="desc">实时语音走 WebSocket，面部动作只上传汇总值。评分服务允许视觉数据缺失，结束面试后再由队列触发完整报告。实时通道仍负责协调识别、追问和语音合成。</desc>
+<title id="title">FtoF · 多模态模拟面试  /  技术架构</title><desc id="desc">实时语音走 WebSocket，面部动作只上传汇总值。评分服务允许视觉数据缺失，结束面试后再由队列触发完整报告。本机文字练习独立运行，复用岗位材料，直接请求本机 Qwen。</desc>
 <style>text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}.pulse{animation:flow 1.6s linear infinite;stroke-dasharray:6 8}@keyframes flow{to{stroke-dashoffset:-28}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
 <rect x="0" y="0" width="1200" height="877" fill="#f6f9fe" stroke="none" rx="0" />
 <rect x="0" y="0" width="1200" height="68" fill="#112b50" stroke="none" rx="0" />

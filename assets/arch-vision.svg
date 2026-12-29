@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="877" viewBox="0 0 1200 877" role="img" aria-labelledby="title desc">
-<title id="title">猪群检测 · 逐帧关联与回放  /  技术架构</title><desc id="desc">模型推理和标签导入都向轨迹模块提供逐帧检测框。下载标签后可复现同一输入，单独排查连线。近距离交叉仍会影响身份判断。</desc>
+<title id="title">猪群检测 · 从训练到回放  /  技术架构</title><desc id="desc">训练与网页推理解耦。离线核验直接读取原始 JPEG，网页推理处理转码视频。导出预测框后复算指标，可以观察视频编码带来的差异。</desc>
 <style>text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}.pulse{animation:flow 1.6s linear infinite;stroke-dasharray:6 8}@keyframes flow{to{stroke-dashoffset:-28}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
 <rect x="0" y="0" width="1200" height="877" fill="#f6f9fe" stroke="none" rx="0" />
 <rect x="0" y="0" width="1200" height="68" fill="#112b50" stroke="none" rx="0" />
 <rect x="24" y="16" width="50" height="36" fill="#305584" stroke="none" rx="8" />
 <text x="49" y="41" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">01</text>
-<text x="94" y="44" font-size="26" font-weight="650" text-anchor="start" fill="#fff">猪群检测 · 逐帧关联与回放  /  技术架构</text>
+<text x="94" y="44" font-size="26" font-weight="650" text-anchor="start" fill="#fff">猪群检测 · 从训练到回放  /  技术架构</text>
 <path d="M828 34h41" stroke="#a6cbff" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#a6cbff" transform="translate(874 34) rotate(-90)"/>
 <text x="929" y="40" font-size="16" font-weight="500" text-anchor="middle" fill="#eaf3ff">直接依赖</text>
@@ -26,46 +26,46 @@
 <text x="66" y="827.0" font-size="17" font-weight="650" text-anchor="middle" fill="#405775">文件与状态</text>
 <rect x="130" y="90" width="318" height="84" fill="#fff" stroke="#cedcec" rx="11" />
 <path d="M2 3h20v14H2z M12 17v4 M7 21h10" stroke="#2457cb" stroke-width="1.9" fill="none" transform="translate(148 108) scale(0.92)"/>
-<text x="297" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">上传与模式选择</text>
-<text x="289" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">Vue 3 · Element Plus</text>
+<text x="297" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">训练与导出</text>
+<text x="289" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">PyTorch · 单类 CNN</text>
 <path d="M289 174V218" stroke="#2457cb" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(289 222) rotate(0)"/>
-<text x="302" y="204" font-size="16" font-weight="580" text-anchor="start" fill="#2457cb">读取状态</text>
+<text x="302" y="204" font-size="16" font-weight="580" text-anchor="start" fill="#2457cb">离线训练</text>
 <rect x="130" y="223" width="318" height="83" fill="#ecf2ff" stroke="#2457cb" rx="10" />
-<text x="289" y="257" font-size="20" font-weight="650" text-anchor="middle" fill="#2457cb">GET /api/status</text>
-<text x="289" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">检查本机模型配置</text>
+<text x="289" y="257" font-size="20" font-weight="650" text-anchor="middle" fill="#2457cb">PigTrack · 训练集</text>
+<text x="289" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">栏舍 1 和 2 · 326 帧</text>
 <path d="M289 307V357" stroke="#2457cb" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(289 362) rotate(0)"/>
 <rect x="130" y="363" width="318" height="265" fill="#fff" stroke="#2457cb" rx="11" />
 <rect x="131" y="364" width="316" height="63" fill="#ecf2ff" stroke="none" rx="10" />
 <path d="M2 2h8v8H2z M14 2h8v8h-8z M2 14h8v8H2z M14 14h8v8h-8z" stroke="#2457cb" stroke-width="1.9" fill="none" transform="translate(147 383) scale(1)"/>
-<text x="185" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#2457cb">检测与导入</text>
-<text x="185" y="414" font-size="16" font-weight="550" text-anchor="start" fill="#405775">detector.py</text>
+<text x="185" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#2457cb">模型与核验</text>
+<text x="185" y="414" font-size="16" font-weight="550" text-anchor="start" fill="#405775">train_pig.py</text>
 <rect x="152" y="447" width="6" height="25" fill="#2457cb" stroke="none" rx="3" />
-<text x="171" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">本机检测</text>
-<text x="346" y="466" font-size="16.71" font-weight="480" text-anchor="middle" fill="#405775">YOLOv5 · OpenCV DNN</text>
+<text x="171" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">训练</text>
+<text x="346" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">40×40 网格预测框</text>
 <path d="M150 492h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="152" y="512" width="6" height="25" fill="#2457cb" stroke="none" rx="3" />
-<text x="171" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">标签读取</text>
-<text x="346" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">TXT / ZIP · 按帧号</text>
+<text x="171" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">导出</text>
+<text x="346" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">YOLOv5 兼容输出</text>
 <path d="M150 557h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="152" y="577" width="6" height="25" fill="#2457cb" stroke="none" rx="3" />
-<text x="171" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">检测框</text>
-<text x="346" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">归一化坐标与类别</text>
+<text x="171" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">评估</text>
+<text x="346" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">留出帧与另一栏舍</text>
 <rect x="130" y="760" width="318" height="94" fill="#fff" stroke="#bdcde5" rx="10" />
 <path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18" stroke="#2457cb" stroke-width="1.9" fill="none" transform="translate(148 777) scale(0.9)"/>
-<text x="299" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">本机 ONNX / 已有标签</text>
-<text x="289" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">模型文件由服务端配置</text>
+<text x="299" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">pig.onnx · 792 KB</text>
+<text x="289" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">OpenCV DNN · CPU 推理</text>
 <path d="M289 629V723" stroke="#8299b7" stroke-width="1.8" fill="none" />
 <path d="M289 629V718" stroke="#2457cb" stroke-width="2" fill="none" class="pulse"/>
 <rect x="178" y="714" width="222" height="30" fill="#e6edf9" stroke="none" rx="7" />
-<text x="289" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">输入来源</text>
+<text x="289" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">模型文件</text>
 <path d="M289 744v10" stroke="#2457cb" stroke-width="1.8" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(289 759) rotate(0)"/>
 <rect x="485" y="90" width="318" height="84" fill="#fff" stroke="#cedcec" rx="11" />
 <path d="M2 3h20v14H2z M12 17v4 M7 21h10" stroke="#006f68" stroke-width="1.9" fill="none" transform="translate(503 108) scale(0.92)"/>
-<text x="652" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">任务处理</text>
-<text x="644" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">Axios · FormData</text>
+<text x="652" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">视频任务</text>
+<text x="644" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">Vue 3 · Axios</text>
 <path d="M644 174V218" stroke="#006f68" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(644 222) rotate(0)"/>
 <text x="657" y="204" font-size="16" font-weight="580" text-anchor="start" fill="#006f68">提交媒体</text>
@@ -77,23 +77,23 @@
 <rect x="485" y="363" width="318" height="265" fill="#fff" stroke="#006f68" rx="11" />
 <rect x="486" y="364" width="316" height="63" fill="#e6f6f0" stroke="none" rx="10" />
 <path d="M2 2h8v8H2z M14 2h8v8h-8z M2 14h8v8H2z M14 14h8v8h-8z" stroke="#006f68" stroke-width="1.9" fill="none" transform="translate(502 383) scale(1)"/>
-<text x="540" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#006f68">轨迹合成</text>
+<text x="540" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#006f68">逐帧处理</text>
 <text x="540" y="414" font-size="16" font-weight="550" text-anchor="start" fill="#405775">pipeline.py</text>
 <rect x="507" y="447" width="6" height="25" fill="#006f68" stroke="none" rx="3" />
-<text x="526" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">逐帧解码</text>
-<text x="701" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">FFmpeg · 读取帧率</text>
+<text x="526" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">取框</text>
+<text x="701" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">本机推理或已有标签</text>
 <path d="M505 492h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="507" y="512" width="6" height="25" fill="#006f68" stroke="none" rx="3" />
-<text x="526" y="531" font-size="16.8" font-weight="650" text-anchor="start" fill="#112b50">一对一分配</text>
-<text x="701" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">同类中心距离</text>
+<text x="526" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">分配</text>
+<text x="701" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">同类中心距离排序</text>
 <path d="M505 557h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="507" y="577" width="6" height="25" fill="#006f68" stroke="none" rx="3" />
-<text x="526" y="596" font-size="16.8" font-weight="650" text-anchor="start" fill="#112b50">画线与编码</text>
+<text x="526" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">绘制</text>
 <text x="701" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">缺框重接清空尾迹</text>
 <rect x="485" y="760" width="318" height="94" fill="#fff" stroke="#bdcde5" rx="10" />
 <path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18" stroke="#006f68" stroke-width="1.9" fill="none" transform="translate(503 777) scale(0.9)"/>
 <text x="654" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">Tracker · 内存</text>
-<text x="644" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">容忍漏两帧 · 尾迹至多 15 段</text>
+<text x="644" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">容忍漏两帧 · 至多 15 段</text>
 <path d="M644 629V723" stroke="#8299b7" stroke-width="1.8" fill="none" />
 <path d="M644 629V718" stroke="#2457cb" stroke-width="2" fill="none" class="pulse"/>
 <rect x="533" y="714" width="222" height="30" fill="#e6edf9" stroke="none" rx="7" />
@@ -115,34 +115,34 @@
 <rect x="840" y="363" width="318" height="265" fill="#fff" stroke="#6542ad" rx="11" />
 <rect x="841" y="364" width="316" height="63" fill="#f2eeff" stroke="none" rx="10" />
 <path d="M2 2h8v8H2z M14 2h8v8h-8z M2 14h8v8H2z M14 14h8v8h-8z" stroke="#6542ad" stroke-width="1.9" fill="none" transform="translate(857 383) scale(1)"/>
-<text x="895" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#6542ad">任务管理</text>
+<text x="895" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#6542ad">任务与回放</text>
 <text x="895" y="414" font-size="16" font-weight="550" text-anchor="start" fill="#405775">app.py</text>
 <rect x="862" y="447" width="6" height="25" fill="#6542ad" stroke="none" rx="3" />
-<text x="881" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">本机访问</text>
-<text x="1056" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">校验来源与请求大小</text>
+<text x="881" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">提交</text>
+<text x="1056" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">本机访问与输入校验</text>
 <path d="M860 492h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="862" y="512" width="6" height="25" fill="#6542ad" stroke="none" rx="3" />
-<text x="881" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">分段预览</text>
-<text x="1056" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">视频与标签下载</text>
+<text x="881" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">播放</text>
+<text x="1056" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">支持视频分段读取</text>
 <path d="M860 557h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="862" y="577" width="6" height="25" fill="#6542ad" stroke="none" rx="3" />
-<text x="881" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">结果清理</text>
-<text x="1056" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">删除、到期与容量限制</text>
+<text x="881" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">清理</text>
+<text x="1056" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">删除、过期与容量限制</text>
 <rect x="840" y="760" width="318" height="94" fill="#fff" stroke="#bdcde5" rx="10" />
 <path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18" stroke="#6542ad" stroke-width="1.9" fill="none" transform="translate(858 777) scale(0.9)"/>
 <text x="1009" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">任务临时目录</text>
-<text x="999" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">无声 MP4 或 JPEG · 标签 ZIP</text>
+<text x="999" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">H.264 MP4 或图像 · 标签 ZIP</text>
 <path d="M999 629V723" stroke="#8299b7" stroke-width="1.8" fill="none" />
 <path d="M999 629V718" stroke="#2457cb" stroke-width="2" fill="none" class="pulse"/>
 <rect x="888" y="714" width="222" height="30" fill="#e6edf9" stroke="none" rx="7" />
-<text x="999" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">输出结果</text>
+<text x="999" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">合成与导出</text>
 <path d="M999 744v10" stroke="#2457cb" stroke-width="1.8" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(999 759) rotate(0)"/>
 <path d="M556 629V650H378V754" stroke="#fff" stroke-width="6" fill="none" />
 <path d="M556 629V650H378V754" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
 <path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(378 759) rotate(0)"/>
 <rect x="422.0" y="638" width="90" height="24" fill="#def2ef" stroke="none" rx="6" />
-<text x="467.0" y="656" font-size="15" font-weight="600" text-anchor="middle" fill="#006f68">获取检测框</text>
+<text x="467.0" y="656" font-size="15" font-weight="600" text-anchor="middle" fill="#006f68">加载模型</text>
 <path d="M911 629V675H733V754" stroke="#fff" stroke-width="6" fill="none" />
 <path d="M911 629V675H733V754" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
 <path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(733 759) rotate(0)"/>

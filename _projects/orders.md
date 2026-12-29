@@ -1,15 +1,19 @@
 ---
 layout: project
 key: orders
-title: 门店订单管理后端
+title: 门店订单与并发状态管理
 description: 我在课程工程中开发门店订单模块，复现取消后仍能确认的问题，用条件更新保护订单状态，并发验证重复支付只能成功一次。
 role: 订单业务模块开发
 group: 服务端
-stack: ["Java 11", "Spring Boot 2.7.5", "Spring MVC", "Spring Data JPA", "条件更新", "H2", "JUnit 5"]
+stack: ["Java 11", "Spring Boot 2.7.5", "Spring MVC", "Spring Data JPA", "条件更新", "H2", "JavaScript", "Fetch API", "Promise.allSettled", "JUnit 5"]
 flow: ["校验门店与商品", "保存订单和明细", "按原状态更新", "查单核对结果"]
 repo: https://github.com/c1519278237/jiagou
-order: 5
+order: 6
 ---
+
+## 浏览器怎样还原竞争条件
+
+我为[演示环境](https://github.com/c1519278237/jiagou#readme)加了一个工作台。选中同一笔订单，同时发送两次支付，页面用 Promise.allSettled 收齐两个结果，再查一次明细。两个状态码解释了谁成功，最后一次查询核对最终状态。确认与取消也可以同时提交。测试目录和页面只在启用 demo 且未启用 mysql 时开放。
 
 ## 取消之后，为什么还能确认？
 

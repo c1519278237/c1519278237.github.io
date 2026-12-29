@@ -6,6 +6,7 @@ layout: default
   <h1>{{ page.title | escape }}</h1>
   {% if page.url == '/posts/forecast-replay/' %}<a class="post-project" href="/projects/parking/">查看千预千寻架构、实录与回测 →</a>{% endif %}
   {% if page.url == '/posts/family-rag/' or page.url == '/posts/guiyin-portal/' %}<a class="post-project" href="/projects/alove/">查看归音架构与实机界面 →</a>{% elsif page.url == '/posts/interview-feedback/' %}<a class="post-project" href="/projects/ftof/">查看 FtoF 架构与面试实录 →</a>{% endif %}
+  {% if page.url == '/posts/pigtrack-transfer/' %}<a class="post-project" href="/projects/vision/#demo">查看实拍检测和模型架构 →</a>{% endif %}
   <div class="prose">{{ content }}</div>
   <nav class="end-links" aria-label="文章导航">
     <a href="{{ '/blog/' | relative_url }}">全部文章</a>

@@ -8,15 +8,16 @@ layout: default
     <h1>{{ page.title | escape }}</h1>
     <p>{{ page.description | escape }}</p>
     <div class="case-links">
+      {% assign media = site.data.projects[page.key] %}{% if media.demo %}<a href="#demo">{{ media.action }}</a>{% endif %}
       <a href="#architecture">技术架构</a>
       <a href="#design">实现架构</a>
       <a href="#technologies">分层技术栈</a>
       {% if page.key == 'parking' %}<a href="#backtest">交互回测</a>{% endif %}
-      {% assign media = site.data.projects[page.key] %}{% if media.demo %}<a href="#demo">{{ media.action }}</a>{% elsif page.key == 'portfolio' %}<a href="/">访问首页</a>{% endif %}
       <a href="#implementation">实现过程</a>
       {% if page.repo %}<a href="{{ page.repo }}">源码 {% include icon.html name="github" %}</a>{% endif %}
     </div>
   </header>
+  {% include demo.html %}
   {% include architecture.html %}
   <section id="technologies">
     <h2>分层技术栈</h2>
@@ -25,7 +26,6 @@ layout: default
       <tbody>{% for m in components %}<tr><th scope="row">{{ m.module }}</th><td>{{ m.tech }}</td><td>{{ m.work }}</td></tr>{% endfor %}</tbody>
     </table>
   </section>
-  {% include demo.html %}
   <div class="prose" id="implementation">{{ content }}</div>
   <nav class="end-links" aria-label="项目导航">
     <a href="/projects/">← 全部项目</a>

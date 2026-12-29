@@ -38,6 +38,9 @@ ftof:
 - module: 会话收尾
   tech: React Hooks、Promise、Axios、JUnit 5
   work: 串行上传累计摘要，退出时冻结快照。提交失败可保留原值重试，暂停或结束得到确认后才断开 WebSocket。
+- module: 本机文字练习
+  tech: React 18、Vite、Node.js、Qwen2.5-7B-Instruct
+  work: 复用四个岗位的出题规则和参考资料，固定调用本机 Chat Completions 服务。面试内容只存在当前页面，三题后逐项显示反馈，不写入正式面试历史。
 alove:
 - module: 桌面启动
   tech: Python、pywebview 6、WebView2
@@ -45,12 +48,15 @@ alove:
 - module: 网页交互
   tech: HTML、CSS、JavaScript、Fetch API
   work: 通过同源接口操作个人资料和聊天记录。长辈模式保留在当前浏览器，历史对话按登录账号从服务端读取。
+- module: 本机推理
+  tech: Qwen2.5-7B-Instruct、PyTorch、Transformers、safetensors
+  work: 从磁盘读取权重和聊天模板。推理与门户分进程运行，只接收回环地址上的文字请求。保留回答的模型名称，重开会话后也能核对。
 - module: 会话与存储
   tech: FastAPI、StaticFiles、SQLite、SQLAlchemy
   work: 两个入口使用相同数据库路径，接口先校验会话归属再继续对话。管理接口支持本机数据库备份。
 - module: 网页朗读
   tech: edge-tts、asyncio、Web Speech API
-  work: 服务端向语音服务请求音频并设置超时。在线生成失败时尝试设备端朗读，用户可以停止播放。
+  work: 在线语音合成超时后尝试设备端朗读，用户可以停止播放。本机模型模式只显示文字。
 - module: 家庭客户端
   tech: Flutter、Dart 3、Riverpod 2、GoRouter、Dio 5
   work: 管理登录状态和页面路由，连接家庭资料、授权与对话接口。提问时先上传图片，再随文字发送媒体编号。
@@ -91,6 +97,9 @@ alove:
   tech: pytest 8、FastAPI TestClient
   work: 通过上传和检索用例检查命中标题、得分与状态码，另测表达样本未获授权时的拒绝响应和声线服务回退。
 vision:
+- module: 训练与评估
+  tech: PyTorch、AdamW、ONNX、NumPy
+  work: 用 PigTrack 的 326 帧画面从头训练单类检测器，分别在同源留出画面和另一栏舍按 IoU 至少 0.50 逐帧匹配人工框。
 - module: 操作界面
   tech: Vue 3、Vite、Element Plus、Axios
   work: 查询本机模型配置，提交媒体与可选标签。当前标签页保存任务信息，刷新后可继续查看结果。
@@ -98,8 +107,8 @@ vision:
   tech: Python、Flask、Werkzeug
   work: 限制为本机使用，检查请求来源、上传体积及媒体类型。任务使用独立临时目录，失败时清理文件。
 - module: 检测与导入
-  tech: YOLOv5 ONNX、OpenCV DNN、ZIP
-  work: 本机模型逐帧推理，同类框执行非极大值抑制。导入已有标签时检查帧号和归一化坐标，缺号按空帧处理。
+  tech: 自训 CNN、OpenCV DNN、YOLOv5 兼容输出
+  work: 模型文件约 792 KB，可在 CPU 运行。每帧按置信度筛选并去重。也可导入已有标签，缺少对应文件时保留空帧。
 - module: 轨迹关联
   tech: 中心距离、同类一对一匹配
   work: 按距离从小到大分配。最多容忍连续漏两帧，重接后清空尾迹。交叉时可能出现编号交换。
@@ -126,21 +135,30 @@ parking:
   tech: CSV、SQL、时间留出法、平均绝对误差
   work: 核对 UCI 伯明翰停车记录并计算可用车位。单独生成三个虚拟车库的历史记录，用于接口联调。
 - module: 接口验证
-  tech: H2、JUnit 5、pytest、Node.js
-  work: 实测两个批次并发重跑，逐条核对记录编号。另测区间宽度为零、错误时刻、分页顺序和小程序重试。
+  tech: MySQL 8.4、H2、JUnit 5、pytest、Node.js
+  work: 两种数据库均验证了并发重跑、逐条保留编号和历史不足时整批不写入。另测错误时刻、分页顺序和小程序重试。
+- module: 浏览器联调
+  tech: Spring Boot、Fetch、AbortController
+  work: 同源页面直接请求到达查询接口，按地点与时间展示预测和车库资料。切换条件会取消旧请求，半点保留相邻两个时段。
 forest:
 - module: 监测界面
   tech: Vue、Spring Boot
   work: 系统提供视频上传和摄像头两种输入入口。上传页选择本地视频，摄像头页提供启动与关闭控制。
 - module: 火焰检测
   tech: 图像标注、YOLOv5、目标检测
-  work: 整理近千张火焰图像，完成训练环境搭建、300 轮训练与部署，提取画面中的火情线索。
+  work: 原答辩材料记录了近千张火焰图像的整理与 300 轮训练。我负责训练环境搭建和模型部署。
 - module: 蔓延模型
   tech: 马尔可夫链、状态转移矩阵
   work: 结合可燃物类型与风向确定各方向传播概率，设置起火点，逐步更新网格状态。
 - module: 情景推演
   tech: MATLAB、网格可视化
   work: 在不同可燃物、风向和迭代次数下绘制火场范围，为讨论隔离带布局提供依据。
+- module: 公开模型检测
+  tech: Python、Pillow、OpenCV DNN、YOLOv8n ONNX
+  work: 校验模型摘要，对四张公开照片执行 CPU 推理，按类别去除重叠框。启动本机服务后支持选择 JPEG 或 PNG 复查。
+- module: 检测结果复核
+  tech: Canvas 2D、JSON、Fetch
+  work: 将检测框叠加到照片，可筛选类别和分数并导出像素坐标。保留河面反光疑似误检与山脊烟雾漏检。
 - module: 教学模型
   tech: JavaScript、八邻域元胞自动机、确定性采样
   work: 重新实现 90 × 68 的双网格。两侧共享起点、地形和随机数，单独改变右侧条带，比较同一步的边界。
@@ -148,6 +166,12 @@ forest:
   tech: Canvas 2D、TypedArray、浏览器事件
   work: 按步缓存状态，支持暂停、单步、倍速和回看。曲线展示累计过火格数，两侧同时显示正在燃烧的格数。
 orders:
+- module: 订单工作台
+  tech: HTML、CSS、JavaScript、Fetch
+  work: 仅在本机 demo 演示库提供页面。查询门店、下单和查明细均调用同源接口。展开操作记录可查看请求体、状态码和响应。
+- module: 并发回查
+  tech: Promise.allSettled、HTTP 409
+  work: 同一订单可同时发起两笔支付请求，或并发确认与取消。等待两个请求完成后按门店回查，显示实际生效的状态。
 - module: 接口与错误
   tech: Java 11、Spring Boot 2.7.5、Spring MVC
   work: 保留课程下单请求和成功文本，支持可选商品列表。参数错误、实体缺失和状态冲突分别返回 400、404 和 409。
@@ -162,23 +186,32 @@ orders:
   work: 按门店读取订单及商品，按订单编号批量补齐旧明细。返回来源、数量和时间，新明细另含商品名称及当前标价。
 - module: 回归验证
   tech: JUnit 5、内嵌 Tomcat、H2 内存库
-  work: 自动化测试覆盖非法输入、跨店商品、删除和支付竞争。独立启动打包后的服务，用 30 次 HTTP 请求复查状态和明细。
+  work: Maven 共 15 项测试。浏览器完成 47 个请求，包括取消后再确认、重复支付、确认与取消竞争产生的 3 次 409。
 drama:
 - module: 工作台
   tech: HTML、CSS Grid、JavaScript
-  work: 管理场景顺序、对白和角色小传，逐镜修改景别、时长和审阅状态。时间线随内容更新。
+  work: 编辑角色、台词、时长和审阅状态。按镜导入画面，时间线同步提供缩略图与起始时间。
 - module: 项目接口
   tech: Python 3.12、FastAPI、Pydantic
   work: 校验原文和分镜文档。创建、读取与更新共用结构定义，拒绝空镜头、无效时长和未登记的角色。
 - module: 本地拆分
   tech: Planner 接口、LinePlanner
   work: 按行识别场景和对白，整理角色表，按文本长度估算对白时长。作者可保留原稿另建拆分版本。
+- module: 模型草稿
+  tech: Qwen2.5-7B-Instruct、Chat Completions、JSON
+  work: 仅在用户启用后访问本机回环服务。实测一段原创故事得到两场三镜。模型不可用时明确报错，可改选按行拆分。
+- module: 素材管理
+  tech: Pillow、SHA-256、本机文件系统
+  work: 从作者导入的静态画面读取方向，重新编码后以内容摘要标识。图片按项目分开保存，版本文档引用素材。
+- module: 视频导出
+  tech: Pillow、imageio-ffmpeg、H.264
+  work: 按时长和镜头运动计算每帧取景范围，烧录字幕，编码为 720p、24 fps 的无声 MP4。预览与下载复用同一文件。
 - module: 持久化
   tech: SQLite、参数化 SQL
   work: 按项目编号和版本号更新文档。写入过期版本时返回 HTTP 409，防止旧页面覆盖新稿。
 - module: 导出与验证
   tech: CSV、TXT、pytest、TestClient
-  work: 按保存顺序导出剧本与分镜。14 项自动化测试覆盖版本冲突、重开项目、异常输入和导出内容等场景。
+  work: 按保存顺序导出剧本和分镜。17 项测试覆盖冲突、重开、素材隔离、非法输入和实际视频编解码。
 portfolio:
 - module: 内容构建
   tech: Jekyll、Liquid、YAML、Markdown

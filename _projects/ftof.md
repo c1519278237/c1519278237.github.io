@@ -5,12 +5,18 @@ title: FtoF · 多模态模拟面试
 description: 为求职者提供多轮口语面试练习。我担任项目负责人，接入轮次管理、数字面试官和浏览器端面部动作分析，让反馈能区分回答内容与表达表现。
 role: 项目负责人 · 多轮面试、数字人与视觉分析
 group: AI 应用
-stack: ["Java 21", "Spring Boot 4", "Spring AI", "React 18", "TypeScript", "WebSocket", "Qwen3 ASR / TTS", "Three.js", "MediaPipe", "PostgreSQL / pgvector", "Redis Streams", "MinIO", "Docker Compose"]
+stack: ["Java 21", "Spring Boot 4", "Spring AI", "Node.js", "Qwen2.5-7B-Instruct", "React 18", "TypeScript", "WebSocket", "Qwen3 ASR / TTS", "Three.js", "MediaPipe", "PostgreSQL / pgvector", "Redis Streams", "MinIO", "Docker Compose"]
 flow: [配置轮次, 语音问答, 汇总面部动作, 生成反馈]
 repo: https://github.com/c1519278237/FtoF
 post: /posts/interview-feedback/
 order: 3
 ---
+
+## 用三题看模型如何接续回答
+
+[本机文字练习](https://github.com/c1519278237/FtoF/blob/main/frontend/local/interview.mjs)从四种岗位中选择一套技能材料。每次提交携带当前问答记录。模型先了解项目，再沿候选人的回答追问，三题后返回逐题建议。录屏中的图书检索项目和标注数据是练习情境。
+
+我用 Qwen2.5-7B-Instruct 实测了四次请求，并运行了 6 项本机模式测试和 3 项原有前端测试。文字模式可以单独演示。下面的语音链路仍由 Java 服务处理，依赖语音识别与合成配置。
 
 ## 项目分工
 

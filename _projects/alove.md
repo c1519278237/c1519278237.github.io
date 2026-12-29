@@ -5,7 +5,7 @@ title: 归音 · 家庭 AI 助手
 description: 我为异地家庭开发了带授权校验的知识问答和语音交互。桌面窗口与浏览器共用一个本机服务，手机端可上传资料、拍图提问，回答下方能逐条核对检索到的原文。
 role: 全栈开发
 group: AI 应用
-stack: ["pywebview", "WebView2", "JavaScript", "Flutter", "Riverpod", "Dio", "Python 3.12+", "FastAPI", "DeepSeek", "混合检索 RAG", "SQLAlchemy 2", "SQLite / PostgreSQL", "asyncio", "Docker Compose"]
+stack: ["pywebview", "WebView2", "JavaScript", "Flutter", "Riverpod", "Dio", "Python 3.12+", "FastAPI", "Qwen2.5-7B-Instruct", "PyTorch", "Transformers", "DeepSeek", "混合检索 RAG", "SQLAlchemy 2", "SQLite / PostgreSQL", "asyncio", "Docker Compose"]
 flow: [家人上传资料, 分块建立索引, 按授权检索, 回看原文]
 repo: https://github.com/c1519278237/Alove
 post: /posts/guiyin-portal/
@@ -44,6 +44,6 @@ order: 1
 
 [回归测试](https://github.com/c1519278237/Alove/blob/main/services/api/tests/test_message_evidence.py)先让长辈检索到四条资料，结束对话后重新打开，再修改一条、删除一条，确认只剩原来的后两条。撤销授权后，能查看的条目降为零。同一家庭的另一位成员也不能用消息编号读取这份记录。
 
-本次在隔离的 SQLite 和演示模型下跑通 21 项后端测试、4 项 Flutter 测试。检索记录说明系统当时取回了哪些资料。要判断回答有没有忠实复述原文，还需单独对照核验。旧版消息没有保存引用，升级后也不会用新资料补写来源。
+本机模式接入后，25 项后端测试和 4 项 Flutter 测试通过。另用[本机文字模型](https://github.com/c1519278237/Alove/blob/main/docs/LOCAL_MODEL.md)检查一份虚构日程，模型答对了聚餐时间、接送人和接送时间。检索记录说明系统当时取回了哪些资料。要判断回答有没有忠实复述原文，还需单独对照核验。旧版消息没有保存引用，升级后也不会用新资料补写来源。
 
 技术依据　[客户端依赖](https://github.com/c1519278237/Alove/blob/704683edce1ee7155d919b710462bbfadab546c4/apps/mobile/pubspec.yaml) · [后端依赖](https://github.com/c1519278237/Alove/blob/704683edce1ee7155d919b710462bbfadab546c4/services/api/pyproject.toml) · [周报调度](https://github.com/c1519278237/Alove/blob/704683edce1ee7155d919b710462bbfadab546c4/services/api/app/jobs.py)

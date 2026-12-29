@@ -11,7 +11,7 @@
       </article>
       <article id="skill-services" data-topic="RAG 与后端">
         <h3>家庭问答中，哪些资料可以发给模型？</h3>
-        <ul class="tools"><li>FastAPI</li><li>DeepSeek</li><li>混合检索</li><li>Spring Boot</li><li>JPA</li></ul>
+        <ul class="tools"><li>FastAPI</li><li>Qwen2.5</li><li>混合检索</li><li>Spring Boot</li><li>JPA</li></ul>
         <p>归音先检查家庭关系和文档权限，再结合向量相似度与查询词覆盖率选取片段。重新打开历史消息时，服务会复核授权和原文。门店订单服务则把状态校验放进同一条数据库更新语句，避免并发重复支付。</p>
         <ol><li>文档分块</li><li>筛选权限</li><li>混合排序</li><li>返回来源</li></ol>
         <div><a href="/posts/family-rag/#rag-demo">试用检索示例</a><a href="/projects/alove/">归音架构</a><a href="/projects/orders/">订单接口</a></div>
@@ -19,9 +19,9 @@
       <article id="skill-media" data-topic="语音、视觉与端侧">
         <h3>如何让数字面试官跟着语音开口？</h3>
         <ul class="tools"><li>WebSocket</li><li>Web Audio</li><li>Three.js</li><li>MediaPipe</li><li>Flutter</li></ul>
-        <p>我在 FtoF 中用播放音频的振幅控制 VRM 人物的张嘴幅度。同时在浏览器内提取候选人的面部动作，定期汇总给后端评估。在归音中，我还接入了图片提问和设备朗读。</p>
+        <p>我在 FtoF 中用播放音频的振幅控制 VRM 人物的张嘴幅度。同时在浏览器内提取候选人的面部动作，定期汇总给后端评估。在猪群检测中，我用 326 帧画面训练单类 CNN，导出 ONNX 后分别在原图和上传视频上核对漏检。</p>
         <ol><li>识别回答</li><li>生成追问</li><li>合成语音</li><li>驱动嘴形</li></ol>
-        <div><a href="/projects/ftof/">模拟面试</a><a href="/projects/alove/">移动端对话</a><a href="/projects/vision/">视频轨迹分析</a></div>
+        <div><a href="/projects/ftof/">模拟面试</a><a href="/projects/alove/">移动端对话</a><a href="/projects/vision/">视频轨迹分析</a><a href="/posts/pigtrack-transfer/">跨栏舍评估</a></div>
       </article>
       <article id="skill-web" data-topic="前端与异步交互">
         <h3>快速切换仓库时，怎样避免显示旧结果？</h3>
@@ -42,7 +42,7 @@
         <ul class="tools"><li>项目分工</li><li>数据集制作</li><li>YOLOv5</li><li>火势蔓延建模</li></ul>
         <p>在天眼卫林项目中，我作为负责人制定框架、安排分工并负责答辩，也参与数据集制作和检测模型部署。我们用马尔可夫链描述火势转移，把不同林地与风向下的推演交给 MATLAB 展示，讨论隔离带选址。</p>
         <ol><li>划分任务</li><li>制作数据集</li><li>检测火情</li><li>模拟蔓延</li></ol>
-        <div><a href="/projects/forest/">天眼卫林</a><a href="/labs/forest/">试用双网格实验</a><a href="/#media">数字媒体作品</a></div>
+        <div><a href="/projects/forest/">天眼卫林</a><a href="/labs/fire-detection/">检查火烟误检</a><a href="/labs/forest/">试用双网格实验</a><a href="/#media">数字媒体作品</a></div>
       </article>
     </div>
   </div>

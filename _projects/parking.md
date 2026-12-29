@@ -7,7 +7,7 @@ role: 国家级大创项目负责人
 group: 创新训练
 repo: https://github.com/c1519278237/qyqx
 post: /posts/forecast-replay/
-stack: ["微信小程序", "Vue 2", "Spring Boot", "MyBatis-Plus", "MySQL", "Flask", "Prophet"]
+stack: ["微信小程序", "Vue 2", "Spring Boot", "MyBatis-Plus", "MySQL 8.4", "Druid", "H2", "Flask", "Prophet"]
 flow: ["微信小程序与管理端", "Spring Boot 调度", "MySQL 和 Prophet", "返回候选车库与时段"]
 order: 2
 ---
@@ -36,7 +36,7 @@ order: 2
 
 ## 两种验证回答不同问题
 
-[联调测试](https://github.com/c1519278237/qyqx/blob/main/backend/src/test/java/com/example/parking/ForecastIT.java)使用三座合成车库和 H2 内存库，实际调用 Flask。两个批次并发重跑后，2,160 条预测全部保留原编号。第三座车库历史不足时，前两座的预测也没有被部分更新。
+[联调测试](https://github.com/c1519278237/qyqx/blob/main/backend/src/test/java/com/example/parking/ForecastIT.java)使用三座合成车库，分别连接 H2 和 [MySQL 8.4 新库](https://github.com/c1519278237/qyqx/blob/main/database/mysql_demo.py)，实际调用 Flask 与 Prophet。两个批次并发重跑后，2,160 条预测全部保留原编号。第三座车库历史不足时，前两座的预测也没有被部分更新。
 
 模型误差则用伯明翰 28 个停车场的历史观测单独回测。按留出周的平均绝对误差比较，Prophet 只在 4 个停车场优于上周同期法。这个结果提醒我，评估新模型时要保留周期性基线。
 
@@ -44,4 +44,4 @@ order: 2
 
 ## 旧库升级如何保留已有预测
 
-[升级工具](https://github.com/c1519278237/qyqx/tree/main/database)先检查同一车库、同一时刻是否有多行预测。遇到重复会列出冲突组并停止，留给维护者核对。确认无冲突后再增加联合唯一索引，并允许零宽区间的位置字段为空。升级流程在 H2 上验证，原生 MySQL 仍需单独复测。
+[升级工具](https://github.com/c1519278237/qyqx/tree/main/database)先检查同一车库、同一时刻是否有多行预测。遇到重复会列出冲突组并停止，留给维护者核对。确认无冲突后再增加联合唯一索引，并允许零宽区间的位置字段为空。旧库迁移在 H2 上验证。此次 MySQL 联调从新库开始，未覆盖原有 MySQL 库的升级。

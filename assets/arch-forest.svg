@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="877" viewBox="0 0 1200 877" role="img" aria-labelledby="title desc">
-<title id="title">天眼卫林 · 历史项目与教学实验  /  技术架构</title><desc id="desc">检测框只给出图像位置。历史推演另设起点，未将检测框转换成林地坐标。网页实验依据建模思路新写，未读取原模型权重、MATLAB 程序或实测林地。</desc>
+<title id="title">天眼卫林 · 原型与两项独立实验  /  技术架构</title><desc id="desc">原项目分别处理监测画面和蔓延场景。照片检测改用公开 YOLOv8n，输出像素框。双网格教学实验从指定格点开始，两者没有自动坐标转换或数据传递。</desc>
 <style>text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}.pulse{animation:flow 1.6s linear infinite;stroke-dasharray:6 8}@keyframes flow{to{stroke-dashoffset:-28}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
 <rect x="0" y="0" width="1200" height="877" fill="#f6f9fe" stroke="none" rx="0" />
 <rect x="0" y="0" width="1200" height="68" fill="#112b50" stroke="none" rx="0" />
 <rect x="24" y="16" width="50" height="36" fill="#305584" stroke="none" rx="8" />
 <text x="49" y="41" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">01</text>
-<text x="94" y="44" font-size="26" font-weight="650" text-anchor="start" fill="#fff">天眼卫林 · 历史项目与教学实验  /  技术架构</text>
+<text x="94" y="44" font-size="26" font-weight="650" text-anchor="start" fill="#fff">天眼卫林 · 原型与两项独立实验  /  技术架构</text>
 <path d="M828 34h41" stroke="#a6cbff" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#a6cbff" transform="translate(874 34) rotate(-90)"/>
 <text x="929" y="40" font-size="16" font-weight="500" text-anchor="middle" fill="#eaf3ff">直接依赖</text>
@@ -26,78 +26,78 @@
 <text x="66" y="827.0" font-size="17" font-weight="650" text-anchor="middle" fill="#405775">可核查结果</text>
 <rect x="130" y="90" width="318" height="84" fill="#fff" stroke="#cedcec" rx="11" />
 <path d="M2 3h20v14H2z M12 17v4 M7 21h10" stroke="#2457cb" stroke-width="1.9" fill="none" transform="translate(148 108) scale(0.92)"/>
-<text x="297" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">监测画面</text>
-<text x="289" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">视频上传与摄像头</text>
+<text x="297" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">原项目</text>
+<text x="289" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">监测视频与模拟场景</text>
 <path d="M289 174V218" stroke="#2457cb" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(289 222) rotate(0)"/>
-<text x="302" y="204" font-size="16" font-weight="580" text-anchor="start" fill="#2457cb">视觉检测</text>
+<text x="302" y="204" font-size="16" font-weight="580" text-anchor="start" fill="#2457cb">历史材料</text>
 <rect x="130" y="223" width="318" height="83" fill="#ecf2ff" stroke="#2457cb" rx="10" />
 <text x="289" y="257" font-size="20" font-weight="650" text-anchor="middle" fill="#2457cb">Vue · Spring Boot</text>
-<text x="289" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">监测界面</text>
+<text x="289" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">MATLAB 模拟</text>
 <path d="M289 307V357" stroke="#2457cb" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(289 362) rotate(0)"/>
 <rect x="130" y="363" width="318" height="265" fill="#fff" stroke="#2457cb" rx="11" />
 <rect x="131" y="364" width="316" height="63" fill="#ecf2ff" stroke="none" rx="10" />
 <path d="M2 2h8v8H2z M14 2h8v8h-8z M2 14h8v8H2z M14 14h8v8h-8z" stroke="#2457cb" stroke-width="1.9" fill="none" transform="translate(147 383) scale(1)"/>
-<text x="185" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#2457cb">火焰识别</text>
-<text x="185" y="414" font-size="16" font-weight="550" text-anchor="start" fill="#405775">YOLOv5</text>
+<text x="185" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#2457cb">项目原型</text>
+<text x="185" y="414" font-size="16" font-weight="550" text-anchor="start" fill="#405775">YOLOv5 · MATLAB</text>
 <rect x="152" y="447" width="6" height="25" fill="#2457cb" stroke="none" rx="3" />
-<text x="171" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">数据准备</text>
-<text x="346" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">近千张图像</text>
+<text x="171" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">画面采集</text>
+<text x="346" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">上传与摄像头</text>
 <path d="M150 492h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="152" y="512" width="6" height="25" fill="#2457cb" stroke="none" rx="3" />
-<text x="171" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">训练</text>
+<text x="171" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">火焰识别</text>
 <text x="346" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">答辩记录 300 轮</text>
 <path d="M150 557h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="152" y="577" width="6" height="25" fill="#2457cb" stroke="none" rx="3" />
-<text x="171" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">画面定位</text>
-<text x="346" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">检测框与火情复核</text>
+<text x="171" y="596" font-size="16.8" font-weight="650" text-anchor="start" fill="#112b50">马尔可夫链</text>
+<text x="346" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">独立设定起点</text>
 <rect x="130" y="760" width="318" height="94" fill="#fff" stroke="#bdcde5" rx="10" />
 <path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18" stroke="#2457cb" stroke-width="1.9" fill="none" transform="translate(148 777) scale(0.9)"/>
-<text x="299" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">监测系统</text>
-<text x="289" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">上传和摄像头界面</text>
+<text x="299" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">监测界面与推演图</text>
+<text x="289" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">51 步与 96 步两组场景</text>
 <path d="M289 629V723" stroke="#8299b7" stroke-width="1.8" fill="none" />
 <path d="M289 629V718" stroke="#2457cb" stroke-width="2" fill="none" class="pulse"/>
 <rect x="178" y="714" width="222" height="30" fill="#e6edf9" stroke="none" rx="7" />
-<text x="289" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">界面留存</text>
+<text x="289" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">原型材料</text>
 <path d="M289 744v10" stroke="#2457cb" stroke-width="1.8" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(289 759) rotate(0)"/>
 <rect x="485" y="90" width="318" height="84" fill="#fff" stroke="#cedcec" rx="11" />
 <path d="M2 3h20v14H2z M12 17v4 M7 21h10" stroke="#006f68" stroke-width="1.9" fill="none" transform="translate(503 108) scale(0.92)"/>
-<text x="652" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">原始模拟场景</text>
-<text x="644" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">可燃物与风向</text>
+<text x="652" y="125" font-size="21" font-weight="650" text-anchor="middle" fill="#112b50">公开照片或本机图片</text>
+<text x="644" y="153" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">JPEG · PNG</text>
 <path d="M644 174V218" stroke="#006f68" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(644 222) rotate(0)"/>
-<text x="657" y="204" font-size="16" font-weight="580" text-anchor="start" fill="#006f68">转移规则</text>
+<text x="657" y="204" font-size="16" font-weight="580" text-anchor="start" fill="#006f68">解码图片</text>
 <rect x="485" y="223" width="318" height="83" fill="#e6f6f0" stroke="#006f68" rx="10" />
-<text x="644" y="257" font-size="20" font-weight="650" text-anchor="middle" fill="#006f68">MATLAB</text>
-<text x="644" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">历史项目材料</text>
+<text x="644" y="257" font-size="20" font-weight="650" text-anchor="middle" fill="#006f68">Python · OpenCV</text>
+<text x="644" y="284" font-size="17" font-weight="500" text-anchor="middle" fill="#112b50">本机 CPU 推理</text>
 <path d="M644 307V357" stroke="#006f68" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(644 362) rotate(0)"/>
 <rect x="485" y="363" width="318" height="265" fill="#fff" stroke="#006f68" rx="11" />
 <rect x="486" y="364" width="316" height="63" fill="#e6f6f0" stroke="none" rx="10" />
 <path d="M2 2h8v8H2z M14 2h8v8h-8z M2 14h8v8H2z M14 14h8v8h-8z" stroke="#006f68" stroke-width="1.9" fill="none" transform="translate(502 383) scale(1)"/>
-<text x="540" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#006f68">历史推演</text>
-<text x="540" y="414" font-size="16" font-weight="550" text-anchor="start" fill="#405775">马尔可夫链</text>
+<text x="540" y="392" font-size="21" font-weight="680" text-anchor="start" fill="#006f68">烟火检测</text>
+<text x="540" y="414" font-size="16" font-weight="550" text-anchor="start" fill="#405775">YOLOv8n · ONNX</text>
 <rect x="507" y="447" width="6" height="25" fill="#006f68" stroke="none" rx="3" />
-<text x="526" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">场景设定</text>
-<text x="701" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">独立指定起点</text>
+<text x="526" y="466" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">权重校验</text>
+<text x="701" y="466" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">SHA-256</text>
 <path d="M505 492h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="507" y="512" width="6" height="25" fill="#006f68" stroke="none" rx="3" />
-<text x="526" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">方向传播</text>
-<text x="701" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">考虑风和材料</text>
+<text x="526" y="531" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">模型推理</text>
+<text x="701" y="531" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">烟雾和火焰分数</text>
 <path d="M505 557h278" stroke="#dfe7f2" stroke-width="1" fill="none" />
 <rect x="507" y="577" width="6" height="25" fill="#006f68" stroke="none" rx="3" />
-<text x="526" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">矩阵迭代</text>
-<text x="701" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">更新网格边界</text>
+<text x="526" y="596" font-size="18" font-weight="650" text-anchor="start" fill="#112b50">分类去重</text>
+<text x="701" y="596" font-size="17" font-weight="480" text-anchor="middle" fill="#405775">IoU 阈值 0.45</text>
 <rect x="485" y="760" width="318" height="94" fill="#fff" stroke="#bdcde5" rx="10" />
 <path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18" stroke="#006f68" stroke-width="1.9" fill="none" transform="translate(503 777) scale(0.9)"/>
-<text x="654" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">两组分布图</text>
-<text x="644" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">不同场景下的 51 步与 96 步</text>
+<text x="654" y="794" font-size="19" font-weight="660" text-anchor="middle" fill="#112b50">检测框与分数</text>
+<text x="644" y="827" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">原图对照与 JSON 导出</text>
 <path d="M644 629V723" stroke="#8299b7" stroke-width="1.8" fill="none" />
 <path d="M644 629V718" stroke="#2457cb" stroke-width="2" fill="none" class="pulse"/>
 <rect x="533" y="714" width="222" height="30" fill="#e6edf9" stroke="none" rx="7" />
-<text x="644" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">答辩材料</text>
+<text x="644" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">候选框筛选</text>
 <path d="M644 744v10" stroke="#2457cb" stroke-width="1.8" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(644 759) rotate(0)"/>
 <rect x="840" y="90" width="318" height="84" fill="#fff" stroke="#cedcec" rx="11" />
@@ -138,9 +138,4 @@
 <text x="999" y="735" font-size="16" font-weight="600" text-anchor="middle" fill="#112b50">可交互回放</text>
 <path d="M999 744v10" stroke="#2457cb" stroke-width="1.8" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(999 759) rotate(0)"/>
-<path d="M732 629V650H910V754" stroke="#fff" stroke-width="6" fill="none" />
-<path d="M732 629V650H910V754" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
-<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(910 759) rotate(0)"/>
-<rect x="776.0" y="638" width="90" height="24" fill="#def2ef" stroke="none" rx="6" />
-<text x="821.0" y="656" font-size="15" font-weight="600" text-anchor="middle" fill="#006f68">参考思路</text>
 </svg>

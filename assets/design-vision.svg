@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1298" viewBox="0 0 1200 1298" role="img" aria-labelledby="title desc">
-<title id="title">猪群轨迹回放  /  实现架构</title><desc id="desc">将每帧检测框保存为可重新导入的标签，便于固定检测结果检查连线。缺失的帧不跨过去画线。</desc>
+<title id="title">实拍检测与回放  /  实现架构</title><desc id="desc">模型检测只上传原视频。帧号将预测框、画面和下载标签对齐，已有标签也能独立重放。</desc>
 <style>text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}.pulse{animation:flow 1.6s linear infinite;stroke-dasharray:6 8}@keyframes flow{to{stroke-dashoffset:-28}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
 <rect x="0" y="0" width="1200" height="1298" fill="#f6f9fe" stroke="none" rx="0" />
 <rect x="0" y="0" width="1200" height="68" fill="#112b50" stroke="none" rx="0" />
 <rect x="24" y="16" width="50" height="36" fill="#305584" stroke="none" rx="8" />
 <text x="49" y="41" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">02</text>
-<text x="94" y="44" font-size="26" font-weight="650" text-anchor="start" fill="#fff">猪群轨迹回放  /  实现架构</text>
+<text x="94" y="44" font-size="26" font-weight="650" text-anchor="start" fill="#fff">实拍检测与回放  /  实现架构</text>
 <path d="M773 34h38" stroke="#aaccff" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#aaccff" transform="translate(813 34) rotate(-90)"/>
 <text x="851" y="41" font-size="17" font-weight="550" text-anchor="middle" fill="#fff">调用</text>
@@ -26,25 +26,25 @@
 <path d="M366 162V1278" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
 <rect x="347" y="1278" width="38" height="5" fill="#006f68" stroke="none" rx="2" />
 <rect x="494" y="86" width="212" height="75" fill="#f2eeff" stroke="#c6d7e9" rx="10" />
-<text x="600" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#6542ad">处理流程</text>
+<text x="600" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#6542ad">逐帧处理</text>
 <text x="600" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">process</text>
 <path d="M600 162V1278" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
 <rect x="581" y="1278" width="38" height="5" fill="#6542ad" stroke="none" rx="2" />
 <rect x="728" y="86" width="212" height="75" fill="#e6f6f0" stroke="#c6d7e9" rx="10" />
-<text x="834" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#006f68">轨迹关联</text>
-<text x="834" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">Tracker</text>
+<text x="834" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#006f68">检测器</text>
+<text x="834" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">OpenCV DNN</text>
 <path d="M834 162V1278" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
 <rect x="815" y="1278" width="38" height="5" fill="#006f68" stroke="none" rx="2" />
 <rect x="962" y="86" width="212" height="75" fill="#ecf2ff" stroke="#c6d7e9" rx="10" />
-<text x="1068" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#2457cb">视频编解码</text>
-<text x="1068" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">FFmpeg</text>
+<text x="1068" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#2457cb">轨迹关联</text>
+<text x="1068" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">Tracker</text>
 <path d="M1068 162V1278" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
 <rect x="1049" y="1278" width="38" height="5" fill="#2457cb" stroke="none" rx="2" />
 <rect x="18" y="174" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
 <rect x="27" y="179" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
 <text x="50" y="201" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">01</text>
-<text x="88" y="202" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">提交处理任务</text>
-<text x="1159" y="201" font-size="17" font-weight="540" text-anchor="end" fill="#405775">先确定可用模式，再接收视频与标签</text>
+<text x="88" y="202" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">检查并提交</text>
+<text x="1159" y="201" font-size="17" font-weight="540" text-anchor="end" fill="#405775">检测前确认本机服务已配置模型文件</text>
 <path d="M132 258H360" stroke="#2457cb" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(366 258) rotate(-90)"/>
 <text x="249.0" y="247" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">GET /api/status</text>
@@ -55,86 +55,85 @@
 <rect x="362.5" y="277" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
 <path d="M132 354H360" stroke="#2457cb" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(366 354) rotate(-90)"/>
-<text x="249.0" y="343" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">POST /api/jobs</text>
+<text x="249.0" y="343" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">上传视频与检测模式</text>
 <rect x="128.5" y="325" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
 <path d="M366 402H594" stroke="#2457cb" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(600 402) rotate(-90)"/>
-<text x="483.0" y="391" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">传入视频、模式与标签</text>
+<text x="483.0" y="391" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">传入媒体和模式</text>
 <rect x="362.5" y="373" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
 <rect x="18" y="423" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
 <rect x="27" y="428" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
 <text x="50" y="450" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">02</text>
-<text x="88" y="451" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">解码与取框</text>
-<text x="1159" y="450" font-size="17" font-weight="540" text-anchor="end" fill="#405775">让检测和导入共用一套逐帧处理逻辑</text>
+<text x="88" y="451" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">读取视频与检测框</text>
+<text x="1159" y="450" font-size="17" font-weight="540" text-anchor="end" fill="#405775">统一模型输出和已有标签的坐标格式</text>
 <path d="M600 480h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(600 506) rotate(90)"/>
-<text x="638" y="499" font-size="17" font-weight="600" text-anchor="start" fill="#405775">解析标签或加载模型</text>
+<text x="638" y="499" font-size="17" font-weight="600" text-anchor="start" fill="#405775">逐帧解码视频</text>
 <rect x="596.5" y="478" width="7" height="33" fill="#405775" stroke="none" rx="2" />
-<path d="M600 555H1062" stroke="#2457cb" stroke-width="2" fill="none" />
-<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 555) rotate(-90)"/>
-<rect x="629.0" y="522" width="410" height="28" fill="#f6f9fe" stroke="none" rx="5" />
-<text x="834.0" y="544" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">读取视频帧与帧率</text>
+<path d="M600 555H828" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(834 555) rotate(-90)"/>
+<text x="717.0" y="544" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">传入当前视频帧</text>
 <rect x="596.5" y="526" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
-<path d="M1068 603H606" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
-<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(600 603) rotate(90)"/>
-<rect x="629.0" y="570" width="410" height="28" fill="#f6f9fe" stroke="none" rx="5" />
-<text x="834.0" y="592" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">返回解码画面</text>
-<rect x="1064.5" y="574" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
-<path d="M600 624h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
-<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(600 650) rotate(90)"/>
-<text x="638" y="643" font-size="17" font-weight="600" text-anchor="start" fill="#405775">逐帧检测或按帧取框</text>
-<rect x="596.5" y="622" width="7" height="33" fill="#405775" stroke="none" rx="2" />
-<rect x="18" y="672" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
-<rect x="27" y="677" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
-<text x="50" y="699" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">03</text>
-<text x="88" y="700" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">绘制轨迹并编码</text>
-<text x="1159" y="699" font-size="17" font-weight="540" text-anchor="end" fill="#405775">同帧只匹配一次，避免跨空帧连线</text>
-<path d="M600 756H828" stroke="#2457cb" stroke-width="2" fill="none" />
-<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(834 756) rotate(-90)"/>
-<text x="717.0" y="745" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">传入帧号、画面和框</text>
-<rect x="596.5" y="727" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
-<path d="M834 777h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
-<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(834 803) rotate(90)"/>
-<text x="872" y="796" font-size="17" font-weight="600" text-anchor="start" fill="#405775">分配同类框并画线</text>
-<rect x="830.5" y="775" width="7" height="33" fill="#405775" stroke="none" rx="2" />
-<path d="M834 852H606" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
-<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(600 852) rotate(90)"/>
-<text x="717.0" y="841" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">完成原帧绘制</text>
-<rect x="830.5" y="823" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
-<path d="M600 900H1062" stroke="#2457cb" stroke-width="2" fill="none" />
-<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 900) rotate(-90)"/>
+<path d="M834 576h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(834 602) rotate(90)"/>
+<text x="872" y="595" font-size="17" font-weight="600" text-anchor="start" fill="#405775">推理与同类框去重</text>
+<rect x="830.5" y="574" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<path d="M834 651H606" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(600 651) rotate(90)"/>
+<text x="717.0" y="640" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">返回归一化检测框</text>
+<rect x="830.5" y="622" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<path d="M600 672h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(600 698) rotate(90)"/>
+<text x="638" y="691" font-size="17" font-weight="600" text-anchor="start" fill="#405775">标签模式按帧号取框</text>
+<rect x="596.5" y="670" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<rect x="18" y="720" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="725" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="747" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">03</text>
+<text x="88" y="748" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">匹配与编码</text>
+<text x="1159" y="747" font-size="17" font-weight="540" text-anchor="end" fill="#405775">每帧一对一分配，缺框时保留视频画面</text>
+<path d="M600 804H1062" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 804) rotate(-90)"/>
+<rect x="629.0" y="771" width="410" height="28" fill="#f6f9fe" stroke="none" rx="5" />
+<text x="834.0" y="793" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">传入帧号、画面和检测框</text>
+<rect x="596.5" y="775" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M1068 825h-25v26h22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(1068 851) rotate(-90)"/>
+<text x="1030" y="844" font-size="17" font-weight="600" text-anchor="end" fill="#405775">同类框按距离分配</text>
+<rect x="1064.5" y="823" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<path d="M1068 900H606" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(600 900) rotate(90)"/>
 <rect x="629.0" y="867" width="410" height="28" fill="#f6f9fe" stroke="none" rx="5" />
-<text x="834.0" y="889" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">写入画面并检查输出帧数</text>
-<rect x="596.5" y="871" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
-<path d="M600 948H372" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
-<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(366 948) rotate(90)"/>
-<text x="483.0" y="937" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">返回帧数与轨迹统计</text>
-<rect x="596.5" y="919" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
-<rect x="18" y="969" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
-<rect x="27" y="974" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
-<text x="50" y="996" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">04</text>
-<text x="88" y="997" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">网页回放与清理</text>
-<text x="1159" y="996" font-size="17" font-weight="540" text-anchor="end" fill="#405775">按任务编号获取结果，失败时清理文件</text>
-<path d="M366 1053H138" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
-<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(132 1053) rotate(90)"/>
-<text x="249.0" y="1042" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">返回统计和下载地址</text>
-<rect x="362.5" y="1024" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
-<rect x="22" y="1067" width="1156" height="43" fill="#fff0df" stroke="none" rx="7" />
-<text x="60" y="1095" font-size="16" font-weight="650" text-anchor="middle" fill="#a94a11">分支</text>
-<path d="M366 1101H138" stroke="#a94a11" stroke-width="2" fill="none" />
-<path d="M-5 -9L0 0 5 -9Z" fill="#a94a11" transform="translate(132 1101) rotate(90)"/>
-<text x="249.0" y="1090" font-size="18" font-weight="540" text-anchor="middle" fill="#a94a11">标签错误则清理并报错</text>
-<rect x="362.5" y="1072" width="7" height="33" fill="#a94a11" stroke="none" rx="2" />
-<path d="M132 1149H360" stroke="#2457cb" stroke-width="2" fill="none" />
-<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(366 1149) rotate(-90)"/>
-<text x="249.0" y="1138" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">请求视频片段</text>
-<rect x="128.5" y="1120" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
-<path d="M366 1197H138" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
-<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(132 1197) rotate(90)"/>
-<text x="249.0" y="1186" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">206 分段回放</text>
-<rect x="362.5" y="1168" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
-<path d="M132 1245H360" stroke="#2457cb" stroke-width="2" fill="none" />
-<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(366 1245) rotate(-90)"/>
-<text x="249.0" y="1234" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">删除任务</text>
-<rect x="128.5" y="1216" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<text x="834.0" y="889" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">完成原帧绘制</text>
+<rect x="1064.5" y="871" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<path d="M600 921h25v26h-22" stroke="#405775" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#405775" transform="translate(600 947) rotate(90)"/>
+<text x="638" y="940" font-size="17" font-weight="600" text-anchor="start" fill="#405775">编码视频并核对帧数</text>
+<rect x="596.5" y="919" width="7" height="33" fill="#405775" stroke="none" rx="2" />
+<path d="M600 996H372" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(366 996) rotate(90)"/>
+<text x="483.0" y="985" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">返回统计与任务结果</text>
+<rect x="596.5" y="967" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<rect x="18" y="1017" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
+<rect x="27" y="1022" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
+<text x="50" y="1044" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">04</text>
+<text x="88" y="1045" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">回放和导出</text>
+<text x="1159" y="1044" font-size="17" font-weight="540" text-anchor="end" fill="#405775">按任务下载视频和标签，失败时清理文件</text>
+<path d="M366 1101H138" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(132 1101) rotate(90)"/>
+<text x="249.0" y="1090" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">返回统计和链接</text>
+<rect x="362.5" y="1072" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
+<rect x="22" y="1115" width="1156" height="43" fill="#fff0df" stroke="none" rx="7" />
+<text x="60" y="1143" font-size="16" font-weight="650" text-anchor="middle" fill="#a94a11">分支</text>
+<path d="M366 1149H138" stroke="#a94a11" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#a94a11" transform="translate(132 1149) rotate(90)"/>
+<text x="249.0" y="1138" font-size="18" font-weight="540" text-anchor="middle" fill="#a94a11">无效输入清理并报错</text>
+<rect x="362.5" y="1120" width="7" height="33" fill="#a94a11" stroke="none" rx="2" />
+<path d="M132 1197H360" stroke="#2457cb" stroke-width="2" fill="none" />
+<path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(366 1197) rotate(-90)"/>
+<text x="249.0" y="1186" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">请求回放或下载</text>
+<rect x="128.5" y="1168" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
+<path d="M366 1245H138" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(132 1245) rotate(90)"/>
+<text x="249.0" y="1234" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">返回视频或标签包</text>
+<rect x="362.5" y="1216" width="7" height="33" fill="#006f68" stroke="none" rx="2" />
 </svg>

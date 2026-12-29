@@ -1,4 +1,11 @@
 <section id="demo">
+  <div class="heading"><h2>预测余位查询实录</h2><a href="https://github.com/c1519278237/qyqx/blob/main/database/mysql_demo.py">复现 MySQL 联调 {% include icon.html name="out" %}</a></div>
+  <div class="capture">
+    <video controls playsinline muted preload="none" poster="/assets/parking-query.png" width="1320" height="910" src="/assets/parking-query.mp4" aria-label="九点半到达，要看哪两组预测？"><a href="/assets/parking-query.mp4">打开视频</a></video>
+    <div><h3>九点半到达，要看哪两组预测？</h3><p>切换园区和出入口，再将到达时间从整点改到半点。三座车库各有两个整点落入查询窗口，页面从三条变为六条。</p>
+    <div class="chapters" hidden><button data-time="0.4">00:00　园区总览</button><button data-time="2.1">00:02　筛选出入口</button><button data-time="6.8">00:06　半点查询</button><button data-time="9.8">00:09　六条记录</button></div>
+    <small>浏览器直连 Spring Boot，预测来自 Flask 与 Prophet，写入 MySQL 8.4 新库。使用合成车位记录，原小程序片段见下方。</small></div>
+  </div>
   <div class="heading"><h2>小程序实录</h2><a href="https://github.com/c1519278237/qyqx/tree/main/miniprogram">查看小程序源码 {% include icon.html name="out" %}</a></div>
   <div class="capture">
     <video controls playsinline muted preload="none" poster="/assets/parking.jpg" width="960" height="540" src="/assets/parking.mp4" aria-label="在千预千寻小程序选择到达时间并打开停车场列表"></video>

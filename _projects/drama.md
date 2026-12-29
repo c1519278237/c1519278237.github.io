@@ -1,15 +1,21 @@
 ---
 layout: project
 key: drama
-title: OpenDramaFlow · 本地短剧策划工作台
-description: 输入原创故事，按场景和对白拆出文字分镜。作者可以调整人物、镜头顺序和时长，逐镜审阅后导出剧本与拍摄清单。
+title: OpenDramaFlow · 本地短剧制作工作台
+description: 用本机语言模型起草文字分镜，逐镜调整画面、运镜、字幕和时长。项目保存在本地，可导出剧本、拍摄清单和无声短片。
 role: 工作流设计与全栈开发
 group: Web 开发
-stack: ["Python 3.12+", "FastAPI", "Pydantic", "SQLite", "JavaScript", "CSS Grid", "pytest"]
-flow: ["拆分故事", "编辑分镜", "保存版本", "导出剧本"]
+stack: ["Python 3.12+", "FastAPI", "Pydantic", "SQLite", "JavaScript", "CSS Grid", "Qwen2.5", "FFmpeg", "H.264", "pytest"]
+flow: ["拆分故事", "编辑分镜", "保存版本", "合成短片"]
 repo: https://github.com/c1519278237/OpenDramaFlow
-order: 4
+order: 5
 ---
+
+## 模型起草与短片渲染如何衔接
+
+我给工作台保留了两种起稿方式。规则拆分可以直接编辑，本机模型则可结合上下文安排镜头。用 Qwen2.5-7B-Instruct 实测，模型返回两场三镜的文字草稿，时长分别为 4、6、5 秒。人物、构图与时长都可继续改动。
+
+上方的《灯还亮着》用另一份四镜示例检验[渲染流程](https://github.com/c1519278237/OpenDramaFlow/blob/main/backend/opendramaflow/film.py)。四幅画由程序绘制，每镜三秒，FFmpeg 按镜头运动、字幕和时间顺序合成为 12 秒短片。用户可以替换成自己的图片。两项功能分别验收，模型在这个流程中负责文字。
 
 ## 从《潮汐邮局》的一句对白开始
 
@@ -27,4 +33,4 @@ order: 4
 
 [SQLite 存储层](https://github.com/c1519278237/OpenDramaFlow/blob/main/backend/opendramaflow/store.py)用项目编号和版本号共同限定更新。两个窗口打开同一版时，第一个窗口保存成功，第二个窗口再保存会收到 HTTP 409。数据库只保留当前文档，旧版冲突需要手工合并。
 
-[自动化测试](https://github.com/c1519278237/OpenDramaFlow/blob/main/backend/tests/test_studio.py)覆盖重新打开数据库、无效输入、版本冲突和导出内容等场景。浏览器实测中，我为林岚补写动作，保存并刷新，再分别下载 TXT 和 CSV，确认两个文件都保留了这次修改。当前实现止于文字分镜，未调用生成模型或合成视频。
+[自动化测试](https://github.com/c1519278237/OpenDramaFlow/blob/main/backend/tests/test_studio.py)覆盖重新打开数据库、无效输入、版本冲突和导出内容等场景。浏览器实测中，我为林岚补写动作，保存并刷新，再分别下载 TXT 和 CSV，确认两个文件都保留了这次修改。这条规则拆分路径保留在工作台里，离线也能使用。

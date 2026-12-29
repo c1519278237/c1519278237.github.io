@@ -2,13 +2,14 @@
 layout: project
 key: vision
 title: 猪群视频检测与轨迹绘制
-description: 我把视频上传、检测框关联和轨迹回放接到同一张网页。可以调用本机 YOLOv5，也可以用已有标签反复检查轨迹。
-role: 检测应用集成与轨迹回放
+description: 从 326 帧实拍画面训练单类检测器，接入浏览器完成视频上传、逐帧推理、轨迹回放与标签导出。用不同栏舍的人工标注复核检测效果。
+role: 模型训练与前后端集成
+post: /posts/pigtrack-transfer/
 group: 计算机视觉
-stack: ["Vue 3", "Element Plus", "Python", "Flask", "YOLOv5", "OpenCV DNN", "ONNX", "FFmpeg", "中心点关联"]
+stack: ["Vue 3", "Element Plus", "Python", "Flask", "PyTorch", "CNN", "YOLOv5 兼容输出", "OpenCV DNN", "ONNX", "FFmpeg", "中心点关联"]
 flow: ["上传视频", "检测或导入标签", "逐帧关联", "回放与下载"]
 repo: https://github.com/c1519278237/yolov5
-order: 6
+order: 4
 ---
 
 ## 检测框和轨迹为什么要分开保存
@@ -17,7 +18,7 @@ order: 6
 
 ## 从一个视频到两份可下载结果
 
-[Vue 页面](https://github.com/c1519278237/yolov5_frontend/blob/master/src/App.vue)先检查本机有没有配置 ONNX 模型。配置后，[OpenCV DNN](https://github.com/c1519278237/yolov5/blob/master/web/detector.py)可逐帧运行 YOLOv5，过滤低置信度和同类别的重复框。手头已有标签时，用户也可以选一组 TXT 或一个 ZIP，直接进入[同一条合成流程](https://github.com/c1519278237/yolov5/blob/master/web/pipeline.py)。
+[Vue 页面](https://github.com/c1519278237/yolov5_frontend/blob/master/src/App.vue)先检查本机有没有配置 ONNX 模型。配置后，[OpenCV DNN](https://github.com/c1519278237/yolov5/blob/master/web/detector.py)可逐帧运行自训 ONNX 检测器，过滤低置信度和同类别的重复框。手头已有标签时，用户也可以选一组 TXT 或一个 ZIP，直接进入[同一条合成流程](https://github.com/c1519278237/yolov5/blob/master/web/pipeline.py)。
 
 [Flask 服务](https://github.com/c1519278237/yolov5/blob/master/web/app.py)返回帧数、检测框数、轨迹数和结果地址。网页可以拖动回放，下载带轨迹的无声 MP4 和逐帧标签。标签只存检测框，轨迹编号画在视频上。删除任务会清理服务端的结果文件，原始素材仍留在用户电脑上。
 
@@ -27,10 +28,10 @@ order: 6
 
 假设第 30 帧有框，第 31 帧没有标签，第 32 帧又出现了一个相近的框。程序会保留第 31 帧，在第 32 帧尝试沿用原编号，同时清空旧尾迹，避免画出一段没有观测依据的连线。连续漏掉两帧仍可尝试重接，超过两帧就重新编号。
 
-## 这段实录验证了什么
+## 怎么判断一次漏检发生在哪里
 
-实录用[示例生成器](https://github.com/c1519278237/yolov5/blob/master/web/example.py)绘制三个移动矩形，6 秒共 120 帧。网页导入 360 个框，合成 3 条轨迹。浏览器测试覆盖播放、两种下载、窄屏刷新、删除后无法访问和错误标签提示。[后端测试](https://github.com/c1519278237/yolov5/blob/master/web/test_playback.py)还用固定输出的测试网络检查了 ONNX 处理流程。
+我在同一工作台保留两种输入。上传实拍视频可以看整条链路，导入已知框可以单独测试轨迹模块。用三个模拟矩形测试，120 帧、360 个框连接为三条轨迹。换成实拍片段后，要先把[导出标签和人工标注逐帧匹配](/posts/pigtrack-transfer/)，再分析断开的编号。
 
-这些数字验证的是程序如何处理给定输入。实拍中两头猪交叉时，距离最近的框可能属于另一头猪。要衡量识别与跟踪质量，还需要匹配猪群的权重、带标注的实拍片段和遮挡前后的身份核对。
+这次训练没有使用原项目的旧权重。自训模型与 YOLOv5 的输出格式兼容，结构独立。同一栏舍后续画面的召回率为 83.35%，另一栏舍为 54.94%。这是固定阈值下的检测表现。相邻两头猪交叉时，即使框都找对，最近中心点也可能连错身份。
 
-[运行说明](https://github.com/c1519278237/yolov5/blob/master/web/README.md) · [Vue 客户端](https://github.com/c1519278237/yolov5_frontend) · [上游 Ultralytics YOLOv5](https://github.com/ultralytics/yolov5)
+[运行说明](https://github.com/c1519278237/yolov5/blob/master/web/README.md) · [训练与评测](https://github.com/c1519278237/yolov5/blob/master/web/pig/README.md) · [Vue 客户端](https://github.com/c1519278237/yolov5_frontend)

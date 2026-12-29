@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1442" viewBox="0 0 1200 1442" role="img" aria-labelledby="title desc">
-<title id="title">面试与评审报告  /  实现架构</title><desc id="desc">实时评审与语音问答并行，避免候选人等待所有评分。面试结束后，后台根据完整问答另行生成报告。</desc>
+<title id="title">面试与评审报告  /  实现架构</title><desc id="desc">语音面试把实时反馈与最终报告分开。独立文字模式在三题结束后一次性展示各题反馈。</desc>
 <style>text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}.pulse{animation:flow 1.6s linear infinite;stroke-dasharray:6 8}@keyframes flow{to{stroke-dashoffset:-28}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
 <rect x="0" y="0" width="1200" height="1442" fill="#f6f9fe" stroke="none" rx="0" />
 <rect x="0" y="0" width="1200" height="68" fill="#112b50" stroke="none" rx="0" />

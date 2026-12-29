@@ -1,5 +1,12 @@
 {% if page.key == 'ftof' %}
 <section id="demo">
+  <div class="heading"><h2>本机大模型面试实录</h2><a href="https://github.com/c1519278237/FtoF/blob/main/frontend/local/interview.mjs">查看出题逻辑 {% include icon.html name="out" %}</a></div>
+  <div class="capture">
+    <video controls playsinline muted preload="none" poster="/assets/ftof-local.png" width="1440" height="940" src="/assets/ftof-local.mp4" aria-label="回答如何改变下一道题？"><a href="/assets/ftof-local.mp4">打开视频</a></video>
+    <div><h3>回答如何改变下一道题？</h3><p>候选人介绍图书检索方案后，Qwen 接着问两路检索如何合并、RRF 参数怎么选。三题结束后，逐条对照回答和模型建议。</p>
+    <div class="chapters" hidden><button data-time="1">00:01　项目背景</button><button data-time="4.6">00:04　首问</button><button data-time="10.1">00:10　第一轮追问</button><button data-time="16.2">00:16　第二轮追问</button><button data-time="22.2">00:22　逐题复盘</button></div>
+    <small>本机 Qwen2.5-7B-Instruct 实际生成，使用虚构项目经历。录屏缩短了等待时间。这个独立的文字入口不调用云端语音或视频评分。</small></div>
+  </div>
   <div class="heading"><h2>面试配置实录</h2><a href="/assets/ftof-setup.png" data-shot>答辩版界面 {% include icon.html name="out" %}</a></div>
   <div class="capture">
     <video controls playsinline muted preload="none" poster="/assets/ftof-screen.png" width="1280" height="816" src="/assets/ftof.mp4" aria-label="在原版前端选择视频面试、AI Agent 开发和校招，展开时长设置"><a href="/assets/ftof.mp4">打开实录</a></video>
@@ -13,16 +20,16 @@
 </section>
 {% elsif page.key == 'alove' %}
 <section id="demo">
-  <div class="heading"><h2>网页版实录</h2><a href="/posts/guiyin-portal/">双入口开发记录 {% include icon.html name="arrow" %}</a></div>
+  <div class="heading"><h2>家庭资料问答实录</h2><a href="https://github.com/c1519278237/Alove/blob/main/docs/LOCAL_MODEL.md">本机运行说明 {% include icon.html name="out" %}</a></div>
   <div class="capture">
-    <video controls playsinline muted preload="none" poster="/assets/alove-portal.png" width="1280" height="826" src="/assets/alove-portal.mp4" aria-label="归音网页版切换长辈模式、收发消息、重新打开历史会话"></video>
-    <div><h3>关掉对话，再找回来</h3><p>在新版网页里切换长辈模式，发送一条散步看花的消息，再从历史记录里打开同一段对话。</p>
-    <small>在本机运行新版 FastAPI 与网页，使用虚构账号和内置演示回复。未调用云端模型。</small>
-    <a href="/assets/alove-history.png" data-shot>查看刷新后恢复的消息 ↗</a></div>
+    <video controls playsinline muted preload="none" poster="/assets/alove-qwen.png" width="1440" height="930" src="/assets/alove-qwen.mp4" aria-label="周日谁来接我，几点到？"><a href="/assets/alove-qwen.mp4">打开视频</a></video>
+    <div><h3>周日谁来接我，几点到？</h3><p>本机 Qwen2.5-7B-Instruct 从虚构家庭日程中答出聚餐在中午十二点，女儿上午十点来接。打开资料面板，逐项核对接送、聚餐和饭后安排。</p>
+    <div class="chapters" hidden><button data-time="0.8">00:00　提交问题</button><button data-time="3">00:03　模型回答</button><button data-time="5.3">00:05　核对原文</button></div>
+    <small>本机 FastAPI、SQLite 与文字模型联调。检索列表包含四条资料，回答只需用到其中一部分。</small></div>
   </div>
   <div class="capture">
     <a data-shot href="/assets/alove-evidence.png"><img src="/assets/alove-evidence.png" width="1440" height="930" loading="lazy" alt="重新打开已结束会话，逐项查看家庭聚餐的四条检索资料"></a>
-    <div><h3>重新打开一段已结束的对话</h3><p>这轮对话检索到了四份聚餐安排。刷新网页后，从历史记录进入只读会话，仍能逐项核对时间、接送安排、饺子馅和饭后散步。</p><small>使用虚构家庭资料和本地演示模型。每次打开窗口都会重新检查权限，检索到的片段不一定都被回答采用。</small></div>
+    <div><h3>重新打开一段已结束的对话</h3><p>另一次回归测试检索到了四份聚餐安排。刷新网页后，从历史记录进入只读会话，仍能逐项核对时间、接送安排、饺子馅和饭后散步。</p><small>使用虚构家庭资料和本地演示模型。每次打开窗口都会重新检查权限，检索到的片段不一定都被回答采用。</small></div>
   </div>
   <div class="heading"><h2>Flutter 客户端实录</h2><a href="/posts/family-rag/#rag-demo">试用检索示例 {% include icon.html name="arrow" %}</a></div>
   <div class="capture vertical">
@@ -41,17 +48,25 @@
 </section>
 {% elsif page.key == 'vision' %}
 <section id="demo">
-  <div class="heading"><h2>轨迹回放实录</h2><a href="https://github.com/c1519278237/yolov5_frontend">Vue 前端源码 {% include icon.html name="out" %}</a></div>
+  <div class="heading"><h2>猪群实拍检测</h2><a href="https://github.com/c1519278237/yolov5/blob/master/web/pig/README.md">权重与训练记录 {% include icon.html name="out" %}</a></div>
   <div class="capture">
-    <video controls playsinline muted preload="none" poster="/assets/vision-screen.png" width="1350" height="920" src="/assets/vision-vue.mp4" aria-label="Vue 前端上传模拟视频与逐帧标签，播放本机 Flask 服务生成的轨迹"></video>
-    <div><h3>从两份文件到三段轨迹</h3><p>导入一段 6 秒视频和逐帧标签，后端逐帧关联并合成可拖动的 MP4。前端读回 120 帧、360 个框、3 段轨迹。下载的标签包可再次导入。</p>
-    <small>这段录屏使用<a href="https://github.com/c1519278237/yolov5/blob/master/web/example.py">代码生成的模拟框</a>。实拍检测需要配套的 ONNX 权重，录屏不衡量识别精度。</small></div>
+    <video controls playsinline muted preload="none" poster="/assets/vision-real.png" width="1440" height="1000" src="/assets/vision-real.mp4" aria-label="从实拍视频到逐帧标签"><a href="/assets/vision-real.mp4">打开视频</a></video>
+    <div><h3>从实拍视频到逐帧标签</h3><p>Vue 上传视频，Flask 用自训单类 CNN 逐帧推理。69 帧共导出 939 个框，关联为 42 个轨迹段。编号可能中断或重分配，不能直接按编号数统计猪只。</p>
+    <div class="chapters" hidden><button data-time="1">00:01　模型推理</button><button data-time="3.1">00:03　结果回放</button><button data-time="5">00:05　观察轨迹</button><button data-time="10.9">00:10　导出统计</button></div>
+    <small>实拍与标注来自 Jonathan Henrich 等的 <a href="https://huggingface.co/datasets/jonaden/pig-detection-and-tracking">PigTrack</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。将 0001 第 81–149 帧转码，叠加预测框与轨迹。<a href="/posts/pigtrack-transfer/">查看跨栏舍评估 →</a></small></div>
   </div>
 </section>
 {% elsif page.key == 'parking' %}
 {% include parking.html %}
 {% elsif page.key == 'forest' %}
 <section id="demo">
+  <div class="heading"><h2>火焰与烟雾检测</h2><a href="/labs/fire-detection/">查看四张照片 {% include icon.html name="out" %}</a></div>
+  <div class="capture">
+    <video controls playsinline muted preload="none" poster="/assets/fire-detection.png" width="1440" height="990" src="/assets/fire-detection.mp4" aria-label="河面的反光也会触发检测吗？"><a href="/assets/fire-detection.mp4">打开视频</a></video>
+    <div><h3>河面的反光也会触发检测吗？</h3><p>在四张公开照片上运行火烟模型。河面画面有三个火焰框，其中一处可能来自反光。近处烟柱的置信度只有 0.26，远山烟雾没有检出。</p>
+    <div class="chapters" hidden><button data-time="0.5">00:00　检查反光</button><button data-time="5.1">00:05　调整阈值</button><button data-time="7.3">00:07　烟柱</button><button data-time="11.4">00:11　远山</button><button data-time="14.1">00:14　林地</button></div>
+    <small>录屏使用<a href="https://huggingface.co/tanzfisch/fire-smoke-yolov8n-onnx">公开 YOLOv8n 模型</a>。网页筛选已有推理记录，本机脚本另支持上传。原项目的 YOLOv5 权重未找回。</small></div>
+  </div>
   <div class="heading"><h2>相同风向下，隔离带会改变什么？</h2><a href="/labs/forest/">打开对照实验 {% include icon.html name="out" %}</a></div>
   <div class="capture">
     <a href="/labs/forest/"><img loading="lazy" src="/assets/forest-lab.png" width="1440" height="936" alt="并排观察相同初始场景里的两块林地，右侧加入隔离带"></a>
@@ -69,6 +84,13 @@
 </section>
 {% elsif page.key == 'orders' %}
 <section id="demo">
+  <div class="heading"><h2>门店工作台实录</h2><a href="https://github.com/c1519278237/jiagou#readme">启动演示环境 {% include icon.html name="out" %}</a></div>
+  <div class="capture">
+    <video controls playsinline muted preload="none" poster="/assets/order-workbench.png" width="1450" height="1010" src="/assets/order-workbench.mp4" aria-label="两次支付请求，哪次生效？"><a href="/assets/order-workbench.mp4">打开视频</a></video>
+    <div><h3>两次支付请求，哪次生效？</h3><p>选好门店和商品，提交订单，再同时发送两次支付请求。等两个响应都到达后重新查单。确认与取消的竞争也能在页面里逐步查看。</p>
+    <div class="chapters" hidden><button data-time="1.8">00:01　订单明细</button><button data-time="3.4">00:03　并发支付</button><button data-time="4.9">00:04　确认与取消</button><button data-time="6">00:06　查看冲突</button></div>
+    <small>Spring Boot 和 H2 本机演示，使用模拟门店与顾客。47 次真实网页请求中，44 次返回 200，3 次按预期返回状态冲突 409。支付只更新本地记录。</small></div>
+  </div>
   <div class="heading"><h2>订单接口实测</h2><a href="/assets/orders-requests.json">30 条请求与响应 {% include icon.html name="out" %}</a></div>
   <p class="caption">选择场景和请求，查看 Spring Boot 与 H2 的实测响应。测试使用合成顾客和门店数据，支付与退款只更新本地状态。</p>
   <div class="order-lab" data-orders>
@@ -82,12 +104,36 @@
 </section>
 {% elsif page.key == 'drama' %}
 <section id="demo">
+  <div class="heading"><h2>短片制作实录</h2><a href="https://github.com/c1519278237/OpenDramaFlow/blob/main/backend/opendramaflow/film.py">渲染源码 {% include icon.html name="out" %}</a></div>
+  <div class="capture">
+    <video controls playsinline muted preload="none" poster="/assets/drama-studio.png" width="1440" height="900" src="/assets/drama-studio.mp4" aria-label="把四幅画面剪成《灯还亮着》"><a href="/assets/drama-studio.mp4">打开视频</a></video>
+    <div><h3>把四幅画面剪成《灯还亮着》</h3><p>逐镜导入原创画面，设定运镜和字幕。保存后再打开同一项目，预览时间线，导出可下载的 MP4。</p>
+    <div class="chapters" hidden><button data-time="1.8">00:01　四镜分镜</button><button data-time="4.7">00:04　修改字幕</button><button data-time="6.4">00:06　渲染输出</button><button data-time="10.5">00:10　预览与下载</button></div>
+    <small>画面由<a href="https://github.com/c1519278237/OpenDramaFlow/blob/main/docs/draw.cjs">Canvas 程序</a>绘制，视频由 FFmpeg 合成。实录压缩了等待时间。</small></div>
+  </div>
+  <div class="heading"><h2>导出成片</h2><a href="/assets/drama-beacon.mp4">打开原片 {% include icon.html name="out" %}</a></div>
+  <div class="capture">
+    <video controls playsinline muted preload="none" poster="/assets/drama-preview.png" width="1280" height="720" src="/assets/drama-beacon.mp4" aria-label="《灯还亮着》 · 12 秒"><a href="/assets/drama-beacon.mp4">打开视频</a></video>
+    <div><h3>《灯还亮着》 · 12 秒</h3><p>四个镜头共 288 帧。对照上方工作台，可以看到画面推拉和字幕切换如何落在同一条时间线上。</p>
+
+    <small>1280 × 720，24 帧每秒，H.264 无声视频。模型生成文字分镜的独立试验见下文。</small></div>
+  </div>
   <div class="heading"><h2>分镜工作台实录</h2><a href="https://github.com/c1519278237/OpenDramaFlow/blob/main/backend/opendramaflow/planning.py">拆场与导出源码 {% include icon.html name="out" %}</a></div>
   <div class="capture">
     <video controls playsinline muted preload="none" poster="/assets/drama.png" width="1440" height="900" src="/assets/drama.mp4" aria-label="将潮汐邮局拆成三场戏，编辑角色和镜头，保存后重开并导出"></video>
     <div><h3>《潮汐邮局》的 14 个镜头</h3><p>从故事原文提取场次和角色，逐镜设置景别、画面、秒数与审阅状态。保存到 SQLite 后刷新页面，核对修改，再导出剧本和分镜表。</p>
     <div class="chapters" hidden><button data-time="0">00:00　原文拆场</button><button data-time="3.6">00:04　逐镜修订</button><button data-time="7.8">00:08　重开与导出</button></div>
     <small>本机 FastAPI 实录。拆场使用确定性文本规则，导出 TXT 与 CSV。</small></div>
+  </div>
+</section>
+{% elsif page.key == 'portfolio' %}
+<section id="demo">
+  <div class="heading"><h2>本站操作实录</h2><a href="/#projects">试用项目轮播 {% include icon.html name="out" %}</a></div>
+  <div class="capture">
+    <video controls playsinline muted preload="none" poster="/assets/portfolio-live.png" width="1440" height="960" src="/assets/portfolio-live.mp4" aria-label="从拖动曲线到切换作品"><a href="/assets/portfolio-live.mp4">打开视频</a></video>
+    <div><h3>从拖动曲线到切换作品</h3><p>拖动首页的三维曲线，再向下滚动。导航栏保持置顶，点击封面下的项目名直接切到猪群检测，再按能力方向查看技术与实现细节。</p>
+    <div class="chapters" hidden><button data-time="0.4">00:00　WebGL 拖动</button><button data-time="3.35">00:03　置顶导航</button><button data-time="5.7">00:05　切换项目</button><button data-time="8.05">00:08　浏览能力</button><button data-time="11.9">00:11　异步交互</button></div>
+    <small>浏览器实录。也可以在<a href="/projects/">全部项目</a>中用方向键切换封面，输入两项技术筛选项目，或在<a href="/blog/">博客</a>里搜索全文。</small></div>
   </div>
 </section>
 {% endif %}

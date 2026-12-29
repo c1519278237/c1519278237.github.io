@@ -17,7 +17,7 @@
 <text x="1132" y="41" font-size="17" font-weight="550" text-anchor="middle" fill="#fff">分支</text>
 <rect x="26" y="86" width="212" height="75" fill="#ecf2ff" stroke="#c6d7e9" rx="10" />
 <text x="132" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#2457cb">家庭客户端</text>
-<text x="132" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">Flutter</text>
+<text x="132" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">门户 / Flutter</text>
 <path d="M132 162V1278" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
 <rect x="113" y="1278" width="38" height="5" fill="#2457cb" stroke="none" rx="2" />
 <rect x="260" y="86" width="212" height="75" fill="#e6f6f0" stroke="#c6d7e9" rx="10" />
@@ -37,7 +37,7 @@
 <rect x="815" y="1278" width="38" height="5" fill="#006f68" stroke="none" rx="2" />
 <rect x="962" y="86" width="212" height="75" fill="#ecf2ff" stroke="#c6d7e9" rx="10" />
 <text x="1068" y="118" font-size="21" font-weight="670" text-anchor="middle" fill="#2457cb">生成服务</text>
-<text x="1068" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">Chat Completions</text>
+<text x="1068" y="144" font-size="17" font-weight="500" text-anchor="middle" fill="#405775">Qwen / DeepSeek</text>
 <path d="M1068 162V1278" stroke="#a9bad3" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
 <rect x="1049" y="1278" width="38" height="5" fill="#2457cb" stroke="none" rx="2" />
 <rect x="18" y="174" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
@@ -86,12 +86,12 @@
 <rect x="18" y="672" width="1164" height="41" fill="#e2eaf6" stroke="none" rx="8" />
 <rect x="27" y="677" width="46" height="31" fill="#112b50" stroke="none" rx="6" />
 <text x="50" y="699" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">03</text>
-<text x="88" y="700" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">生成与降级</text>
-<text x="1159" y="699" font-size="17" font-weight="540" text-anchor="end" fill="#405775">生成时才合并照片、对话历史和检索证据</text>
+<text x="88" y="700" font-size="20" font-weight="670" text-anchor="start" fill="#112b50">选择模型与生成</text>
+<text x="1159" y="699" font-size="17" font-weight="540" text-anchor="end" fill="#405775">本机 Qwen 接收文字，图文请求另用视觉服务</text>
 <path d="M600 756H1062" stroke="#2457cb" stroke-width="2" fill="none" />
 <path d="M-5 -9L0 0 5 -9Z" fill="#2457cb" transform="translate(1068 756) rotate(-90)"/>
 <rect x="629.0" y="723" width="410" height="28" fill="#f6f9fe" stroke="none" rx="5" />
-<text x="834.0" y="745" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">提交历史、证据和本轮图文</text>
+<text x="834.0" y="745" font-size="18" font-weight="540" text-anchor="middle" fill="#112b50">提交历史、证据与本轮输入</text>
 <rect x="596.5" y="727" width="7" height="33" fill="#2457cb" stroke="none" rx="2" />
 <path d="M1068 804H606" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
 <path d="M-5 -9L0 0 5 -9Z" fill="#006f68" transform="translate(600 804) rotate(90)"/>

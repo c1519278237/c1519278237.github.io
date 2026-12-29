@@ -1,12 +1,12 @@
 ftof:
   label: FtoF
-  image: ftof-screen.png
+  image: ftof-local.png
   video: true
-  action: 播放实录
+  action: 观看三题面试
   demo: true
   github: FtoF
-  commit: fc67185cfd1c579ab95d7a98977c6570729a28fd
-  text: 我用语音波形驱动数字面试官口型，在浏览器汇总候选人的面部动作。跟踪样本不足时，评审只用回答内容计算总分。
+  commit: 222c71d12bb02750dc482c1732151fa3c879cab8
+  text: 我负责多轮面试、数字人口型和面部动作分析，并将岗位题库接入本机文字练习。实测模型根据候选人提到的混合检索方案连续追问，逐题给出反馈。
   routes:
   - id: ftof
     label: 实时语音面试
@@ -42,6 +42,23 @@ ftof:
       detail: 会话结束后后台消费者重新评估并保存报告。失败任务携带会话编号和重试次数重新入队。最终报告与实时快照分别保存。
     tradeoff: 实时评审允许部分失败，最终报告独立消费任务，前端无需等待整个报告生成。图中第三步和第二步是独立输入，在第四步汇合。
     proof: Java 用例覆盖 19 与 20 个有效样本的边界。浏览器用模拟接口验证暂停和结束失败后能留在原页重试。
+  - id: ftof-local
+    label: 本机文字面试
+    lead: 从虚构的图书馆问答项目出发，按 AI Agent 开发岗位提问。模型根据上一次回答里的术语继续追问。
+    source: FtoF/blob/main/frontend/local/interview.mjs
+    steps:
+    - name: 选岗
+      detail: React 页面提供 AI Agent、Java 后端、前端和 Python 后端四类岗位。读取已有岗位元数据、出题规则和对应参考资料。
+    - name: 提出首题
+      detail: 只连接本机回环服务。Qwen2.5-7B-Instruct 结合图书馆项目经历，询问如何评估召回率和精确率。
+    - name: 根据回答追问
+      detail: 候选人提到用 RRF 合并关键词和向量检索结果，面试官根据这个细节追问参数设置如何影响检索质量。
+    - name: 检查反馈
+      detail: 前两次回答后提取反馈与下一题，拒绝空白内容和完全重复的提问。最后一次只把当前问答交给模型点评。
+    - name: 逐题回看
+      detail: 浏览器把三组问题、回答和反馈合并，供候选人复盘。刷新或重选岗位会清除本轮记录。
+    tradeoff: 用独立的本机入口复用题库和图标，无需启动语音和持久化服务。模型可能重复追问相近问题，也可能高估方案效果，反馈仅供练习。
+    proof: Chrome 实测四次模型请求，完成三道问答和三条反馈。六个本机模式测试及三个原有摘要队列测试通过。
   technical:
     title: FtoF · 多模态模拟面试
     areas:
@@ -95,12 +112,12 @@ ftof:
     - - 2
       - 1
       - 保存报告
-    principle: 实时语音走 WebSocket，面部动作只上传汇总值。评分服务允许视觉数据缺失，结束面试后再由队列触发完整报告。实时通道仍负责协调识别、追问和语音合成。
+    principle: 实时语音走 WebSocket，面部动作只上传汇总值。评分服务允许视觉数据缺失，结束面试后再由队列触发完整报告。本机文字练习独立运行，复用岗位材料，直接请求本机 Qwen。
     focus: 把在线问答与后台评估分开
     source: FtoF/blob/main/app/src/main/java/interview/guide/modules/voiceinterview/handler/VoiceInterviewWebSocketHandler.java
   sequence:
     label: 面试与评审报告
-    why: 实时评审与语音问答并行，避免候选人等待所有评分。面试结束后，后台根据完整问答另行生成报告。
+    why: 语音面试把实时反馈与最终报告分开。独立文字模式在三题结束后一次性展示各题反馈。
     actors:
     - - 视频面试页
       - React
@@ -211,13 +228,13 @@ ftof:
         - alt
 alove:
   label: 归音
-  image: alove-portal.png
-  action: 网页与知识库实录
+  image: alove-qwen.png
+  action: 本机问答与回查
   video: true
   demo: true
   github: Alove
-  commit: 20582c96c28260b7af562461c694ddb4d5e74712
-  text: 我把家庭资料授权接入聊天服务。长辈可以点开回答，核对当时查到的原文。改用网页重开会话时，服务会再检查一次授权。
+  commit: a181be182435fd6cf61f4788038f7e07a1c375b4
+  text: 我把家庭授权、混合检索和本机大模型接到同一次对话里。长辈询问周日谁来接，能直接看到接送人和时间。重开会话时，服务会重新核对四条检索资料。
   routes:
   - id: alove
     label: 家庭知识问答
@@ -250,9 +267,26 @@ alove:
     - name: 处理本轮消息
       detail: POST /portal/chat 检查归属、会话状态与额度，复用移动端对话编排。返回回答、模型信息、消息编号和检索条数。
     - name: 朗读回答
-      detail: POST /speech 的在线合成设有 25 秒超时。失败后页面尝试设备端朗读，停止按钮可取消并释放播放资源。
+      detail: 在线合成设置 25 秒超时，失败时尝试设备朗读。纯本机文字模式隐藏语音按钮，阻止向外部语音服务发送回答。
     tradeoff: 桌面窗口和浏览器共用页面与后端。两端和手机端使用同一个资料查看接口，朗读失败时仍能查看文字。
     proof: 连续两次启动复用同一服务，WebView2 完成长辈模式切换，实录展示刷新后恢复对话。
+  - id: alove-local
+    label: 本机模型问答
+    lead: 在同一台电脑上，用独立的推理进程回答日程问题。网页同时保留模型名和资料入口。
+    source: Alove/blob/main/scripts/local_model.py
+    steps:
+    - name: 加载权重
+      detail: 启动时读取本机 Qwen2.5-7B-Instruct、分词器和对话模板。推理进程只监听回环地址。
+    - name: 隔离资料
+      detail: 用独立的 SQLite 测试库录入虚构聚餐安排。选择本地文字服务，检索使用本机特征，无需远程嵌入。
+    - name: 筛选上下文
+      detail: FastAPI 验证会话，按共享范围筛选资料。将检索结果、历史和问题组装成消息。
+    - name: 执行推理
+      detail: 本地接口套用聊天模板，以贪心解码生成文字。限制上下文和回复长度，模型忙时返回 429，避免多次生成同时占用显存。
+    - name: 核对回答
+      detail: 刷新后进入已结束的对话，从回答下方打开原文，逐项检查时间和接送安排。
+    tradeoff: 本机模式不依赖云端密钥，代价是本地显存和加载时间。单次只能处理一个生成请求，适合单机演示。
+    proof: 实机问答返回周日中午聚餐、女儿上午十点来接。重开对话后可以查看四条资料。25 项后端测试与 4 项 Flutter 测试通过。
   technical:
     title: 归音 · 家庭知识与对话
     areas:
@@ -277,7 +311,7 @@ alove:
       - portal.py
       - 历史会话|按账号取最近 20 条
       - 本轮对话|复用 execute_chat_turn
-      - 语音输出|在线失败转设备朗读
+      - 输出模式|本机文字或在线朗读
     - - 家庭知识库
       - knowledge.py
       - 文档入库|PDF / Word 正文提取
@@ -291,11 +325,11 @@ alove:
     pipes:
     - 本机存取
     - 加密正文与分块
-    - 生成 / 降级
+    - 模型调用 / 回退
     stores:
     - SQLite · guiyin.db|账号、消息与资料引用
     - SQLAlchemy · SQLite / PostgreSQL|授权记录、向量与模型名
-    - DeepSeek / 本地回退|生成服务仅接收筛选后的上下文
+    - 本机 Qwen / DeepSeek|按配置选择生成服务
     principle: 三端复用对话编排。检索时服务端先筛选，查看时再核对共享范围和片段内容。每条引用只保存来源编号、类型与校验值，避免在历史记录中复制原文。
     focus: 提问与回看各检查一次授权
     source: Alove/blob/main/services/api/app/ai/orchestrator.py
@@ -308,7 +342,7 @@ alove:
     why: 提问时筛选资料，查看时重新检查授权和内容。撤销共享后无法再打开相应片段，原回答保留。
     actors:
     - - 家庭客户端
-      - Flutter
+      - 门户 / Flutter
     - - 家庭接口
       - FastAPI
     - - 对话编排
@@ -316,7 +350,7 @@ alove:
     - - 资料与检索
       - SQLAlchemy
     - - 生成服务
-      - Chat Completions
+      - Qwen / DeepSeek
     phases:
     - name: 家庭资料建档
       intent: 分别保存资料归属、共享范围和分块索引
@@ -356,12 +390,12 @@ alove:
         - 2
         - 最多返回四条资料
         - return
-    - name: 生成与降级
-      intent: 生成时才合并照片、对话历史和检索证据
+    - name: 选择模型与生成
+      intent: 本机 Qwen 接收文字，图文请求另用视觉服务
       messages:
       - - 2
         - 4
-        - 提交历史、证据和本轮图文
+        - 提交历史、证据与本轮输入
         - call
       - - 4
         - 2
@@ -404,98 +438,115 @@ alove:
         - return
 vision:
   label: 猪群检测
-  image: vision-screen.png
-  action: 模拟框回放实录
+  image: vision-real.png
+  action: 实拍检测与轨迹
   video: true
   demo: true
   routes:
   - id: vision
-    label: 从检测框到轨迹
-    lead: 上传视频后，可用本机模型生成检测框，也可直接导入标签。两种输入都能在浏览器里回放、导出和删除。
+    label: 实拍检测与回放
+    lead: 上传实拍视频，服务端逐帧检测并生成轨迹。下载标签后，可跳过推理，用同一组框复查画线过程。
     source: yolov5/blob/master/web/pipeline.py
     steps:
-    - name: 选择输入
-      detail: Vue 读取 /api/status 检查模型配置。已有标签时提交原视频和 TXT 或 ZIP，未配置模型也能回放。
-    - name: 生成检测框
-      detail: 本机检测用 OpenCV DNN 执行 YOLOv5 ONNX，置信度阈值 0.25，同类 NMS 阈值 0.45。导入标签则按帧号读取。
+    - name: 提交任务
+      detail: Vue 查询本机模型配置。模型模式只传视频，已有标签模式则附上 TXT 或 ZIP。Flask 检查来源和输入体积。
+    - name: 逐帧取框
+      detail: OpenCV DNN 运行自训的单类 ONNX，保留置信度至少 0.25 的框，同类 NMS 阈值为 0.45。导入标签时按帧号读取。
     - name: 关联中心点
       detail: 同类候选按中心距离从小到大分配。每帧每个框和每条轨迹最多匹配一次，未匹配的框获得新编号。
     - name: 处理缺帧
       detail: 标签缺号按无框处理，允许连续缺失两帧。重接时清空尾迹，避免跨空帧连线。每条轨迹最多画 15 段。
     - name: 回放与下载
       detail: FFmpeg 编码无声 MP4 后核对帧数。浏览器按需读取视频片段，可分别下载结果与标签，手动删除临时任务。
-    tradeoff: 用同一组标签反复调试，能区分检测遗漏和画线错误。短时缺框可保留编号，交叉或长时间遮挡仍可能发生身份交换。
-    proof: Vue 实录中，120 帧、360 个模拟框生成 3 条轨迹。下载视频和标签均成功，删除后原预览地址返回 404。
+    tradeoff: 原始框与视频分别保存。重放同一份标签时，检测结果固定，可以单独排查漏帧与连线。遮挡后重新编号会增加轨迹段数。
+    proof: 实录只上传 69 帧的 MP4，模型预测 939 个框，生成 42 段轨迹。导出标签与人工框逐帧核对，745 个匹配，精确率 79.34%，召回率 83.24%。
+  - id: pigtrain
+    label: 模型训练与核验
+    lead: 保留一段同源视频，再选一个训练时未见的栏舍。两组使用同一份权重、同一置信度与匹配规则。
+    source: yolov5/blob/master/web/pig/README.md
+    steps:
+    - name: 核查数据
+      detail: 从 Henrich 等人发布的 PigTrack 选取三组 CC BY 4.0 素材。逐包核对 SHA-256 后读取 JPEG 和标注框。
+    - name: 划分画面
+      detail: 训练取 0001 前 80 帧和 0003 全部 246 帧。0001 后 69 帧做同源测试，0006 的 292 帧单独检查另一栏舍表现。
+    - name: 训练检测器
+      detail: 小型卷积网络从随机初始化训练 1,600 步。40×40 网格给出中心偏移、宽高和目标分数。
+    - name: 导出与推理
+      detail: 导出的 ONNX 接收 640×640 画面，输出 YOLOv5 兼容的框。网页用 CPU 推理，无需安装训练框架。
+    - name: 核对人工框
+      detail: 每帧按预测置信度降序匹配剩余人工框。IoU 至少 0.50 才算一次命中，每个标注只匹配一次。
+    tradeoff: 同源测试与训练画面相近。另一栏舍的画面尺寸、猪群密度也变了，仅凭一次对比无法确定是哪一项变化造成漏检。
+    proof: 原始 JPEG 上，同源留出帧的精确率和召回率为 80.13% 和 83.35%，另一栏舍为 77.76% 和 54.94%。这两组指标只评估检测框。
   technical:
-    title: 猪群检测 · 逐帧关联与回放
+    title: 猪群检测 · 从训练到回放
     areas:
     - 网页操作
     - 本机接口
     - 处理模块
     - 文件与状态
     top:
-    - 上传与模式选择|Vue 3 · Element Plus
-    - 任务处理|Axios · FormData
+    - 训练与导出|PyTorch · 单类 CNN
+    - 视频任务|Vue 3 · Axios
     - 回放与下载|HTML Video · Range
     topLinks:
-    - 读取状态
+    - 离线训练
     - 提交媒体
     - 预览 / 删除
     ports:
-    - GET /api/status|检查本机模型配置
+    - PigTrack · 训练集|栏舍 1 和 2 · 326 帧
     - POST /api/jobs|媒体、模式与可选标签
     - /api/jobs/{id}|按任务编号读取或清理
     modules:
-    - - 检测与导入
-      - detector.py
-      - 本机检测|YOLOv5 · OpenCV DNN
-      - 标签读取|TXT / ZIP · 按帧号
-      - 检测框|归一化坐标与类别
-    - - 轨迹合成
+    - - 模型与核验
+      - train_pig.py
+      - 训练|40×40 网格预测框
+      - 导出|YOLOv5 兼容输出
+      - 评估|留出帧与另一栏舍
+    - - 逐帧处理
       - pipeline.py
-      - 逐帧解码|FFmpeg · 读取帧率
-      - 一对一分配|同类中心距离
-      - 画线与编码|缺框重接清空尾迹
-    - - 任务管理
+      - 取框|本机推理或已有标签
+      - 分配|同类中心距离排序
+      - 绘制|缺框重接清空尾迹
+    - - 任务与回放
       - app.py
-      - 本机访问|校验来源与请求大小
-      - 分段预览|视频与标签下载
-      - 结果清理|删除、到期与容量限制
+      - 提交|本机访问与输入校验
+      - 播放|支持视频分段读取
+      - 清理|删除、过期与容量限制
     pipes:
-    - 输入来源
+    - 模型文件
     - 轨迹状态
-    - 输出结果
+    - 合成与导出
     stores:
-    - 本机 ONNX / 已有标签|模型文件由服务端配置
-    - Tracker · 内存|容忍漏两帧 · 尾迹至多 15 段
-    - 任务临时目录|无声 MP4 或 JPEG · 标签 ZIP
+    - pig.onnx · 792 KB|OpenCV DNN · CPU 推理
+    - Tracker · 内存|容忍漏两帧 · 至多 15 段
+    - 任务临时目录|H.264 MP4 或图像 · 标签 ZIP
     edges:
     - - 1
       - 0
-      - 获取检测框
+      - 加载模型
     - - 2
       - 1
       - 处理任务
-    principle: 模型推理和标签导入都向轨迹模块提供逐帧检测框。下载标签后可复现同一输入，单独排查连线。近距离交叉仍会影响身份判断。
-    focus: 用逐帧标签复查轨迹关联
-    source: yolov5/blob/master/web/pipeline.py
+    principle: 训练与网页推理解耦。离线核验直接读取原始 JPEG，网页推理处理转码视频。导出预测框后复算指标，可以观察视频编码带来的差异。
+    focus: 让同一份权重接受两种场景检验
+    source: yolov5/blob/master/web/pig/README.md
   sequence:
-    label: 猪群轨迹回放
-    why: 将每帧检测框保存为可重新导入的标签，便于固定检测结果检查连线。缺失的帧不跨过去画线。
+    label: 实拍检测与回放
+    why: 模型检测只上传原视频。帧号将预测框、画面和下载标签对齐，已有标签也能独立重放。
     actors:
     - - 网页端
       - Vue 3
     - - 任务接口
       - Flask
-    - - 处理流程
+    - - 逐帧处理
       - process
+    - - 检测器
+      - OpenCV DNN
     - - 轨迹关联
       - Tracker
-    - - 视频编解码
-      - FFmpeg
     phases:
-    - name: 提交处理任务
-      intent: 先确定可用模式，再接收视频与标签
+    - name: 检查并提交
+      intent: 检测前确认本机服务已配置模型文件
       messages:
       - - 0
         - 1
@@ -507,89 +558,89 @@ vision:
         - return
       - - 0
         - 1
-        - POST /api/jobs
+        - 上传视频与检测模式
         - call
       - - 1
         - 2
-        - 传入视频、模式与标签
+        - 传入媒体和模式
         - call
-    - name: 解码与取框
-      intent: 让检测和导入共用一套逐帧处理逻辑
+    - name: 读取视频与检测框
+      intent: 统一模型输出和已有标签的坐标格式
       messages:
       - - 2
         - 2
-        - 解析标签或加载模型
+        - 逐帧解码视频
         - self
       - - 2
-        - 4
-        - 读取视频帧与帧率
+        - 3
+        - 传入当前视频帧
         - call
-      - - 4
+      - - 3
+        - 3
+        - 推理与同类框去重
+        - self
+      - - 3
         - 2
-        - 返回解码画面
+        - 返回归一化检测框
         - return
       - - 2
         - 2
-        - 逐帧检测或按帧取框
+        - 标签模式按帧号取框
         - self
-    - name: 绘制轨迹并编码
-      intent: 同帧只匹配一次，避免跨空帧连线
+    - name: 匹配与编码
+      intent: 每帧一对一分配，缺框时保留视频画面
       messages:
       - - 2
-        - 3
-        - 传入帧号、画面和框
+        - 4
+        - 传入帧号、画面和检测框
         - call
-      - - 3
-        - 3
-        - 分配同类框并画线
+      - - 4
+        - 4
+        - 同类框按距离分配
         - self
-      - - 3
+      - - 4
         - 2
         - 完成原帧绘制
         - return
       - - 2
-        - 4
-        - 写入画面并检查输出帧数
-        - call
+        - 2
+        - 编码视频并核对帧数
+        - self
       - - 2
         - 1
-        - 返回帧数与轨迹统计
+        - 返回统计与任务结果
         - return
-    - name: 网页回放与清理
-      intent: 按任务编号获取结果，失败时清理文件
+    - name: 回放和导出
+      intent: 按任务下载视频和标签，失败时清理文件
       messages:
       - - 1
         - 0
-        - 返回统计和下载地址
+        - 返回统计和链接
         - return
       - - 1
         - 0
-        - 标签错误则清理并报错
+        - 无效输入清理并报错
         - alt
       - - 0
         - 1
-        - 请求视频片段
+        - 请求回放或下载
         - call
       - - 1
         - 0
-        - 206 分段回放
+        - 返回视频或标签包
         - return
-      - - 0
-        - 1
-        - 删除任务
-        - call
   github: yolov5
-  commit: ef928b713f6368762dd3bb94b7d391985d1c3a1f
-  text: 我把逐帧检测和轨迹绘制接到同一张网页。用户可以下载检测框，再用原视频反复检查漏帧和连线。实录采用三个模拟目标。
+  commit: 6564314925de58649d84bc798eadd9b56eaa4139
+  text: 我用 326 帧猪群画面训练了一个单类检测器，再把模型接入网页。实拍视频可以逐帧检测、回放轨迹和导出标签。换到另一栏舍时，召回率从 83.35% 降至 54.94%。
 parking:
   label: 千预千寻
   github: qyqx
-  commit: 7f7a6eb4ad5a374c3d327d817e11c22361127d27
-  image: parking.jpg
+  commit: 8819bb561c56403179f5c96c552f4ceb16da8c88
+  image: parking-query.png
   video: true
-  action: 小程序实录与回测
+  action: 到达查询与回测
   demo: true
-  text: 我带队开发停车预测与查询系统，按车库拟合模型，把预先算好的余位接入小程序。复原时验证了并发重跑，并用英国 28 个停车场的观测比较三种方法。
+  text: 我带队开发停车预测与查询系统。复原后用 MySQL 和浏览器验证批量预测、并发重跑与到达查询，再用英国 28 个停车场的观测比较三种方法。
   routes:
   - id: parking
     label: 按库批量预测
@@ -607,14 +658,14 @@ parking:
     - name: 写入预测
       detail: 全部车库通过后才开启事务。按车库和时刻唯一键写入，重复预测时更新同一条记录。
     tradeoff: 批处理期间无需维持数据库事务，但整批预测暂存在内存。并发请求各自拟合，最后一次写入生效，抽样得到的区间可能略有变化。
-    proof: 三座车库共 2,160 条预测。两个批次并发重跑后，全部记录的编号保持不变。
+    proof: 原生 MySQL 8.4.13 和 H2 分别通过。三座合成车库共 2,160 条预测，两个批次并发重跑后，全部记录编号保持不变。
   - id: parking-query
     label: 到达查询
-    lead: 司机选择目的地和到达时间，查询服务从已有预测中匹配候选。一次查询无需调用模型。
+    lead: 微信小程序与复原时新增的浏览器页面共用查询接口。实际浏览器联调使用合成车库和原生 MySQL，微信真机未复测。
     source: qyqx/blob/main/backend/src/main/resources/mapper/ForecastMapper.xml
     steps:
     - name: 输入行程
-      detail: 小程序把 location、arrivalTime、sortType、page 和 pageSize 一起发送给查询接口。
+      detail: 小程序和查询网页都提交 location、arrivalTime、sortType、page 和 pageSize。网页按与到达时刻的时间差排序。
     - name: 绑定请求
       detail: GET /forecast/resultAndSort 校验地点、到达时间、排序类型和分页参数。每页最多 100 条。
     - name: 筛选时段
@@ -624,7 +675,24 @@ parking:
     - name: 返回候选
       detail: 服务返回总条数并补齐车库资料。小程序分列展示预测余位、记录余位与总容量。请求失败后可重试同一页。
     tradeoff: 批处理和查询只通过预测表交接。到达时间恰好落在两个整点中间时，两条预测都保留。司机能比较相邻时段，同一车库也可能出现两次。
-    proof: 09:00 查到 3 座车库，每页 1 条连查 3 页与整页顺序一致。09:30 查到 6 条时段记录。
+    proof: 浏览器实测 09:00 查询园区返回 3 条，筛选东门返回 1 条。09:30 园区返回 6 条，包含相邻两个整点。无匹配地点时显示空结果。
+  - id: parking-mysql
+    label: 独立 MySQL 联调
+    source: qyqx/blob/main/database/mysql_demo.py
+    lead: 在 Windows 上以官方便携版启动临时 MySQL，独立复核 H2 测试覆盖的业务路径。
+    steps:
+    - name: 隔离实例
+      detail: 新建临时数据目录，随机生成库名、账号与口令。MySQL、Flask 和 Spring Boot 仅绑定回环地址。
+    - name: 导入合成数据
+      detail: Druid 直接执行三份 SQL，建表并导入三座车库的 2,160 条历史记录，预测表初始为空。
+    - name: 写入与重跑
+      detail: 三次 Prophet 拟合各返回 720 行。随后并发发起两批请求，对比重跑前后的预测编号。
+    - name: 浏览器查询
+      detail: 打开同源 availability.html，通过真实查询接口切换园区、入口和到达时间。
+    - name: 失败分支
+      detail: 第三座车库只留一条历史，重新请求批处理，检查前两座车库也未写入。测试结束后清理临时实例。
+    tradeoff: 临时库可重复建表、验证写入和查询，不需要原始车库资料。旧库升级工具仍仅通过 H2 测试。
+    proof: 两次原生 MySQL 联调和一次 H2 回归均通过，另在浏览器验证桌面与移动宽度。
   technical:
     title: 千预千寻 · 停车辅助系统
     areas:
@@ -635,7 +703,7 @@ parking:
     top:
     - Vue 管理台|Element UI · Axios · Vuex
     - 管理 API 调用方|历史导入与批量预测
-    - 微信小程序|WXML · Vant Weapp
+    - 小程序与查询网页|Vant Weapp · Fetch
     topLinks:
     - HTTP / JSON
     - HTTP · 每库 n 条
@@ -678,7 +746,7 @@ parking:
     - - 2
       - 0
       - 关联资料
-    principle: 批处理按车库调用 Flask，司机查询只读已保存的预测。请求独立传输 CSV，Java 校验响应后整批写入。双方仍需约定列顺序和 720 小时的预测范围。
+    principle: 按车库调用 Flask，Java 校验预测后整批写入 MySQL。到达查询只读已保存的预测。浏览器联调使用三座合成车库，与公开数据回测分开。
     focus: 让拟合任务离开司机查询路径
     source: qyqx/blob/main/backend/src/main/java/com/example/parking/service/Impl/ForecastServiceImpl.java
   sequence:
@@ -692,9 +760,9 @@ parking:
     - - 预测服务
       - Flask · Prophet
     - - 车库与预测表
-      - SQL
+      - MySQL 8
     - - 到达查询页
-      - 微信小程序
+      - 小程序 · 浏览器
     phases:
     - name: 按库读取历史
       intent: 按车库分组，限制单次拟合的数据量
@@ -774,10 +842,10 @@ parking:
         - self
 forest:
   label: 天眼卫林
-  image: forest-lab.png
-  action: 试用对照实验
+  image: fire-detection.png
+  action: 查看推理与模拟
   demo: true
-  text: 我带队完成火情检测与蔓延推演。后来根据项目材料重写浏览器实验，固定场景和随机种子，逐步比较有无隔离带时的网格边界。
+  text: 我带队完成火情监测与蔓延建模。现在可用公开模型检查照片中的反光误检和远烟漏检，也可在同一片虚拟林地对照不同隔离带布局。
   routes:
   - id: forest
     label: 监测与预警
@@ -796,6 +864,23 @@ forest:
       detail: 检测输出用于提醒人员复核。现有截图展示入口，未留存可重新验证的实时识别视频。
     tradeoff: 检测与火场推演分开验证。没有从像素到地理坐标的可靠映射时，不把检测框自动当成推演起点。
     proof: 校级项目已结项，保留上传页面与摄像头界面。
+  - id: forest-detection
+    label: 公开模型烟火检测
+    source: c1519278237.github.io/blob/main/labs/fire-detection/reproduce.py
+    lead: 公开模型替代实验，使用 tanzfisch 导出的 YOLOv8n。网站展示 CPU 推理记录，本机部署后可选自己的照片运行。
+    steps:
+    - name: 校验权重
+      detail: reproduce.py 校验 ONNX 文件的 SHA-256，再交给 OpenCV DNN。未使用原项目 YOLOv5 权重。
+    - name: 预处理
+      detail: 读取 JPEG 或 PNG，校正方向，将 RGB 等比缩放并向右、向下补边至 640 × 640，像素除以 255。
+    - name: 执行推理
+      detail: CPU 输出 8400 组候选框。分别读取烟雾和火焰分数，每框只保留最高分类，分数低于 0.05 的候选丢弃。
+    - name: 消除重叠
+      detail: 将坐标还原到原图范围，按类别以 0.45 的 IoU 阈值进行非极大值抑制。
+    - name: 核查结果
+      detail: 网页按类别和分数筛选，支持原图对照和 JSON 导出。仅本机模式通过回环地址提交自选照片。
+    tradeoff: 降低阈值能保留远处烟柱，也会保留河面反光等误检。检测分数只对应图中候选框，无法推断现场风险。
+    proof: 四张公开照片中，阈值 0.25 时河岸有 3 个火焰框，含一处疑似反光误检。烟柱有 1 个烟雾框，黄昏山脊漏检，林地对照无框。
   - id: forest-spread
     label: 双网格教学实验
     lead: 根据原项目材料重写的浏览器实验。左右从相同状态出发，右侧单独设置隔离带。
@@ -814,189 +899,190 @@ forest:
     tradeoff: 固定随机数和场景能隔离单次模拟中的布局差异。参数没有经过现场标定，格数不能换算为实际面积。
     proof: 浏览器实测关闭右侧隔离带后，两侧结果一致。默认第 30 步累计过火格数为 732 和 561。
   technical:
-    title: 天眼卫林 · 历史项目与教学实验
+    title: 天眼卫林 · 原型与两项独立实验
     areas:
     - 输入
     - 实现环境
     - 研究与复现
     - 可核查结果
     top:
-    - 监测画面|视频上传与摄像头
-    - 原始模拟场景|可燃物与风向
+    - 原项目|监测视频与模拟场景
+    - 公开照片或本机图片|JPEG · PNG
     - 教学实验|风向、地形与种子
     topLinks:
-    - 视觉检测
-    - 转移规则
+    - 历史材料
+    - 解码图片
     - 参数选择
     ports:
-    - Vue · Spring Boot|监测界面
-    - MATLAB|历史项目材料
+    - Vue · Spring Boot|MATLAB 模拟
+    - Python · OpenCV|本机 CPU 推理
     - JavaScript · Canvas|浏览器本地计算
     modules:
-    - - 火焰识别
-      - YOLOv5
-      - 数据准备|近千张图像
-      - 训练|答辩记录 300 轮
-      - 画面定位|检测框与火情复核
-    - - 历史推演
-      - 马尔可夫链
-      - 场景设定|独立指定起点
-      - 方向传播|考虑风和材料
-      - 矩阵迭代|更新网格边界
+    - - 项目原型
+      - YOLOv5 · MATLAB
+      - 画面采集|上传与摄像头
+      - 火焰识别|答辩记录 300 轮
+      - 马尔可夫链|独立设定起点
+    - - 烟火检测
+      - YOLOv8n · ONNX
+      - 权重校验|SHA-256
+      - 模型推理|烟雾和火焰分数
+      - 分类去重|IoU 阈值 0.45
     - - 双网格对照
       - model.js
       - 共享输入|地形、起点与种子
       - 每步更新|同时读取八邻格
       - 同步比较|仅右侧加入条带
     pipes:
-    - 界面留存
-    - 答辩材料
+    - 原型材料
+    - 候选框筛选
     - 可交互回放
     stores:
-    - 监测系统|上传和摄像头界面
-    - 两组分布图|不同场景下的 51 步与 96 步
+    - 监测界面与推演图|51 步与 96 步两组场景
+    - 检测框与分数|原图对照与 JSON 导出
     - Canvas 与曲线|对照燃烧和燃尽格数
-    edges:
-    - - 1
-      - 2
-      - 参考思路
-    principle: 检测框只给出图像位置。历史推演另设起点，未将检测框转换成林地坐标。网页实验依据建模思路新写，未读取原模型权重、MATLAB 程序或实测林地。
-    focus: 保留原项目证据，单独验证教学模型
-    source: c1519278237.github.io/blob/main/labs/forest/model.js
+    edges: []
+    principle: 原项目分别处理监测画面和蔓延场景。照片检测改用公开 YOLOv8n，输出像素框。双网格教学实验从指定格点开始，两者没有自动坐标转换或数据传递。
+    focus: 从原型材料到两项可复查的实验
+    source: c1519278237.github.io/tree/main/labs
   sequence:
-    label: 双网格同步推演
-    why: 按格号与步数取随机数，避免两侧边界分开后随机序列错位。当前步的全部格子都读取上一张完整网格。
+    label: 本机照片检测与复核
+    why: 仅在本机服务校验模型后开启照片选择。图像只传给本机，模型输出返回浏览器后，拖动阈值即可复核边界框。静态网页直接读取四张样例的推理结果。
     actors:
-    - - 实验设置
+    - - 使用者
       - 浏览器
-    - - 回放控制
-      - lab.js
-    - - 实验实例
-      - experiment
-    - - 网格更新
-      - advance
-    - - 绘图与读数
-      - Canvas 2D
+    - - 检测界面
+      - app.js
+    - - 本机服务
+      - Lab
+    - - 检测函数
+      - detect
+    - - 推理引擎
+      - OpenCV DNN
     phases:
-    - name: 生成场景
-      intent: 让左右两侧共享同一组基础场景参数
+    - name: 识别本机服务
+      intent: 使静态页面和本机推理共用界面
+      messages:
+      - - 1
+        - 2
+        - GET /api/status
+        - async
+      - - 2
+        - 1
+        - 返回模型摘要
+        - return
+      - - 1
+        - 1
+        - 比对模型摘要
+        - self
+      - - 1
+        - 0
+        - 显示选图入口
+        - return
+    - name: 提交照片
+      intent: 仅允许来自本机同源页面的图片请求
       messages:
       - - 0
         - 1
-        - 设置风向与种子
+        - 选择本机图片
         - call
       - - 1
         - 2
-        - experiment(config)
-        - call
-      - - 2
-        - 2
-        - 生成地形和邻接表
-        - self
-      - - 2
-        - 2
-        - 初始化两侧网格
-        - self
+        - POST /api/detect
+        - async
       - - 2
         - 1
-        - 返回可回放实例
-        - return
-    - name: 推进到指定步
-      intent: 复用已算历史并补齐尚未计算的步骤
+        - 来源非法返回 403
+        - alt
+      - - 2
+        - 3
+        - 传入网络与图片
+        - call
+    - name: 识别与去重
+      intent: 还原像素坐标并按类别去除重叠框
       messages:
+      - - 3
+        - 3
+        - 缩放补边并归一化
+        - self
+      - - 3
+        - 4
+        - setInput / forward
+        - call
+      - - 4
+        - 3
+        - 1 × 6 × 8400
+        - return
+      - - 3
+        - 3
+        - 坐标还原与分类去重
+        - self
+      - - 3
+        - 2
+        - 返回分数和坐标
+        - return
+    - name: 人工复核
+      intent: 调整分数时直接筛选已有结果
+      messages:
+      - - 2
+        - 1
+        - 返回 JSON
+        - return
       - - 0
         - 1
-        - 拖动步数滑块
-        - call
-      - - 1
-        - 2
-        - seek(t)
-        - call
-      - - 2
-        - 2
-        - 查两侧已有历史
-        - self
-      - - 2
-        - 3
-        - 传入前态及条带布局
-        - call
-    - name: 同步计算
-      intent: 固定同一格在同一步使用的随机数
-      messages:
-      - - 3
-        - 3
-        - 合并八邻格影响
-        - self
-      - - 3
-        - 3
-        - 按格号和步数取样
-        - self
-      - - 3
-        - 2
-        - 新状态与格数统计
-        - return
-      - - 2
-        - 1
-        - 返回两侧当前帧
-        - return
-    - name: 读取差异
-      intent: 并排展示当前火场边界和累计变化
-      messages:
-      - - 1
-        - 4
-        - paint 绘制两张网格
+        - 调整最低分数
         - call
       - - 1
         - 1
-        - 计算左右格数差
+        - 筛选并重绘检测框
         - self
       - - 1
-        - 4
-        - chart 绘制累计曲线
-        - call
-  video: false
+        - 0
+        - 对照原图或导出
+        - return
+  video: true
 orders:
   label: 门店订单
-  image: orders.png
-  action: 查看接口回放
+  image: order-workbench.png
+  action: 回放并发下单
   demo: true
   routes:
   - id: orders
     label: 下单与状态更新
-    lead: 先用本店商品创建订单，再检查两次支付或确认与取消同时提交时，哪一次能改变订单状态。
+    lead: 选择门店和商品数量创建订单。在网页上并发发起两次支付，或让确认与取消竞争，再按店回查最终状态。
     source: jiagou/blob/master/src/main/java/com/example/cxy/achitectureclass/service/OrderService.java
     steps:
     - name: 校验请求
-      detail: POST /order/create 接收顾客和门店编号。兼容旧版无明细下单。若传入商品，数量必须为正整数，门店商品编号不能重复。
+      detail: 演示页面只在 demo 且未启用 mysql 时提供。前端读取 H2 示例商品，提交顾客编号、门店编号、门店商品编号与数量。
     - name: 核对归属
       detail: 服务查询顾客、门店和上架商品。商品属于其他门店时返回 404，未上架时返回 409，整笔订单不写入。
     - name: 保存订单
-      detail: 订单和新明细在一个事务中保存。创建成功返回订单编号。按店查单和按单查明细沿用同一套明细字段。
+      detail: 订单和新明细在同一事务中保存。页面收到成功文本后按店刷新订单。点击查明细，另行查询该单的商品与数量。
     - name: 条件更新
       detail: 支付只允许从状态 0 进入 3。确认和取消都要求当前状态为 3。订单仓储在一条 UPDATE 中校验原状态和删除标记。
-    - name: 识别冲突
-      detail: 影响行数为零时，服务区分记录缺失与状态冲突。取消后确认返回 409，查单仍是状态 2。已软删除订单返回 404。
+    - name: 冲突与回查
+      detail: 条件更新未命中时区分订单缺失与状态冲突。浏览器等待两次并发请求都返回，再按店读取订单。软删后该单从列表消失。
     tradeoff: 业务层决定允许的状态变化，数据库在写入时检查条件。支付和退款仅记录本地状态。保留旧版 GET 操作以兼容课程客户端，新调用使用 POST。
-    proof: 四次并发支付只成功一次，另三次返回 409。确认与取消竞争时也只有一个成功。
+    proof: 浏览器验证中，两个并发支付请求分别返回 200 和 409，回查为已支付。随后确认成功，取消返回 409。Maven 的 15 项测试通过。
   technical:
-    title: 门店订单 · 交易与查询
+    title: 门店订单 · 工作台与状态更新
     areas:
     - 调用入口
     - 控制器
     - 业务与映射
     - 持久化
     top:
-    - 下单请求|顾客 · 门店 · 可选商品
-    - 订单操作|订单 ID · 目标操作
-    - 查单请求|门店或订单 ID
+    - 演示工作台|HTML · JavaScript · Fetch
+    - 并发操作|Promise.allSettled
+    - 订单回查|门店列表与单笔明细
     topLinks:
-    - POST /order/create
-    - 确认 / 取消 / 支付
-    - 按店或按单查询
+    - 下单 · POST
+    - 并发提交状态变更
+    - 等待两次响应后回查
     ports:
-    - 订单创建入口|接收编号与商品数量
-    - 状态操作入口|将操作交给订单服务
-    - 查询入口|选择门店订单或订单明细
+    - 演示目录与下单|demo 商品 · 创建订单
+    - 状态操作入口|按编号处理各自的请求
+    - 查询入口|按门店或按订单编号查找
     modules:
     - - 创建订单
       - OrderService
@@ -1019,7 +1105,7 @@ orders:
     - 读取明细
     stores:
     - 顾客、门店与商品|Spring Data JPA · 实体查询
-    - OrderDao / orders|按原状态和删除标记更新
+    - H2 · orders|核对原状态和删除标记
     - 两类明细表|order_detail · line_item
     edges:
     - - 0
@@ -1028,15 +1114,15 @@ orders:
     - - 2
       - 0
       - 门店关联
-    principle: 服务层定义允许的状态变化，仓储把原状态检查和写入合成一条 SQL。未支付订单可软删除，确认或取消只能成功一次。旧明细没有商品关联，映射时保留空值。
-    focus: 让并发请求只能写入一个终态
-    source: jiagou/blob/master/src/main/java/com/example/cxy/achitectureclass/service/OrderService.java
+    principle: 浏览器不预判哪个请求生效。服务端把原状态和删除标记写入更新条件，页面在请求结束后回查结果。演示工作台只连接本机 H2，支付与退款只改变订单状态。
+    focus: 让并发结果和回查状态相互印证
+    source: jiagou/blob/master/src/main/resources/order-demo/app.js
   sequence:
-    label: 下单与终态保护
-    why: 把原状态写进更新条件，避免确认和取消同时成功。未匹配时再查订单，区分记录缺失和状态冲突。
+    label: 并发支付与回查
+    why: 同时提交两次支付时，界面只展示实际响应。数据库在更新时检查原状态，两个请求结束后页面再查一次订单。
     actors:
-    - - 请求方
-      - HTTP
+    - - 订单工作台
+      - Fetch
     - - 订单接口
       - OrderController
     - - 订单服务
@@ -1080,59 +1166,62 @@ orders:
         - 0
         - 返回订单编号
         - return
-    - name: 支付后取消
-      intent: 支付和退款只变更本地状态
+    - name: 两次支付竞争
+      intent: 在数据库更新时同时核对原状态和删除标记
       messages:
       - - 0
         - 1
-        - 提交支付
-        - call
+        - 并发发出两次支付
+        - async
       - - 1
         - 2
-        - payorder(id)
+        - 分别调用 payorder
         - call
       - - 2
         - 4
-        - 仅未支付可改为已支付
+        - 按编号和未支付状态更新
         - call
-      - - 0
-        - 1
-        - 提交取消
-        - call
-      - - 1
+      - - 4
         - 2
-        - cancelOrder(id)
-        - call
-    - name: 终态保护
-      intent: 取消后再次确认应明确返回状态冲突
+        - 一个更新一行，另一个零行
+        - return
+      - - 1
+        - 0
+        - 重复支付返回 409
+        - alt
+    - name: 回查真实状态
+      intent: 等待两次响应后核对订单和关联明细
       messages:
-      - - 2
-        - 4
-        - 仅已支付可改为取消
-        - call
+      - - 0
+        - 0
+        - 等待两次请求结束
+        - self
       - - 0
         - 1
-        - 再次确认
+        - 按门店查询订单
         - call
       - - 1
         - 2
-        - confirmOrder(id)
+        - 查询门店有效订单
         - call
       - - 2
         - 4
-        - 更新零行后回查订单
+        - 过滤已软删除订单
         - call
       - - 1
         - 0
-        - 状态冲突 409
-        - alt
+        - 返回订单和明细
+        - return
   github: jiagou
-  commit: d9913e991308e4cd4d8d3cab4c89052253c6f77b
-  text: 我在课程工程中开发门店订单模块，复现取消后仍能确认的问题。修复后用 30 次 HTTP 请求验证了正常下单、明细查询与并发冲突。
+  commit: 7d047c6cea3d8df0d3187904bd7b5173e2d3a4d0
+  text: 我把门店订单接口接到本机工作台，能直接看到两次支付请求中哪次成功、哪次收到 409。页面等两个请求都结束后，再查数据库核对订单状态。
+  video: true
 portfolio:
   label: 本站
-  image: preview.png
-  action: 站点架构
+  video: true
+  text: 我用 WebGL 绘制可拖动的首页动画。浏览项目时，键盘、触屏和鼠标都能切换封面。提交记录异步加载，切换仓库时会取消旧请求。
+  image: portfolio-live.png
+  action: 体验本站交互
   routes:
   - id: portfolio
     label: 异步提交记录
@@ -1291,11 +1380,12 @@ portfolio:
         - 3
         - 重新请求，八秒超时中止
         - async
+  demo: true
 drama:
   label: OpenDramaFlow
-  image: drama.png
+  image: drama-studio.png
   video: true
-  action: 播放分镜实录
+  action: 剪辑实录与成片
   demo: true
   routes:
   - id: drama
@@ -1327,54 +1417,71 @@ drama:
     - name: 检查冲突
       detail: SQLite 更新必须同时匹配项目编号和版本号。成功后版本加一，旧版本提交返回 HTTP 409。
     - name: 定位导出版本
-      detail: 下载之前先保存修改，随后按版本号读取文档。导出期间有其他窗口保存时，提示刷新。
+      detail: 先保存修改，再核对导出请求的版本号。如果另一窗口已抢先保存，返回冲突提示。
     - name: 下载文件
       detail: 剧本 TXT 按场次排列动作和对白。分镜 CSV 逐镜累加起始秒，包含状态和时长。
     tradeoff: 只保存最新文档，避免旧窗口覆盖新稿。冲突需要人工合并，版本号不提供历史回滚。
     proof: 浏览器下载并核对 TXT 和 CSV，两份文件都含修改后的动作。
+  - id: drama-movie
+    label: 画面与成片
+    lead: 用四幅原创灯塔与邮船插图制作《灯还亮着》，逐镜指定运动、字幕和时长。
+    source: OpenDramaFlow/blob/main/backend/opendramaflow/film.py
+    steps:
+    - name: 导入画面
+      detail: 按镜接收 JPEG、PNG 或 WebP。校正方向并重新编码，按内容摘要和项目编号存放，分镜文档只保存标识。
+    - name: 编辑时间线
+      detail: 按剧本顺序拼接镜头，显示每镜缩略图。镜头时长决定帧数，字幕默认跟随对白，也能单独编辑。
+    - name: 检查版本
+      detail: POST /projects/{uid}/movie 核对版本。项目超过 180 秒或某镜缺少素材时，提示作者修正后再导出。
+    - name: 编排运动
+      detail: Pillow 每帧从原画面取景，按平滑曲线推进、拉远或左右移动，叠加字幕后送入 FFmpeg。
+    - name: 预览下载
+      detail: 浏览器直接播放本次生成的文件。下载复用同一份 MP4，预览窗口关闭后释放播放地址。
+    tradeoff: 同步渲染省去任务队列。每个进程同时只编码一部短片，暂不支持断点续作。模型仅生成文字草稿，样片画面来自自行编写的 Canvas 绘图程序。
+    proof: Chrome 实测更换画面、修改字幕、重开和下载。成片 12 秒，1280×720，24 fps，共 288 帧。
   technical:
-    title: OpenDramaFlow · 本地短剧策划
+    title: OpenDramaFlow · 本地短片工作台
     areas:
     - 作者输入
     - 访问入口
     - 处理模块
     - 保存与输出
     top:
-    - 原创文本|标题、场景、对白
-    - 镜头编辑|顺序、时长、角色
-    - 导出选择|剧本或分镜表
+    - 故事录入|按行拆分或本机模型
+    - 时间线编辑|自有画面、时长、字幕
+    - 输出选择|剧本、清单或成片
     topLinks:
     - 提交原稿
     - 保存修改
     - 选择格式
     ports:
-    - POST /projects|创建项目
-    - PUT /projects/{uid}|提交完整文档与版本
-    - GET · export|按格式读取指定版本
+    - /projects · /draft|规则或本机推理
+    - PUT · /images|保存文档与导入图片
+    - /export · /movie|按版本读取与渲染
     modules:
-    - - 规则拆分
-      - LinePlanner
-      - 分场|按标题和行组织
-      - 角色表|从对白识别说话人
-      - 镜头初稿|景别与时长建议
-    - - 编辑保存
+    - - 初稿拆分
+      - Python · Pydantic
+      - 规则|按行识别场景与对白
+      - 模型|本机输出结构化草稿
+      - 复核|字段、角色与镜头数
+    - - 版本与画面
       - FastAPI · SQLite
-      - 校验|内容、时长、角色引用
-      - 写入|按编号与版本匹配
-      - 冲突|旧版本返回 409
-    - - 文本导出
-      - planning.py
-      - 剧本|人物、动作、对白
-      - 分镜表|逐镜累加起始秒
-      - 表格保护|处理公式前缀
+      - 画面导入|按项目及摘要存放
+      - 原子更新|匹配编号与版本号
+      - 过期提交|返回 HTTP 409
+    - - 文件输出
+      - Pillow · FFmpeg
+      - 文本|剧本 TXT 与分镜 CSV
+      - 逐帧取景|运动插值与字幕
+      - 成片|无声 H.264 视频
     pipes:
     - 初版文档
     - 原子更新
     - 文件下载
     stores:
-    - 策划草稿|保留原文及结构化场景
-    - SQLite 文件|当前文档与递增版本号
-    - TXT / CSV|含草稿和定稿镜头
+    - 结构化分镜|原稿、角色与场景
+    - SQLite 与素材目录|版本文档引用本机图片
+    - TXT / CSV / MP4|浏览器预览和下载
     edges:
     - - 0
       - 1
@@ -1382,12 +1489,12 @@ drama:
     - - 2
       - 1
       - 读取版本
-    principle: 浏览器编辑一份完整的分镜文档，服务端校验后保存。导出读取作者修改后的镜头，不重新拆解原稿。整个流程在本机运行，未接入模型或音视频生成。
-    focus: 让原稿、人工修改和导出结果各有依据
-    source: OpenDramaFlow/blob/main/backend/opendramaflow/main.py
+    principle: 按行规则与可选模型都输出同一种分镜文档。编辑、逐帧取景和导出只依赖已验证的文档和图片，编码时不调用模型。
+    focus: 把生成草稿和确定性剪辑分开
+    source: OpenDramaFlow/blob/main/backend/opendramaflow/media.py
   sequence:
-    label: 改稿与导出
-    why: 保存时校验版本，导出前再核对一次，避免另一个窗口的修改被静默覆盖或混入下载文件。
+    label: 改稿与成片导出
+    why: 保存前校验版本，渲染时再核对一次。编码读取已保存的时间线，预览与下载共享同一份成片。
     actors:
     - - 作者
       - 浏览器
@@ -1397,15 +1504,15 @@ drama:
       - FastAPI
     - - 文档存储
       - SQLiteStore
-    - - 文件转换
-      - storyboard
+    - - 视频编码
+      - Pillow · FFmpeg
     phases:
     - name: 提交改稿
       intent: 把当前分镜与读取时的版本一起提交
       messages:
       - - 0
         - 1
-        - 导出分镜表
+        - 预览成片
         - call
       - - 1
         - 2
@@ -1438,12 +1545,12 @@ drama:
         - 1
         - 成功返回新版文档
         - return
-    - name: 按版本下载
-      intent: 按作者确认的顺序逐镜计算起始时间
+    - name: 按版本编码
+      intent: 读取已保存镜头并为每帧计算取景区域
       messages:
       - - 1
         - 2
-        - 请求分镜表及版本
+        - 请求生成指定版视频
         - async
       - - 2
         - 3
@@ -1459,23 +1566,27 @@ drama:
         - self
       - - 2
         - 4
-        - storyboard(plan)
+        - 传入分镜和素材目录
         - call
-    - name: 交付清单
-      intent: 将已保存文档转换为可打开的分镜表
+    - name: 预览与下载
+      intent: 让作者下载刚刚在浏览器预览的文件
       messages:
       - - 4
+        - 4
+        - 运动取景与叠字
+        - self
+      - - 4
         - 2
-        - 带表头的 CSV 文本
+        - 完成临时 MP4 编码
         - return
       - - 2
         - 1
-        - 返回文件内容
+        - 返回视频文件
         - return
       - - 1
         - 0
-        - 下载分镜表
+        - 预览并下载
         - return
   github: OpenDramaFlow
-  commit: 66b34f637d227b3a33cd98b0d37643b4626f98f3
-  text: 我把短剧故事拆成角色、场景和镜头，做成可在本机逐镜改稿的工作台。修改时长后时间线同步更新，保存后可导出剧本和分镜清单。
+  commit: af39ed88303deae92389f3f50ae8e2427de7c2ad
+  text: 我把故事拆分、分镜编辑和短片导出接在同一份时间线上。作者可用本机语言模型起草分镜，逐镜导入自有画面、添加运动和字幕，下载无声 MP4。
