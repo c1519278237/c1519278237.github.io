@@ -1,0 +1,14 @@
+- name: 归音 · 家庭 AI 助手
+  art: alove
+  desc: 为异地家庭做可追溯的知识问答。我把资料授权检查放在检索排序之前，让回答带上来源，并接入图片对话与语音功能。
+  tools: [Python, FastAPI, RAG, Flutter]
+  article: /posts/family-rag/
+  commit: https://github.com/c1519278237/Alove/commit/704683edce1ee7155d919b710462bbfadab546c4
+  repo: https://github.com/c1519278237/Alove
+- name: FtoF · 多模态模拟面试
+  art: ftof
+  desc: 在团队项目中，我接入多轮面试、VRM 数字面试官和浏览器端面部动作分析。跟踪信号不足时，系统只用回答内容计算总分。
+  tools: [Spring Boot, React, WebSocket, MediaPipe]
+  article: /posts/interview-feedback/
+  commit: https://github.com/c1519278237/FtoF/commit/276c4fc811c55dc323b200b55f3c9bf043e31bc8
+  repo: https://github.com/c1519278237/FtoF

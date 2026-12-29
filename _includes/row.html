@@ -1,0 +1,8 @@
+<article class="row">
+  <a href="{{ include.item.url | relative_url }}">
+    <div class="meta">{% include meta.html item=include.item %}</div>
+    <h3>{{ include.item.title | escape }}</h3>
+    {% if page.url == '/blog/' %}<p>{{ include.item.description | escape }}</p>{% endif %}
+    {% include icon.html name="arrow" %}
+  </a>
+</article>

@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="reading">
+  <div class="meta">{% include meta.html item=page %}</div>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="prose">{{ content }}</div>
+  <nav class="end-links" aria-label="文章导航">
+    <a href="{{ '/blog/' | relative_url }}">全部文章</a>
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">下一篇 · {{ page.previous.title | escape }}</a>{% else %}<a href="{{ '/#projects' | relative_url }}">代表项目</a>{% endif %}
+  </nav>
+</article>

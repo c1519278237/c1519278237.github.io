@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+[{% for item in site.posts %}{"url":{{ item.url | jsonify }},"text":{{ item.content | strip_html | normalize_whitespace | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]

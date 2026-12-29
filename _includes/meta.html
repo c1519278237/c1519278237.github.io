@@ -1,0 +1,2 @@
+<time datetime="{{ include.item.date | date_to_xmlschema }}">{{ include.item.date | date: '%Y 年 %-m 月 %-d 日' }}</time>
+{% for category in include.item.categories %}<span>{{ category | escape }}</span>{% endfor %}

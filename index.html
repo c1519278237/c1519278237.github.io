@@ -1,0 +1,135 @@
+---
+layout: default
+---
+<div class="wrap">
+  <section class="intro" aria-labelledby="headline">
+    <div class="intro-copy">
+      <a class="school" href="#experiences"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/></svg>云南大学 · 软件工程理论与方法研究生</a>
+      <h1 id="headline">大模型算法与<br>AI 应用工程</h1>
+      <p>我研究大模型决策与多智能体博弈，也把检索、语音和视觉模型用在家庭助手与模拟面试中。</p>
+      <div class="links">
+        <a class="button main" href="#projects">查看项目 {% include icon.html name="down" %}</a>
+        <a class="button secondary" href="/assets/c1519278237-portfolio.pdf" download>下载作品集 {% include icon.html name="download" %}</a>
+      </div>
+    </div>
+    <div class="art">
+      <img src="/assets/field.webp" width="1240" height="920" alt="" fetchpriority="high">
+      <div class="art-controls"><span>拖动旋转</span><button class="pause" type="button" aria-label="暂停动画" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6v12M16 6v12"/><path d="M7 5v14l11-7z"/></svg></button></div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="heading"><h2>代表项目</h2><a href="https://github.com/{{ site.author }}?tab=repositories">全部仓库 {% include icon.html name="out" %}</a></div>
+    <div class="projects">
+      {% for p in site.data.projects %}
+      <article>
+        <a class="cover" href="{{ p.article }}" aria-label="阅读{{ p.name }}的技术复盘"><img src="/assets/{{ p.art }}.svg" alt="{{ p.name }}产品概念插画" width="540" height="220"></a>
+        <h3><a href="{{ p.article }}">{{ p.name }}</a></h3>
+        <p>{{ p.desc }}</p>
+        <ul class="tools">{% for t in p.tools %}<li>{{ t }}</li>{% endfor %}</ul>
+        <div class="case-links">
+          <a href="{{ p.article }}">技术复盘 {% include icon.html name="arrow" %}</a>
+          <a class="commit-fallback" href="{{ p.commit }}">个人提交 {% include icon.html name="out" %}</a>
+          <button type="button" class="history" data-repo="{% if p.art == 'alove' %}Alove{% else %}FtoF{% endif %}" aria-haspopup="dialog">提交记录 <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5a9 9 0 1 1-2 10M4 2v6h6m2 0v5l3 2"/></svg></button>
+          <a href="{{ p.repo }}">源码 {% include icon.html name="github" %}</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <article class="vision">
+      {% include icon.html name="focus" %}
+      <div><h3>猪群视频检测与轨迹可视化</h3>
+      <p>用 Vue 和 Flask 接入 YOLOv5 检测，另用 OpenCV 逐帧关联检测框中心点，绘制短时运动轨迹。</p></div>
+      <div class="links"><a href="https://github.com/c1519278237/yolov5/blob/master/web/app.py#L41-L107">推理接口 {% include icon.html name="out" %}</a>
+      <a href="https://github.com/c1519278237/yolov5/blob/master/thetest.py#L124-L184">轨迹代码 {% include icon.html name="out" %}</a></div>
+    </article>
+  </section>
+  <section class="block" id="research">
+    <div class="heading"><h2>科研与专利</h2><a href="#patents">查看专利 {% include icon.html name="down" %}</a></div>
+    <div class="research">
+      <article>
+        <h3>大模型决策与对齐</h3>
+        <p>当智能助手参与决策时，人们需要知道它能否理解目标、遵循约束。我关注大语言模型的决策机制与行为可靠性。</p>
+      </article>
+      <article>
+        <h3>多智能体博弈</h3>
+        <p>多个智能体共同完成任务时，各自的目标未必一致。我从博弈论和计算社会科学的视角研究竞争与协作，关注稳定合作如何形成。</p>
+      </article>
+    </div>
+    <div id="patents">
+      <h3>发明专利申请</h3>
+      <p>我参与了 4 项以云南大学为原申请人的发明专利申请，其中 1 项为第一发明人。点击题名可查看公开文本和法律事件。</p>
+      <ul>
+        {% for patent in site.data.patents %}
+        <li>
+          <a href="https://patents.google.com/patent/{{ patent.id }}/zh">
+            <div>{{ patent.title }} {% include icon.html name="out" %}<small>{{ patent.id }} · {{ patent.published }} 公开</small></div>
+            <span>{{ patent.role }}</span><span>{{ patent.event }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="experiences">
+    <div class="heading"><h2>经历与荣誉</h2></div>
+    <div class="life">
+      <div>
+        <h3>云南大学</h3>
+        <p>现为软件工程理论与方法方向研究生。2021 年至 2025 年就读于云南大学软件工程本科，毕业论文为《基于生成式人工智能的防疫决策》。</p>
+        <h3>大学生创新训练项目</h3>
+        <details open>
+          <summary>千预千寻 · 停车辅助系统<small>2023 · 国家级项目负责人</small></summary>
+          <p>负责技术方案和团队分工。比较预测模型，采集数据并部署、调优 Prophet，再综合车位价格、距离和功能设计推荐算法。</p>
+        </details>
+        <details>
+          <summary>火线“睛”英 · 森林防火隔离带<small>2024 · 省级项目第三成员</small></summary>
+          <p>将检测模型升级至 YOLOv8，扩充数据集，重建火势蔓延模型，加入林火动态管理与隔离带构建功能。</p>
+        </details>
+        <details>
+          <summary>天眼卫林 · 森林火情监测<small>2022—2023 · 校级项目负责人，已结项</small></summary>
+          <p>负责项目框架、团队分工与答辩，制作数据集，训练并部署 YOLOv5，构建火势蔓延模型和火情预警系统。</p>
+        </details>
+      </div>
+      <div>
+        <h3>研究生阶段</h3>
+        <div class="prizes">
+          <div><strong>全国总决赛一等奖</strong><h4>2026 年第十四届全国大学生数字媒体科技作品及创意竞赛</h4>
+          <p>《月落苍洱-听见蓝》 · 民族文化，创新表达</p>
+          <a href="https://www.cmit.cn/uploadfile/2026/1209/2026年第十四届全国大学生数字媒体科技作品及创意竞赛全国总决赛获奖名单.pdf#page=41">团队成员 · 查看获奖名单 {% include icon.html name="out" %}</a></div>
+          <div><strong>全国三等奖</strong><h4>2026 年“华为杯”第二十三届中国研究生数学建模竞赛</h4>
+          <p>F 题 · 队长</p>
+          <a href="https://cpipc.acge.org.cn/sysFile/downFile.do?fileId=b881ef85b7244066a8ca6d3ce6cb1262">官方下载名单（ZIP） {% include icon.html name="download" %}</a></div>
+        </div>
+        <h3>本科竞赛精选</h3>
+        <ul class="awards">
+          <li><time>2024</time><span>ICPC 丝绸之路中国邀请赛</span><b>银奖</b></li>
+          <li><time>2023</time><span>ICPC 西部赛</span><b>银奖</b></li>
+          <li><time>2023、2024</time><span>团队程序设计天梯赛</span><b>云南省一等奖</b></li>
+          <li><time>2024</time><span>软件创新大赛 AIGC 赛道 · 负责人</span><b>区域赛二等奖</b></li>
+          <li><time>2023</time><span>百度之星</span><b>银奖</b></li>
+          <li><time>2023</time><span>“互联网+”大学生创新创业大赛</span><b>省级铜奖</b></li>
+          <li><time>2023</time><span>全国大学生数学建模竞赛</span><b>省级三等奖</b></li>
+          <li><time>2022</time><span>蓝桥杯</span><b>省级二等奖</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="stack">
+    <div class="heading"><h2>技术栈</h2></div>
+    <dl class="stack">
+      <div><dt>模型分析</dt><dd>Python、PyTorch、Transformers</dd><dd><a href="/#research">研究方向 {% include icon.html name="arrow" %}</a></dd></div>
+      <div><dt>AI 服务</dt><dd>FastAPI、DeepSeek、向量与关键词混合检索</dd><dd><a href="/posts/family-rag/">家庭知识库 {% include icon.html name="arrow" %}</a></dd></div>
+      <div><dt>多模态应用</dt><dd>Java、Spring Boot、WebSocket、MediaPipe</dd><dd><a href="/posts/interview-feedback/">多轮面试评估 {% include icon.html name="arrow" %}</a></dd></div>
+      <div><dt>客户端开发</dt><dd>Flutter、React、TypeScript、Vue</dd><dd><a href="https://github.com/c1519278237/FtoF/blob/main/frontend/src/components/DigitalInterviewerVRM.tsx">数字面试官 {% include icon.html name="out" %}</a></dd></div>
+      <div><dt>本站实现</dt><dd>WebGL 2、JavaScript、Fetch API、Jekyll</dd><dd><a href="https://github.com/c1519278237/c1519278237.github.io/tree/main/assets">交互与动画源码 {% include icon.html name="out" %}</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="block" id="articles">
+    <div class="heading"><h2>技术博客</h2><a href="/blog/">全部文章 {% include icon.html name="arrow" %}</a></div>
+    {% for post in site.posts limit: 4 %}{% include row.html item=post %}{% endfor %}
+  </section>
+</div>
