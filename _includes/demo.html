@@ -1,0 +1,41 @@
+{% if page.key == 'ftof' %}
+<section id="demo">
+  <div class="heading"><h2>面试配置实录</h2><a href="/assets/ftof-setup.png" data-shot>答辩版界面 {% include icon.html name="out" %}</a></div>
+  <div class="capture">
+    <video controls playsinline muted preload="none" poster="/assets/ftof-screen.png" width="1280" height="816" src="/assets/ftof.mp4" aria-label="在原版前端选择视频面试、AI Agent 开发和校招，展开时长设置"><a href="/assets/ftof.mp4">打开实录</a></video>
+    <div>
+      <h3>从岗位到面试计划</h3>
+      <p>在 React 前端选择视频面试，切换到 AI Agent 开发和校招难度，再展开简历与时长选项。</p>
+      <div class="chapters" hidden><button data-time="0">00:00　选择模式</button><button data-time="2.1">00:02　配置岗位与难度</button><button data-time="5.1">00:05　展开更多选项</button></div>
+      <small>原版前端本地录屏。岗位列表来自测试数据，未连接云端面试服务。</small>
+    </div>
+  </div>
+</section>
+{% elsif page.key == 'alove' %}
+<section id="demo">
+  <div class="heading"><h2>家庭协作实机界面</h2><a href="/posts/family-rag/#rag-demo">试用检索示例 {% include icon.html name="arrow" %}</a></div>
+  <div class="phones">
+    <a data-shot href="/assets/alove-elder.png"><img loading="lazy" src="/assets/alove-elder.png" width="660" height="1365" alt="长辈首页，提供语音对话和呼叫入口">长辈首页</a>
+    <a data-shot href="/assets/alove-child.png"><img loading="lazy" src="/assets/alove-child.png" width="660" height="1365" alt="子女端，长辈未授权时不显示关怀摘要">子女端授权状态</a>
+    <a data-shot href="/assets/alove-knowledge.png"><img loading="lazy" src="/assets/alove-knowledge.png" width="660" height="1365" alt="家庭知识库，上传并索引聚餐安排">家庭知识库</a>
+    <a data-shot href="/assets/alove-family-tools-demo.png"><img loading="lazy" src="/assets/alove-family-tools-demo.png" width="660" height="1365" alt="家庭协同工具，给长辈发送留言">家庭留言</a>
+  </div>
+  <p class="caption">点击图片可放大。截图来自本地 Flutter Web 与 FastAPI 测试环境，使用虚构家庭资料和离线模型。</p>
+</section>
+{% elsif page.key == 'vision' %}
+<section id="demo">
+  <div class="heading"><h2>视频检测前端</h2><a href="https://github.com/c1519278237/yolov5_frontend">前端源码 {% include icon.html name="out" %}</a></div>
+  <div class="capture">
+    <a data-shot href="/assets/vision-screen.png"><img src="/assets/vision-screen.png" width="1280" height="800" loading="lazy" alt="视频处理页已选中本地 MP4 文件，等待确认上传"></a>
+    <div><h3>上传前的状态</h3><p>在本地运行 Vue 客户端，切换到视频处理并选中测试文件。点击确认后才提交到 Flask 接口。</p><small>截图展示文件选择步骤。本次没有运行模型推理。</small></div>
+  </div>
+</section>
+{% elsif page.key == 'drama' %}
+<section id="demo">
+  <h2>接口调用实录</h2>
+  <div class="capture">
+    <a data-shot href="/assets/drama-health.png"><img src="/assets/drama-health.png" width="1668" height="1343" loading="lazy" alt="Swagger UI 实际请求 GET /health，状态码 200，响应字段 status 为 ok"></a>
+    <div><h3>GET /health</h3><p>在本地启动 FastAPI 服务，通过 Swagger UI 请求健康检查接口，收到 HTTP 200 和 <code>{"status":"ok"}</code>。</p><small>这一步验证了服务路由与返回格式。</small></div>
+  </div>
+</section>
+{% endif %}

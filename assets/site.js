@@ -1,3 +1,32 @@
+const mast = document.querySelector('.mast');
+if (mast) {
+  const sections = Array.from(document.querySelectorAll('main .block[id]'), el => {
+    const href = ({projects:'/projects/',articles:'/blog/'})[el.id] || '/#' + el.id;
+    return {el,link:mast.querySelector('nav a[href="'+href+'"]')};
+  });
+  let scheduled = false, active;
+  const syncHeader = () => {
+    scheduled = false;
+    mast.classList.toggle('scrolled',scrollY > 9);
+    if (!sections.length) return;
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 5;
+    let current;
+    for (const {el,link} of sections) {
+      if (atEnd || el.getBoundingClientRect().top <= Math.min(210,innerHeight*.27)) current = link;
+    }
+    if (active === current) return;
+    active?.removeAttribute('aria-current');
+    active = current;
+    active?.setAttribute('aria-current','location');
+  };
+  const refresh = () => {
+    if (!scheduled) {scheduled = true;requestAnimationFrame(syncHeader)}
+  };
+  addEventListener('pageshow',refresh);
+  addEventListener('resize',refresh);
+  addEventListener('scroll',refresh,{passive:true});
+  syncHeader();
+}
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('#navigation');
 if (menu && nav) {

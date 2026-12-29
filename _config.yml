@@ -7,6 +7,10 @@ lang: zh-CN
 timezone: Asia/Shanghai
 permalink: /posts/:title/
 markdown: kramdown
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
 plugins:
   - jekyll-feed
   - jekyll-sitemap

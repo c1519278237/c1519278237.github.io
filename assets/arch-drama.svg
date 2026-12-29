@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="344" viewBox="0 0 984 344" role="img" aria-labelledby="title desc"><title id="title">健康检查</title>
+<desc id="desc">测试请求，TestClient，GET /health。应用路由，FastAPI，匹配异步处理函数。接口响应，HTTP 响应，状态码与 JSON。pytest 断言，状态码检查，HTTP 200，响应体检查，{&quot;status&quot;: &quot;ok&quot;}</desc>
+<defs>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#d4e1ed"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#406f9f"/></marker>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;text-anchor:middle}
+.head{font-size:17px;font-weight:600;fill:#476482}
+.title{font-size:20px;font-weight:650;fill:#162f4b}
+.body{font-size:16px;fill:#415e78}
+.key .title{fill:white}.key .body{fill:#e3f1ff}
+.flow{stroke:#60b6e8;stroke-width:3;stroke-dasharray:5 26;animation:run 2.3s linear infinite}
+@keyframes run{to{stroke-dashoffset:-31}}
+@media(prefers-reduced-motion:reduce){.flow{display:none}}
+</style></defs>
+<rect width="100%" height="100%" rx="18" fill="#f2f6fb"/><rect width="100%" height="100%" rx="18" fill="url(#dots)"/>
+<g fill="none"><path d="M224 192.0H246V192.0H264" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M224 192.0H246V192.0H264" class="flow"/></g>
+<g fill="none"><path d="M470 192.0H492V192.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 192.0H492V192.0H510" class="flow"/></g>
+<g fill="none"><path d="M716 192.0H738V120.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 192.0H738V120.0H756" class="flow"/></g>
+<g fill="none"><path d="M716 192.0H738V264.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 192.0H738V264.0H756" class="flow"/></g>
+<text x="123" y="36" class="head">测试请求</text>
+<g class="node"><rect x="22" y="140.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="123" y="185.0" class="title">TestClient</text>
+<text x="123" y="214.0" class="body">GET /health</text>
+</g>
+<text x="369" y="36" class="head">应用路由</text>
+<g class="key"><rect x="268" y="140.0" width="202" height="104" rx="14" fill="#174577" stroke="#174577" stroke-width="1.5"/>
+<text x="369" y="185.0" class="title">FastAPI</text>
+<text x="369" y="214.0" class="body">匹配异步处理函数</text>
+</g>
+<text x="615" y="36" class="head">接口响应</text>
+<g class="node"><rect x="514" y="140.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="615" y="185.0" class="title">HTTP 响应</text>
+<text x="615" y="214.0" class="body">状态码与 JSON</text>
+</g>
+<text x="861" y="36" class="head">pytest 断言</text>
+<g class="node"><rect x="760" y="68.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="861" y="113.0" class="title">状态码检查</text>
+<text x="861" y="142.0" class="body">HTTP 200</text>
+</g>
+<g class="node"><rect x="760" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="861" y="257.0" class="title">响应体检查</text>
+<text x="861" y="286.0" class="body">{&quot;status&quot;: &quot;ok&quot;}</text>
+</g>
+</svg>

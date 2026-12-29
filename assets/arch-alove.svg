@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="344" viewBox="0 0 984 344" role="img" aria-labelledby="title desc"><title id="title">家庭知识问答</title>
+<desc id="desc">Flutter 客户端，家人上传，家庭文档与日程，长辈提问，文字与照片。FastAPI 服务，分块与索引，正文加密存储，SQLite · 向量，会话处理，检查输入安全，文字检索 · 图片转交。知识检索，授权过滤，核对共享范围，检查长辈授权，混合检索，词项与向量打分，最多保留四条证据。生成与展示，DeepSeek，结合照片和证据，回答问题，Flutter，展示来源标题，设备 TTS 朗读</desc>
+<defs>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#d4e1ed"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#406f9f"/></marker>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;text-anchor:middle}
+.head{font-size:17px;font-weight:600;fill:#476482}
+.title{font-size:20px;font-weight:650;fill:#162f4b}
+.body{font-size:16px;fill:#415e78}
+.key .title{fill:white}.key .body{fill:#e3f1ff}
+.flow{stroke:#60b6e8;stroke-width:3;stroke-dasharray:5 26;animation:run 2.3s linear infinite}
+@keyframes run{to{stroke-dashoffset:-31}}
+@media(prefers-reduced-motion:reduce){.flow{display:none}}
+</style></defs>
+<rect width="100%" height="100%" rx="18" fill="#f2f6fb"/><rect width="100%" height="100%" rx="18" fill="url(#dots)"/>
+<g fill="none"><path d="M224 120.0H246V120.0H264" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M224 120.0H246V120.0H264" class="flow"/></g>
+<g fill="none"><path d="M224 264.0H246V264.0H264" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M224 264.0H246V264.0H264" class="flow"/></g>
+<g fill="none"><path d="M470 120H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 120H510" class="flow"/></g>
+<g fill="none"><path d="M470 264H492V147H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 264H492V147H510" class="flow"/></g>
+<g fill="none"><path d="M615 172V208" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M615 172V208" class="flow"/></g>
+<g fill="none"><path d="M716 264H741V120H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 264H741V120H756" class="flow"/></g>
+<path d="M727 258V270" stroke="#f2f6fb" stroke-width="10"/>
+<g fill="none"><path d="M861 172V208" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M861 172V208" class="flow"/></g>
+<g fill="none"><path d="M369 316V330H727V162H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M369 316V330H727V162H756" class="flow"/></g>
+<text x="123" y="36" class="head">Flutter 客户端</text>
+<g class="node"><rect x="22" y="68.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="123" y="113.0" class="title">家人上传</text>
+<text x="123" y="142.0" class="body">家庭文档与日程</text>
+</g>
+<g class="node"><rect x="22" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="123" y="257.0" class="title">长辈提问</text>
+<text x="123" y="286.0" class="body">文字与照片</text>
+</g>
+<text x="369" y="36" class="head">FastAPI 服务</text>
+<g class="node"><rect x="268" y="68.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="369" y="101.0" class="title">分块与索引</text>
+<text x="369" y="130.0" class="body">正文加密存储</text>
+<text x="369" y="153.0" class="body">SQLite · 向量</text>
+</g>
+<g class="node"><rect x="268" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="369" y="245.0" class="title">会话处理</text>
+<text x="369" y="274.0" class="body">检查输入安全</text>
+<text x="369" y="297.0" class="body">文字检索 · 图片转交</text>
+</g>
+<text x="615" y="36" class="head">知识检索</text>
+<g class="key"><rect x="514" y="68.0" width="202" height="104" rx="14" fill="#174577" stroke="#174577" stroke-width="1.5"/>
+<text x="615" y="101.0" class="title">授权过滤</text>
+<text x="615" y="130.0" class="body">核对共享范围</text>
+<text x="615" y="153.0" class="body">检查长辈授权</text>
+</g>
+<g class="node"><rect x="514" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="615" y="245.0" class="title">混合检索</text>
+<text x="615" y="274.0" class="body">词项与向量打分</text>
+<text x="615" y="297.0" class="body">最多保留四条证据</text>
+</g>
+<text x="861" y="36" class="head">生成与展示</text>
+<g class="node"><rect x="760" y="68.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="861" y="101.0" class="title">DeepSeek</text>
+<text x="861" y="130.0" class="body">结合照片和证据</text>
+<text x="861" y="153.0" class="body">回答问题</text>
+</g>
+<g class="node"><rect x="760" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="861" y="245.0" class="title">Flutter</text>
+<text x="861" y="274.0" class="body">展示来源标题</text>
+<text x="861" y="297.0" class="body">设备 TTS 朗读</text>
+</g>
+</svg>

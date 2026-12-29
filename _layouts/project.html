@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% assign components = site.data.modules[page.key] %}
+<article class="wrap project">
+  <header class="project-head">
+    <div class="trail"><a href="/projects/">全部项目</a> / <span>{{ page.role }}</span></div>
+    <h1>{{ page.title | escape }}</h1>
+    <p>{{ page.description | escape }}</p>
+    <div class="case-links">
+      <a href="#architecture">技术框架</a>
+      <a href="#technologies">分层技术栈</a>
+      {% if page.key == 'ftof' %}<a href="#demo">播放实录</a>{% elsif page.key == 'alove' or page.key == 'vision' or page.key == 'drama' %}<a href="#demo">实机界面</a>{% elsif page.key == 'portfolio' %}<a href="/">访问首页</a>{% endif %}
+      <a href="#implementation">实现过程</a>
+      {% if page.repo %}<a href="{{ page.repo }}">源码 {% include icon.html name="github" %}</a>{% endif %}
+    </div>
+  </header>
+  <section id="architecture">
+    <div class="heading"><h2>技术框架</h2><a href="/assets/arch-{{ page.key }}.svg" target="_blank" rel="noopener">查看原图 {% include icon.html name="out" %}</a></div>
+    <div class="diagram" tabindex="0" role="region" aria-label="架构图，窄屏可横向滑动">
+      <img src="/assets/arch-{{ page.key }}.svg" alt="{{ page.title | escape }}。{{ page.flow | join: ' → ' }}">
+    </div>
+    <p class="pan">左右滑动查看全图</p>
+  </section>
+  <section id="technologies">
+    <h2>分层技术栈</h2>
+    <table class="components">
+      <thead><tr><th scope="col">模块</th><th scope="col">所用技术</th><th scope="col">如何实现</th></tr></thead>
+      <tbody>{% for m in components %}<tr><th scope="row">{{ m.module }}</th><td>{{ m.tech }}</td><td>{{ m.work }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </section>
+  {% include demo.html %}
+  <div class="prose" id="implementation">{{ content }}</div>
+  <nav class="end-links" aria-label="项目导航">
+    <a href="/projects/">← 全部项目</a>
+    {% if page.post %}<a href="{{ page.post }}">阅读技术复盘 →</a>{% elsif page.repo %}<a href="{{ page.repo }}">GitHub 源码 ↗</a>{% else %}<a href="/#experiences">经历与荣誉 →</a>{% endif %}
+  </nav>
+</article>

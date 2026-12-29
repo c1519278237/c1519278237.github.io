@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="344" viewBox="0 0 984 344" role="img" aria-labelledby="title desc"><title id="title">多轮面试</title>
+<desc id="desc">面试页面，React，TypeScript，麦克风与摄像头。浏览器与语音服务，语音问答，WebSocket，Qwen ASR / TTS，面部动作，MediaPipe，浏览器汇总样本。会话与分析，轮次管理，Spring Boot，Redis · PostgreSQL，样本检查，Java 评估服务，跟踪时长与比例。面试反馈，数字面试官，Three.js · VRM，音频驱动嘴形，综合评审，按轮次汇总，回答内容与表达</desc>
+<defs>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#d4e1ed"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#406f9f"/></marker>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;text-anchor:middle}
+.head{font-size:17px;font-weight:600;fill:#476482}
+.title{font-size:20px;font-weight:650;fill:#162f4b}
+.body{font-size:16px;fill:#415e78}
+.key .title{fill:white}.key .body{fill:#e3f1ff}
+.flow{stroke:#60b6e8;stroke-width:3;stroke-dasharray:5 26;animation:run 2.3s linear infinite}
+@keyframes run{to{stroke-dashoffset:-31}}
+@media(prefers-reduced-motion:reduce){.flow{display:none}}
+</style></defs>
+<rect width="100%" height="100%" rx="18" fill="#f2f6fb"/><rect width="100%" height="100%" rx="18" fill="url(#dots)"/>
+<g fill="none"><path d="M224 192.0H246V120.0H264" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M224 192.0H246V120.0H264" class="flow"/></g>
+<g fill="none"><path d="M224 192.0H246V264.0H264" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M224 192.0H246V264.0H264" class="flow"/></g>
+<g fill="none"><path d="M470 120.0H492V120.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 120.0H492V120.0H510" class="flow"/></g>
+<g fill="none"><path d="M470 264.0H492V264.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 264.0H492V264.0H510" class="flow"/></g>
+<g fill="none"><path d="M716 264.0H738V264.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 264.0H738V264.0H756" class="flow"/></g>
+<g fill="none"><path d="M369 68V54H861V65" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M369 68V54H861V65" class="flow"/></g>
+<g fill="none"><path d="M716 120H738V240H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 120H738V240H756" class="flow"/></g>
+<text x="123" y="36" class="head">面试页面</text>
+<g class="node"><rect x="22" y="140.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="123" y="173.0" class="title">React</text>
+<text x="123" y="202.0" class="body">TypeScript</text>
+<text x="123" y="225.0" class="body">麦克风与摄像头</text>
+</g>
+<text x="369" y="36" class="head">浏览器与语音服务</text>
+<g class="node"><rect x="268" y="68.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="369" y="101.0" class="title">语音问答</text>
+<text x="369" y="130.0" class="body">WebSocket</text>
+<text x="369" y="153.0" class="body">Qwen ASR / TTS</text>
+</g>
+<g class="node"><rect x="268" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="369" y="245.0" class="title">面部动作</text>
+<text x="369" y="274.0" class="body">MediaPipe</text>
+<text x="369" y="297.0" class="body">浏览器汇总样本</text>
+</g>
+<text x="615" y="36" class="head">会话与分析</text>
+<g class="key"><rect x="514" y="68.0" width="202" height="104" rx="14" fill="#174577" stroke="#174577" stroke-width="1.5"/>
+<text x="615" y="101.0" class="title">轮次管理</text>
+<text x="615" y="130.0" class="body">Spring Boot</text>
+<text x="615" y="153.0" class="body">Redis · PostgreSQL</text>
+</g>
+<g class="node"><rect x="514" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="615" y="245.0" class="title">样本检查</text>
+<text x="615" y="274.0" class="body">Java 评估服务</text>
+<text x="615" y="297.0" class="body">跟踪时长与比例</text>
+</g>
+<text x="861" y="36" class="head">面试反馈</text>
+<g class="node"><rect x="760" y="68.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="861" y="101.0" class="title">数字面试官</text>
+<text x="861" y="130.0" class="body">Three.js · VRM</text>
+<text x="861" y="153.0" class="body">音频驱动嘴形</text>
+</g>
+<g class="node"><rect x="760" y="212.0" width="202" height="104" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="861" y="245.0" class="title">综合评审</text>
+<text x="861" y="274.0" class="body">按轮次汇总</text>
+<text x="861" y="297.0" class="body">回答内容与表达</text>
+</g>
+</svg>

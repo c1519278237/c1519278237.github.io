@@ -15,26 +15,42 @@
   <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} · 技术博客" href="{{ '/feed.xml' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  {% if page.layout == 'project' or page.url == '/projects/' %}
+  <link rel="stylesheet" href="/assets/projects.css">
+  <script src="/assets/projects.js" defer></script>
+  {% endif %}
+  {% if page.url == '/posts/family-rag/' %}
+  <link rel="stylesheet" href="/assets/rag.css">
+  <script src="/assets/rag.js" defer></script>
+  {% endif %}
   {% if page.url == '/' %}
+  <link rel="stylesheet" href="/assets/skills.css">
+  <script src="/assets/skills.js" defer></script>
+  <script src="/assets/field.js" defer></script>
+  {% endif %}
+  {% if page.url == '/' or page.url == '/projects/' %}
+  <link rel="stylesheet" href="/assets/showcase.css">
+  <script src="/assets/showcase.js" defer></script>
   <link rel="stylesheet" href="/assets/commits.css">
   <script src="/assets/commits.js" defer></script>
-  <script src="/assets/field.js" defer></script>
   {% endif %}
   <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
-  <header class="wrap top">
+  <header class="mast">
+    <div class="wrap top">
     <a class="brand" href="/" aria-label="{{ site.title | escape }} 首页"><img src="/assets/mark.svg" width="36" height="36" alt="">{{ site.title | escape }}</a>
     <nav id="navigation" aria-label="主导航">
-      <a href="/#projects">代表项目</a>
+      <a href="/projects/"{% if page.layout == 'project' or page.url == '/projects/' %} aria-current="page"{% endif %}>项目与架构</a>
+      <a href="/#stack">技术栈</a>
       <a href="/#research">科研与专利</a>
       <a href="/#experiences">经历与荣誉</a>
-      <a href="/#stack">技术栈</a>
       <a href="/blog/"{% if page.url == '/blog/' or page.layout == 'post' %} aria-current="page"{% endif %}>技术博客</a>
     </nav>
     <a class="network" href="https://github.com/{{ site.author }}" aria-label="GitHub 个人主页">{% include icon.html name="github" %}<span>GitHub</span></a>
     <button class="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="navigation" hidden>{% include icon.html name="menu" %}</button>
+    </div>
   </header>
   <main id="main">{{ content }}</main>
   <footer class="wrap">

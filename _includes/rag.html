@@ -1,0 +1,15 @@
+<section id="rag-demo" class="rag-demo" aria-label="混合检索演示" hidden>
+  <div class="rag-line"><strong>混合检索演示</strong><span>查询「周日电话」</span></div>
+  <div class="rag-guide">拖动滑块，看两条资料交换排名。再撤回授权，观察日程能否参与打分。</div>
+  <div class="rag-line">
+    <label for="rag-cos">日程 · 模拟余弦相似度</label>
+    <button type="button">撤回授权</button>
+  </div>
+  <div class="rag-range">
+    <input id="rag-cos" type="range" min="0" max="1" step="0.01" value="0.60">
+    <b>0.60</b>
+  </div>
+  <div class="rag-list" role="list" aria-label="候选排名"></div>
+  <div class="rag-status" role="status" aria-atomic="true"></div>
+  <div class="rag-note">仅用虚构片段与模拟数值在本地计算，无网络请求。</div>
+</section>

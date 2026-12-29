@@ -1,0 +1,121 @@
+.catalog,.project {margin-block:50px 85px}
+.catalog .heading {margin-bottom:32px}
+.finder {display:flex;align-items:center;flex-wrap:wrap;gap:15px 25px;margin-bottom:24px}
+.finder .search {width:clamp(260px,25vw,340px);margin:0;padding:6px 12px}
+.finder input {font-size:15px;height:32px}
+.finder output {font-size:14px;color:var(--muted);margin-left:auto}
+.facet {display:flex;flex-wrap:wrap;gap:5px}
+.facet button {font-size:15px;padding:6px 11px;border-radius:7px}
+.facet [aria-pressed=true] {background:#eaf0ff;color:#194acb;font-weight:650}
+.entry {padding:30px 0;display:grid;grid-template-columns:1.36fr 1fr;align-items:center;gap:7%;border-top:1px solid var(--line)}
+.entry h2 {font-size:clamp(20px,2.2vw,26px);margin:6px 0 10px}
+.entry .tools {margin:0;align-content:center}
+.entry .tools li {font-size:14px;overflow-wrap:anywhere;max-width:100%}
+.entry span,.trail,.caption,.capture small {font-size:14px;color:#596b83}
+.entry h2 .icon {color:var(--blue);margin-left:5px}
+.entry .case-links {margin-top:10px}
+.entry .case-links>* {min-height:30px}
+.none {padding:42px 0;text-align:center}
+.none button,.trail a,.phones a {color:var(--blue)}
+.none button:hover,.trail a:hover,.phones a:hover {text-decoration:underline;text-underline-offset:5px}
+.project {max-width:1000px}
+.project section {margin:40px 0 55px}
+.project header {border-bottom:1px solid var(--line);padding-bottom:22px}
+.trail {display:flex;gap:8px;flex-wrap:wrap}
+.project h1 {margin:13px 0 16px}
+.project header p {font-size:18px;max-width:43em}
+.project .heading {margin-bottom:18px}
+.project h2 {font-size:26px}
+.project .prose,.project .end-links {max-width:770px;margin-inline:auto}
+.project .prose {padding-top:5px;border-top:1px solid var(--line)}
+.project .prose h2:first-child {margin-top:32px}
+.components {text-align:left;border-collapse:collapse;width:100%;font-size:15px;overflow-wrap:anywhere;line-height:1.75;margin-top:16px}
+.components th,.components td {padding:15px 20px;vertical-align:top;border-bottom:1px solid var(--line)}
+.components thead {background:var(--paper)}
+.components th:first-child {width:17%}
+.components th:nth-child(2) {width:32%}
+.components tbody td:nth-child(2) {color:#204bae;font-weight:550}
+.components tbody td:last-child {color:#344460}
+.components tbody tr:hover {background:#f6f9ff}
+.diagram {overflow-x:auto;scrollbar-width:thin;scrollbar-color:#b7c5e0 var(--paper);border-radius:15px}
+.diagram img {width:100%;min-width:800px}
+.pan {display:none}
+.phones {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.phones a {text-align:center;font-size:15px}
+.phones img,.capture img {border-radius:14px;border:1px solid #d6e1eb;cursor:zoom-in}
+.phones img {margin-bottom:10px}
+.caption {margin-top:14px}
+.capture {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center;gap:4%;margin-top:18px}
+.capture video {width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+.capture p {margin:14px 0}
+.capture small {display:block;line-height:1.7}
+.chapters {display:grid;gap:3px;margin:12px 0 18px}
+.chapters button {text-align:left;font-size:15px;line-height:1.45;color:#355680;padding:8px 10px;border-left:3px solid var(--line);font-variant-numeric:tabular-nums}
+.chapters button:hover,.chapters .playing {color:#194acb;background:#eef4ff;border-color:var(--blue)}
+.viewer {max-width:96vw;max-height:96dvh;border:0;border-radius:16px;padding:14px;background:#fff;color:var(--ink);margin:auto}
+.viewer::backdrop {background:#081729cb}
+.viewer img {max-height:77dvh;max-width:88vw;object-fit:contain;margin:auto}
+.viewer nav {display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;margin:10px auto 0}
+.viewer button {color:var(--blue);font-size:15px;height:40px;padding-inline:7px}
+.viewer span {font-size:14px;color:var(--text)}
+.viewer .close {font-weight:600;margin-left:auto}
+@media(max-width:1050px){
+  .finder {gap:13px}
+  .facet {order:3;flex-basis:100%}
+  .phones {gap:10px}
+  .capture {grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+}
+@media(max-width:890px){
+  .pan {display:block;font-size:13px;margin-top:8px;color:var(--muted)}
+  .entry {gap:5%}
+  .entry .case-links {gap:5px 14px}
+  .components th,.components td {padding:13px}
+}
+@media(max-width:760px){
+  .catalog,.project {margin-block:30px 55px}
+  .catalog h1 {font-size:clamp(24px,7vw,32px)}
+  .catalog .heading {margin-bottom:20px}
+  .entry {grid-template-columns:1fr;gap:14px;padding:23px 0}
+  .entry .tools li,.entry span {font-size:13px}
+  .entry p {font-size:15px}
+  .facet {gap:4px}
+  .facet button {font-size:14px;padding:5px 10px}
+  .finder {margin-bottom:15px;gap:10px}
+  .finder .search {flex:1;min-width:0;padding:5px 9px;gap:7px}
+  .finder input {font-size:14px;min-width:0}
+  .entry .case-links,.project-head .case-links {gap:5px 16px}
+  .entry .case-links a,.project-head .case-links a {font-size:14px}
+  .project h1 {font-size:clamp(27px,6vw,36px)}
+  .project h2 {font-size:22px}
+  .project header p {font-size:16px}
+  .project header {padding-bottom:16px}
+  .project section {margin:26px 0 36px}
+  .project .heading {flex-wrap:wrap;gap:7px}
+  .components,.components tbody {display:block}
+  .components thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .components tbody tr {display:grid;gap:5px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .components tbody th:first-child,.components tbody td {display:block;width:100%;padding:0;border:0}
+  .components tbody th:first-child {font-size:17px}
+  .components {margin-top:0}
+  .phones {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .capture {grid-template-columns:1fr;gap:19px}
+  .viewer nav {gap:3px}
+  .viewer button {font-size:14px}
+  .viewer span {font-size:13px}
+  .diagram img {min-width:760px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .project-head,.catalog .heading,.entry,.viewer[open] {animation:enter .35s ease-out backwards}
+  .entry h2 .icon,.phones img,.facet button,.chapters button {transition:transform .24s,background .2s,border-color .2s}
+  .entry h2 a:hover .icon {transform:translateX(5px)}
+  .phones a:hover img {transform:translateY(-4px)}
+  @supports (animation-timeline:view()){
+    .components tbody tr,.project .prose h2,.capture,.phones a {animation:appear linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+    @keyframes appear {from{opacity:.5;transform:translateY(9px)}to{opacity:1;transform:none}}
+  }
+}
+@media print{
+  .finder,.pan,.viewer,.chapters,.case-links,.top,.menu {display:none}
+  .diagram img {min-width:0}
+  .project section,.entry,.components tr {break-inside:avoid}
+}

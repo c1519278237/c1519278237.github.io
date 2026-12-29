@@ -28,9 +28,15 @@ category: AI 工程
 
 示例路径为 `/posts/vector-search/`。写作时可使用 Markdown 的图片、代码块和表格。文章里引用图片时可放在 `assets` 下，使用 `![示意图](/assets/example.png)`。
 
+## 维护项目
+
+[项目目录](https://c1519278237.github.io/projects/)支持按技术和方向筛选。新增项目时，在 [_projects](_projects/) 复制一篇 Markdown，文件名与前置信息中的 `key` 保持一致。按 `order` 排序，`stack` 在目录直接可见。
+
+在 [_data/modules.yml](_data/modules.yml) 对应的项目下填写每个模块的技术、职责与设计取舍，架构图放在 `assets/arch-项目键名.svg`。演示媒体维护在 [_includes/demo.html](_includes/demo.html)。使用脱敏的自有画面，注明演示环境和已执行的步骤。
+
 ## 更新个人资料
 
-- 在 [index.html](index.html) 修改教育经历、研究方向、奖项和技术栈，在 [_data/projects.yml](_data/projects.yml) 修改代表项目。
-- 在 [_config.yml](_config.yml) 修改站点标题与摘要。在 [assets](assets/) 更新作品集 PDF、分享预览图和项目插图。
+- 在 [index.html](index.html) 修改教育经历、研究方向和奖项，在 [_includes/skills.html](_includes/skills.html) 修改技术能力，在 [_data/projects.yml](_data/projects.yml) 修改代表项目。
+- 在 [_config.yml](_config.yml) 修改站点标题与摘要。在 [assets](assets/) 更新作品集 PDF、分享预览图和项目实录。
 - 个人提交面板通过 GitHub 公开接口读取提交，限流或离线时显示已核对的快照。添加交互项目时，需要同步更新 [commits.js](assets/commits.js) 的项目及快照。
 - [Pages 设置](https://github.com/c1519278237/c1519278237.github.io/settings/pages) 的发布源为 **Deploy from a branch**，使用 `main` 下的 `/ (root)`。

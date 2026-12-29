@@ -1,0 +1,33 @@
+---
+layout: default
+title: 项目与技术栈
+description: 从多模态面试、家庭知识库到视觉检测与时间序列，按技术栈查找项目、系统架构、实现过程和开发记录。
+permalink: /projects/
+---
+{% assign catalog = site.projects | sort: 'order' %}
+<div class="wrap catalog">
+  {% include showcase.html %}
+  <div class="heading" id="directory"><h2>项目与技术栈</h2><a href="https://github.com/{{ site.author }}?tab=repositories">全部仓库 {% include icon.html name="out" %}</a></div>
+  <div class="finder" hidden>
+    <label class="search">{% include icon.html name="search" %}<input type="search" aria-label="搜索项目或技术" placeholder="搜索技术或项目，如 Redis、YOLO"></label>
+    <div class="facet" role="group" aria-label="按方向筛选"><button type="button" aria-pressed="true">全部</button></div>
+    <output aria-live="polite"></output>
+  </div>
+  <p class="none" hidden>没有匹配的项目。<button type="button">清除筛选</button></p>
+  {% for item in catalog %}
+  <article class="entry" data-group="{{ item.group | escape }}" data-tech="{% for m in site.data.modules[item.key] %}{{ m.tech | escape }} {% endfor %}">
+    <div>
+      <span>{{ item.group }} · {{ item.role }}</span>
+      <h2><a href="{{ item.url }}">{{ item.title | escape }} {% include icon.html name="arrow" %}</a></h2>
+      <p>{{ item.description | escape }}</p>
+      <div class="case-links">
+        <a href="{{ item.url }}#architecture">技术框架</a>
+        <a href="{{ item.url }}#technologies">分层技术栈</a>
+        {% if item.key == 'ftof' %}<a href="{{ item.url }}#demo">播放实录</a>{% elsif item.key == 'alove' or item.key == 'vision' or item.key == 'drama' %}<a href="{{ item.url }}#demo">实机界面</a>{% endif %}
+        {% if item.repo %}<a href="{{ item.repo }}">源码 {% include icon.html name="out" %}</a>{% endif %}
+      </div>
+    </div>
+    <ul class="tools" aria-label="技术栈">{% for tech in item.stack %}<li>{{ tech }}</li>{% endfor %}</ul>
+  </article>
+  {% endfor %}
+</div>

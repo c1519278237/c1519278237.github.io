@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="422" viewBox="0 0 984 422" role="img" aria-labelledby="title desc"><title id="title">本站技术架构</title>
+<desc id="desc">内容与构建，Jekyll · Liquid，静态构建，生成页面和索引。站点发布，GitHub Pages，发布静态文件。浏览器功能，WebGL2，浏览器绘制，Fetch，读取 search.json，GitHub API，AbortController。页面呈现，首页动画，实时渲染，本地检索，匹配站内内容，提交记录，会话缓存 · 失败时，提供源仓库链接</desc>
+<defs>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#d4e1ed"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#406f9f"/></marker>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;text-anchor:middle}
+.head{font-size:17px;font-weight:600;fill:#476482}
+.title{font-size:20px;font-weight:650;fill:#162f4b}
+.body{font-size:16px;fill:#415e78}
+.key .title{fill:white}.key .body{fill:#e3f1ff}
+.flow{stroke:#60b6e8;stroke-width:3;stroke-dasharray:5 26;animation:run 2.3s linear infinite}
+@keyframes run{to{stroke-dashoffset:-31}}
+@media(prefers-reduced-motion:reduce){.flow{display:none}}
+</style></defs>
+<rect width="100%" height="100%" rx="18" fill="#f2f6fb"/><rect width="100%" height="100%" rx="18" fill="url(#dots)"/>
+<g fill="none"><path d="M224 234.0H246V234.0H264" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M224 234.0H246V234.0H264" class="flow"/></g>
+<g fill="none"><path d="M470 234.0H492V118.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 234.0H492V118.0H510" class="flow"/></g>
+<g fill="none"><path d="M470 234.0H492V234.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 234.0H492V234.0H510" class="flow"/></g>
+<g fill="none"><path d="M470 234.0H492V350.0H510" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M470 234.0H492V350.0H510" class="flow"/></g>
+<g fill="none"><path d="M716 118.0H738V118.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 118.0H738V118.0H756" class="flow"/></g>
+<g fill="none"><path d="M716 234.0H738V234.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 234.0H738V234.0H756" class="flow"/></g>
+<g fill="none"><path d="M716 350.0H738V350.0H756" stroke="#7498ba" stroke-width="2" marker-end="url(#arr)"/><path d="M716 350.0H738V350.0H756" class="flow"/></g>
+<text x="123" y="36" class="head">内容与构建</text>
+<g class="key"><rect x="22" y="185.0" width="202" height="98" rx="14" fill="#174577" stroke="#174577" stroke-width="1.5"/>
+<text x="123" y="215.0" class="title">Jekyll · Liquid</text>
+<text x="123" y="244.0" class="body">静态构建</text>
+<text x="123" y="267.0" class="body">生成页面和索引</text>
+</g>
+<text x="369" y="36" class="head">站点发布</text>
+<g class="node"><rect x="268" y="185.0" width="202" height="98" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="369" y="227.0" class="title">GitHub Pages</text>
+<text x="369" y="256.0" class="body">发布静态文件</text>
+</g>
+<text x="615" y="36" class="head">浏览器功能</text>
+<g class="node"><rect x="514" y="69.0" width="202" height="98" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="615" y="111.0" class="title">WebGL2</text>
+<text x="615" y="140.0" class="body">浏览器绘制</text>
+</g>
+<g class="node"><rect x="514" y="185.0" width="202" height="98" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="615" y="227.0" class="title">Fetch</text>
+<text x="615" y="256.0" class="body">读取 search.json</text>
+</g>
+<g class="node"><rect x="514" y="301.0" width="202" height="98" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="615" y="343.0" class="title">GitHub API</text>
+<text x="615" y="372.0" class="body">AbortController</text>
+</g>
+<text x="861" y="36" class="head">页面呈现</text>
+<g class="node"><rect x="760" y="69.0" width="202" height="98" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="861" y="111.0" class="title">首页动画</text>
+<text x="861" y="140.0" class="body">实时渲染</text>
+</g>
+<g class="node"><rect x="760" y="185.0" width="202" height="98" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="861" y="227.0" class="title">本地检索</text>
+<text x="861" y="256.0" class="body">匹配站内内容</text>
+</g>
+<g class="node"><rect x="760" y="301.0" width="202" height="98" rx="14" fill="#fff" stroke="#c0d3e6" stroke-width="1.5"/>
+<text x="861" y="331.0" class="title">提交记录</text>
+<text x="861" y="360.0" class="body">会话缓存 · 失败时</text>
+<text x="861" y="383.0" class="body">提供源仓库链接</text>
+</g>
+</svg>

@@ -1,0 +1,45 @@
+{% assign exhibits = site.projects | sort: 'order' %}
+<div class="showcase" role="region" aria-roledescription="轮播" aria-label="项目展示" tabindex="0">
+  <div class="heading">
+    {% if page.url == '/' %}<h2>代表项目</h2>{% else %}<h1>项目展示</h1>{% endif %}
+    <div class="deck-controls" hidden>
+      <button type="button" class="deck-back" aria-label="上一个项目">{% include icon.html name="arrow" %}</button>
+      <output aria-live="polite" aria-atomic="true"></output>
+      <button type="button" class="deck-next" aria-label="下一个项目">{% include icon.html name="arrow" %}</button>
+    </div>
+    {% if page.url == '/' %}<a href="/projects/">全部项目 {% include icon.html name="arrow" %}</a>{% else %}<a href="#directory">按技术查找 {% include icon.html name="down" %}</a>{% endif %}
+  </div>
+  <div class="projects">
+    {% for item in exhibits %}
+    {% assign visual = site.data.projects[item.key] %}
+    <article data-id="{{ item.key }}" data-label="{{ visual.label }}" aria-label="{{ item.title | escape }}"{% unless forloop.first %}{% if page.url != '/' or forloop.index > 2 %} hidden{% endif %}{% endunless %}>
+      <h3><a href="{{ item.url }}">{{ item.title | escape }} {% include icon.html name="arrow" %}</a></h3>
+      <a class="cover {{ item.key }}" draggable="false" href="{{ item.url }}{% if visual.demo %}#demo{% else %}#architecture{% endif %}" aria-label="{{ item.title | escape }} · {{ visual.action }}">
+        {% if item.key == 'alove' %}
+        <img draggable="false" src="/assets/alove-elder.png" alt="语音对话入口" width="660" height="1365">
+        <img draggable="false" src="/assets/alove-knowledge.png" alt="家庭知识库" width="660" height="1365">
+        <img draggable="false" src="/assets/alove-child.png" alt="子女端授权管理" width="660" height="1365">
+        {% else %}
+        <img draggable="false" src="/assets/{{ visual.image }}" alt="{{ item.title | escape }} · {{ visual.action }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+        {% endif %}
+        <span>{{ visual.action }} {% if item.key == 'ftof' %}▶{% else %}↗{% endif %}</span>
+      </a>
+      <div class="overview">
+        <small>{{ item.role }}</small>
+        <p>{{ visual.text | default: item.description }}</p>
+        <ul class="tools" aria-label="核心技术">{% for t in item.stack limit: 12 %}<li>{{ t }}</li>{% endfor %}</ul>
+        <div class="case-links">
+          <a href="{{ item.url }}">架构与技术栈 {% include icon.html name="arrow" %}</a>
+          {% if item.post %}<a href="{{ item.post }}">技术复盘</a>{% endif %}
+          {% if visual.github %}
+          <a class="commit-fallback" href="{{ item.repo }}/commit/{{ visual.commit }}">个人提交</a>
+          <button type="button" class="history" data-repo="{{ visual.github }}" aria-haspopup="dialog">提交记录</button>
+          {% endif %}
+          {% if item.repo %}<a href="{{ item.repo }}">源码 {% include icon.html name="github" %}</a>{% else %}<a href="/#experiences">项目经历</a>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="film" role="group" aria-label="选择项目封面" hidden></div>
+</div>

@@ -22,6 +22,8 @@ date: 2026-12-29 20:10:00 +0800
 
 [个人记忆](https://github.com/c1519278237/Alove/blob/704683edce1ee7155d919b710462bbfadab546c4/services/api/app/ai/retrieval.py#L155-L175)也参与排序，只取当前家庭里本人已确认且未删除的记录。各类证据合并后按分数降序排列，默认取前四条。
 
+{% include rag.html %}
+
 ## 一条正向测试容易漏掉什么
 
 [现有用例](https://github.com/c1519278237/Alove/blob/704683edce1ee7155d919b710462bbfadab546c4/services/api/tests/test_rag_voice_calls.py#L5-L31)检查了上传成功、首条标题和正分。即使分块没有生效，[整文回退](https://github.com/c1519278237/Alove/blob/704683edce1ee7155d919b710462bbfadab546c4/services/api/app/ai/retrieval.py#L137-L152)也可能让这些断言通过。尤其当所有分块都停用、父文档仍然活跃时，检索会重新读取整篇正文。

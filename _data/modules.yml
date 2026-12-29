@@ -1,0 +1,79 @@
+ftof:
+  - {module: '面试工作台', tech: 'React 18、TypeScript 5.6、Tailwind CSS 4、Axios', work: '在同一页面管理摄像头、麦克风和连接状态。普通 HTTP 接口复用 Axios 请求封装，实时音频另走 WebSocket。'}
+  - {module: '轮次与角色', tech: 'Java 21、Spring Boot 4.0.1', work: '按配置启用初筛、技术面、项目面和终面。切换阶段时更新面试官角色，消息保留所属轮次，便于复盘追问。'}
+  - {module: '问题生成', tech: 'Spring AI、DashScope、上下文组装', work: '将岗位技能、可用的简历文本与当前轮次要求写入系统提示词，另附历史问答和本轮回答，让下一次追问能接续候选人的经历。'}
+  - {module: '实时语音', tech: 'WebSocket、DashScope SDK 2.22.7、Qwen3 ASR / TTS Flash Realtime', work: '识别端接收 16 kHz PCM 音频，服务端按静音时间断句。合成端返回 24 kHz PCM，供浏览器播放提问。'}
+  - {module: '数字面试官', tech: 'Three.js、three-vrm 3、Web Audio API', work: '加载 VRM 人物，从播放波形计算均方根振幅，映射为张嘴幅度。说话与思考状态分别驱动人物动作。'}
+  - {module: '面部动作', tech: 'MediaPipe Face Landmarker、Blendshape', work: '在浏览器提取面部动作系数，统计嘴部运动、头部移动和有效跟踪比例。按会话上传累计摘要，供评审检查样本质量。'}
+  - {module: '实时评审', tech: 'CompletableFuture、Semaphore、置信度加权', work: '并行评审最近几轮问答，限制同时请求数。部分超时时只汇总有效评分，全部失败时保留可用的历史快照。'}
+  - {module: '会话存储', tech: 'Spring Data JPA、PostgreSQL 16、Redisson 4', work: '将会话、轮次和消息写入数据库，通过 Redisson 的 RBucket 将活跃会话缓存在 Redis 中。阶段切换时同步刷新缓存。'}
+  - {module: '后台任务', tech: 'Redis 7、Redis Streams、消费者组', work: '简历分析、知识库向量化和面试报告评估分别进入消息流，交给后台消费者处理。语音评估任务重试时携带会话编号和重试次数重新入队。'}
+  - {module: '原件与解析', tech: 'MinIO、AWS S3 SDK、Apache Tika 2.9', work: '通过 S3 接口把简历和知识库原件写到不同路径。Tika 识别文档类型并提取正文，让后续分析和检索可以直接使用文本。'}
+  - {module: '知识库问答', tech: 'Spring AI 2.0.0-M4、pgvector', work: '限定知识库范围，按相似度门槛和返回数量筛选片段，再把检索到的内容交给模型作为回答依据。'}
+  - {module: '构建与联调', tech: 'Gradle、Vite 5、Docker Compose', work: '用 Gradle 的 bootJar 打包后端，Vite 构建前端。Compose 配置将前后端与 PostgreSQL、Redis、MinIO 一起启动，方便本地联调。'}
+
+alove:
+  - {module: '家庭客户端', tech: 'Flutter、Dart 3、Riverpod 2、GoRouter、Dio 5', work: '管理登录状态和页面路由，连接家庭资料、授权与对话接口。提问时先上传图片，再随文字发送媒体编号。'}
+  - {module: '身份与授权', tech: 'Python 3.12+、FastAPI、PyJWT', work: '校验登录身份和家庭成员关系。长辈读取他人资料时，还要检查共享范围、授权对象、撤销状态与有效期。'}
+  - {module: '文档入库', tech: 'pypdf 6、python-docx 1、重叠分块', work: '提取 PDF 和 Word 正文，优先在句末或换行处分段。默认每段最多 700 字符，相邻段重叠 100 字符，保留跨句信息。'}
+  - {module: '向量索引', tech: '本地 n-gram 哈希向量、OpenAI 兼容嵌入接口', work: '将标题与片段一起编码，记录向量及模型名。离线时可用本地特征，切换嵌入模型后支持重建索引。'}
+  - {module: '家庭 RAG', tech: '余弦相似度、查询词覆盖率', work: '对可见分块按向量相似度 65%、词项覆盖率 35% 打分，再与已确认的个人记忆等来源合并排序，默认最多取四条证据。'}
+  - {module: '多模态对话', tech: 'DeepSeek、HTTPX、Chat Completions', work: '先检查输入风险，再用文字检索。生成时组合历史消息、资料片段和本轮图文，向手机返回回答及来源信息。'}
+  - {module: '语音交互', tech: 'speech_to_text、flutter_tts、百炼 Qwen 声线适配', work: '支持语音输入和设备朗读。声线样本单独授权，云端声线不可用时可切回手机系统朗读。'}
+  - {module: '关怀周报', tech: 'asyncio、SQLAlchemy、授权检查', work: '后台定期检查仍有摘要授权的长辈，跳过非活跃账号及最近六天已生成报告的账号。在线程中生成覆盖七天的摘要，避免阻塞异步事件循环。'}
+  - {module: '本地提醒', tech: 'flutter_local_notifications、timezone', work: '向设备申请通知权限，读取提醒规则并按时区安排本地通知。提醒由设备定时触发，无需长辈一直停留在应用页面。'}
+  - {module: '数据与迁移', tech: 'SQLAlchemy 2、SQLite / PostgreSQL、Alembic、Fernet', work: '本地可用 SQLite，也支持 PostgreSQL。迁移脚本管理表结构，文档正文与分块文本加密保存。'}
+  - {module: '服务部署方案', tech: 'Docker Compose、Caddy 2、Nginx、Uvicorn', work: '容器配置由 Caddy 分流请求，Nginx 提供 Flutter Web 静态文件。后端容器先执行数据库迁移，成功后再启动 Uvicorn。'}
+  - {module: '接口验证', tech: 'pytest 8、FastAPI TestClient', work: '通过上传和检索用例检查命中标题、得分与状态码，另测表达样本未获授权时的拒绝响应和声线服务回退。'}
+
+vision:
+  - {module: '文件上传', tech: 'Vue 3、Element Plus 2、FormData', work: '将图片和视频分开选择，用表单提交文件，让两类输入共用上传接口。'}
+  - {module: '推理接口', tech: 'Python、Flask、Flask-CORS', work: '检查文件是否存在、文件名是否为空以及扩展名是否允许。通过校验后调用检测程序，返回结果文件路径。'}
+  - {module: '目标检测', tech: 'Ultralytics YOLOv5', work: '对图片或视频帧定位猪只。MP4 处理结束后，服务端在运行检测程序的电脑上打开播放器。'}
+  - {module: '轨迹绘制', tech: 'OpenCV、检测框中心点距离关联', work: '独立脚本读取逐帧标签，按距离连接检测框中心。每条路径最多回看 15 段，只画短于 20 像素的线段。'}
+
+parking:
+  - {module: '数据准备', tech: '停车数据采集、数据集构建', work: '收集停车数据并构建数据集，为比较预测模型和后续调参提供输入。'}
+  - {module: '车位预测', tech: 'fbprophet 时间序列预测', work: '参与比较主流预测模型，选用 fbprophet，搭建运行环境、部署模型并调整参数。'}
+  - {module: '个性化推荐', tech: '价格、距离与车位功能综合推荐', work: '结合用户个人数据设计车位推荐算法，让停车费用、出行距离和具体功能需求共同影响选择。'}
+
+forest:
+  - {module: '数据与训练', tech: '数据集制作、YOLOv5 训练', work: '制作火情监测数据集，搭建后端模型运行环境并训练检测模型。'}
+  - {module: '监测预警', tech: 'YOLOv5 目标检测', work: '部署检测模型，构建森林防火预警检测系统，识别监测画面中的火情。'}
+  - {module: '火势推演', tech: '森林火势蔓延建模', work: '建立蔓延模型，描述火势随时间的变化，补充单帧检测只能提供当前位置信息的局限。'}
+
+firebreak:
+  - {module: '预测模型', tech: 'YOLOv8、卷积神经网络', work: '扩大数据集收集范围，将预测模型升级至 YOLOv8，为项目提供模型技术支持。'}
+  - {module: '火势推演', tech: '火势蔓延建模、马尔可夫链', work: '在项目的马尔可夫链研究框架下重建森林火势蔓延模型，关注不同时刻的火情变化。'}
+  - {module: '隔离带研究', tech: '林火动态管理、隔离带构建', work: '增加动态管理和隔离带构建功能，支持研究林火发展与隔离带位置之间的关系。'}
+
+orders:
+  - {module: '订单接口', tech: 'Java 11、Spring Boot 2.7.5、Spring MVC', work: '创建接口接收顾客和门店编号，保存后返回订单号。确认、取消和支付接口分别更新本地订单状态。'}
+  - {module: '业务服务', tech: 'Spring Service、实体关联', work: '沿用项目已有服务基类，关联顾客、门店与新订单。查单时先定位门店，再获取该门店的订单集合。'}
+  - {module: '数据访问', tech: 'Spring Data JPA、MySQL Connector/J', work: '复用通用数据访问层保存订单，按订单号查找明细，避免前端自行拼接多张业务表的数据。'}
+  - {module: '明细返回', tech: 'DTO 数据传输对象', work: '把每条明细转换成只含明细编号和数量的对象，使接口返回字段与数据库实体分开。'}
+
+drama:
+  - {module: '应用入口', tech: 'Python 3.12+、FastAPI、Uvicorn', work: '建立 ASGI 服务入口，提供异步 GET /health 路由，用固定 JSON 响应验证应用可访问。'}
+  - {module: '接口测试', tech: 'pytest 9、FastAPI TestClient', work: '向应用发起测试请求，分别断言 HTTP 200 和完整 JSON 内容，捕获状态码正确但字段变动的情况。'}
+  - {module: '工程配置', tech: 'setuptools、pyproject.toml、Ruff', work: '在项目配置中指定后端包路径、运行依赖和测试目录，并设置 Python 目标版本和代码行宽。'}
+
+portfolio:
+  - module: 内容构建
+    tech: Jekyll、Liquid、YAML、Markdown
+    work: 项目和文章分别维护，按模板输出详情页、目录、全文索引和 Atom 订阅。
+  - module: 前端布局
+    tech: HTML、CSS Grid、Flexbox、JavaScript
+    work: 适配宽窄屏，提供键盘切换、滚动进度、原生对话框和减少动态效果选项。
+  - module: 实时渲染
+    tech: WebGL 2、GLSL、Pointer Events
+    work: 绘制可拖动的立体曲线，画布离开视口时用 IntersectionObserver 暂停绘制。
+  - module: 异步数据
+    tech: Fetch API、GitHub REST API、AbortController
+    work: 按需读取全文索引和提交记录，切换仓库时终止旧请求，并核对响应归属。
+  - module: 缓存与回退
+    tech: sessionStorage、静态快照
+    work: 分仓库缓存最近的个人提交，接口不可用时标明状态并保留对应提交的直达链接。
+  - module: 发布与验证
+    tech: GitHub Pages、Playwright
+    work: 合并到主分支后自动构建。用浏览器检查不同宽度下的导航、交互和网络失败状态。

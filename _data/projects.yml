@@ -1,14 +1,46 @@
-- name: 归音 · 家庭 AI 助手
-  art: alove
-  desc: 为异地家庭做可追溯的知识问答。我把资料授权检查放在检索排序之前，让回答带上来源，并接入图片对话与语音功能。
-  tools: [Python, FastAPI, RAG, Flutter]
-  article: /posts/family-rag/
-  commit: https://github.com/c1519278237/Alove/commit/704683edce1ee7155d919b710462bbfadab546c4
-  repo: https://github.com/c1519278237/Alove
-- name: FtoF · 多模态模拟面试
-  art: ftof
-  desc: 在团队项目中，我接入多轮面试、VRM 数字面试官和浏览器端面部动作分析。跟踪信号不足时，系统只用回答内容计算总分。
-  tools: [Spring Boot, React, WebSocket, MediaPipe]
-  article: /posts/interview-feedback/
-  commit: https://github.com/c1519278237/FtoF/commit/276c4fc811c55dc323b200b55f3c9bf043e31bc8
-  repo: https://github.com/c1519278237/FtoF
+ftof:
+  label: FtoF
+  image: ftof-screen.png
+  action: 播放实录
+  demo: true
+  github: FtoF
+  commit: 276c4fc811c55dc323b200b55f3c9bf043e31bc8
+  text: 我用语音波形驱动数字面试官口型，在浏览器汇总候选人的面部动作。跟踪样本不足时，评审只用回答内容计算总分。
+alove:
+  label: 归音
+  image: alove-knowledge.png
+  action: 查看实机界面
+  demo: true
+  github: Alove
+  commit: 704683edce1ee7155d919b710462bbfadab546c4
+  text: 我开发了 Flutter 客户端和 Python 后端。先按家庭授权过滤资料，再用向量和关键词混合排序。回答附带资料来源，支持拍照提问和语音朗读。
+vision:
+  label: 猪群检测
+  image: vision-screen.png
+  action: 查看实机界面
+  demo: true
+parking:
+  label: 千预千寻
+  image: arch-parking.svg
+  action: 预测与推荐
+forest:
+  label: 天眼卫林
+  image: arch-forest.svg
+  action: 火情预警
+firebreak:
+  label: 火线“睛”英
+  image: arch-firebreak.svg
+  action: 隔离带建模
+orders:
+  label: 门店订单
+  image: arch-orders.svg
+  action: 订单处理
+portfolio:
+  label: 本站
+  image: preview.png
+  action: 站点架构
+drama:
+  label: OpenDramaFlow
+  image: drama-health.png
+  action: 查看接口响应
+  demo: true

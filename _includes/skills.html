@@ -1,0 +1,49 @@
+<section class="block" id="stack">
+  <div class="heading"><h2>能力与技术栈</h2><a href="/projects/">按技术查项目 →</a></div>
+  <div class="skills">
+    <div class="skills-content">
+      <article id="skill-research" data-topic="大模型评测">
+        <h3>怎样评估一个 AI 应用是否可靠？</h3>
+        <ul class="tools"><li>Python</li><li>PyTorch</li><li>Transformers</li><li>模型评测</li></ul>
+        <p>我把产品需求转成可以复测的任务。在归音里，我检查撤销授权后旧引用是否仍然可见。在 FtoF 里，我检查模型能否围绕求职者刚提到的技术细节继续追问。</p>
+        <ol><li>定义任务</li><li>准备样例</li><li>运行评测</li><li>复核结果</li></ol>
+        <div><a href="/projects/alove/#demo">归音问答实录</a><a href="/projects/ftof/#demo">FtoF 追问实录</a></div>
+      </article>
+      <article id="skill-services" data-topic="RAG 与后端">
+        <h3>家庭问答中，哪些资料可以发给模型？</h3>
+        <ul class="tools"><li>FastAPI</li><li>DeepSeek</li><li>混合检索</li><li>Spring Boot</li><li>JPA</li></ul>
+        <p>我在归音里先校验家庭成员身份、文档范围和长辈授权，再结合向量相似度与查询词覆盖率挑选证据。服务端返回来源和回答，手机端展示资料标题。另用 Java 开发了门店订单和明细查询接口。</p>
+        <ol><li>文档分块</li><li>筛选权限</li><li>混合排序</li><li>返回来源</li></ol>
+        <div><a href="/posts/family-rag/#rag-demo">试用检索示例</a><a href="/projects/alove/">归音架构</a><a href="/projects/orders/">订单接口</a></div>
+      </article>
+      <article id="skill-media" data-topic="语音、视觉与端侧">
+        <h3>如何让数字面试官跟着语音开口？</h3>
+        <ul class="tools"><li>WebSocket</li><li>Web Audio</li><li>Three.js</li><li>MediaPipe</li><li>Flutter</li></ul>
+        <p>我在 FtoF 中用播放音频的振幅控制 VRM 人物的张嘴幅度。同时在浏览器内提取候选人的面部动作，定期汇总给后端评估。在归音中，我还接入了图片提问和设备朗读。</p>
+        <ol><li>识别回答</li><li>生成追问</li><li>合成语音</li><li>驱动嘴形</li></ol>
+        <div><a href="/projects/ftof/">模拟面试</a><a href="/projects/alove/">移动端对话</a><a href="/projects/vision/">视频轨迹分析</a></div>
+      </article>
+      <article id="skill-web" data-topic="前端与异步交互">
+        <h3>快速切换仓库时，怎样避免显示旧结果？</h3>
+        <ul class="tools"><li>JavaScript</li><li>Fetch API</li><li>AbortController</li><li>WebGL 2</li><li>React</li></ul>
+        <p>本站用 WebGL 2 绘制可拖动的首页动画。打开项目提交记录时，我先取消上一次请求，再查当前仓库的会话缓存。缓存超过五分钟就重新请求 GitHub，八秒还没返回则中止请求。</p>
+        <ol><li>取消旧请求</li><li>查会话缓存</li><li>按需请求</li><li>更新列表</li></ol>
+        <div><a href="/projects/portfolio/">本站架构</a><a href="https://github.com/c1519278237/c1519278237.github.io/blob/main/assets/commits.js">异步请求源码</a><a href="https://github.com/c1519278237/c1519278237.github.io/blob/main/assets/field.js">动画源码</a></div>
+      </article>
+      <article id="skill-modeling" data-topic="算法建模与竞赛">
+        <h3>预测出空车位后，怎么帮司机选停车场？</h3>
+        <ul class="tools"><li>Prophet</li><li>时间序列预测</li><li>多因素推荐</li></ul>
+        <p>我在停车辅助项目里采集数据、比较预测模型，部署并调优 Prophet，再结合价格、距离和车位功能设计推荐算法。竞赛方面，我担任研究生数学建模竞赛队长，获全国三等奖，另获两项 ICPC 银奖。</p>
+        <ol><li>采集数据</li><li>比较模型</li><li>预测车位</li><li>综合推荐</li></ol>
+        <div><a href="/projects/parking/">停车辅助系统</a><a href="/#modeling">数学建模竞赛</a><a href="/#contests">算法竞赛</a></div>
+      </article>
+      <article id="skill-team" data-topic="带队与跨学科实践">
+        <h3>从识别林火到规划隔离带，团队怎样分工？</h3>
+        <ul class="tools"><li>项目分工</li><li>数据集制作</li><li>YOLOv5 / v8</li><li>火势蔓延建模</li></ul>
+        <p>在天眼卫林项目中，我作为负责人制定框架、安排分工并负责答辩，也参与数据集制作和检测模型部署。后来作为省级隔离带项目第三成员，我升级检测模型、重建火势蔓延模型，并加入隔离带构建功能。</p>
+        <ol><li>划分任务</li><li>制作数据集</li><li>检测火情</li><li>模拟蔓延</li></ol>
+        <div><a href="/projects/forest/">天眼卫林</a><a href="/projects/firebreak/">防火隔离带</a><a href="/#media">数字媒体作品</a></div>
+      </article>
+    </div>
+  </div>
+</section>
