@@ -2,10 +2,10 @@
 layout: project
 key: alove
 title: 归音 · 家庭 AI 助手
-description: "聚餐时间和接送安排散落在多条家庭消息里，长辈要反复翻找才能确认谁来接、几点到。归音把家人上传的日程集中到知识库，长辈可以直接提问，再打开回答下的原文核对。"
-problem: "长辈想确认谁来接、几点到，要翻找家人分几次发来的安排。日程一旦改动，旧回答还可能指向已经变更的原文。"
-solution: "手机、桌面和网页共用家庭知识库。我先按授权筛选资料，再用关键词和向量检索日程。回看对话时，服务端复核权限和原文。"
-outcome: "本机模型从虚构日程中答对了聚餐时间、接送人和接送时间。撤销共享后，原回答保留，已撤权的资料无法再打开。"
+description: "异地子女想知道长辈需要什么帮助，长辈又希望保留私人谈话。归音将需求转达与对话摘要分开授权，家人可以跟进具体待办，也能按授权查询家庭资料。"
+problem: "长辈怕打扰子女，电话里常说“一切都好”，买药、复诊等需求容易被遗漏。怎样让异地子女及时帮忙，又让长辈自己决定分享哪些信息？"
+solution: "我把需求转达和对话摘要拆成两项授权。长辈可只分享一件待办，子女接手后标记完成。家庭问答也先校验权限，再用向量和关键词检索资料。"
+outcome: "接口测试中，模拟长辈提出买菜需求，子女接手并标记完成，七天摘要显示 1 项已完成、0 项待处理。子女尝试代替长辈授权时，系统拒绝了请求。"
 role: 全栈开发
 group: AI 应用
 stack: ["pywebview", "WebView2", "JavaScript", "Flutter", "Riverpod", "Dio", "Python 3.12+", "FastAPI", "Qwen2.5-7B-Instruct", "PyTorch", "Transformers", "DeepSeek", "混合检索 RAG", "SQLAlchemy 2", "SQLite / PostgreSQL", "asyncio", "Docker Compose"]
@@ -14,6 +14,12 @@ repo: https://github.com/c1519278237/Alove
 post: /posts/guiyin-portal/
 order: 1
 ---
+
+## 只请家人帮忙买菜，需要分享整段对话吗
+
+长辈可以只把一件事交给子女。比如，长辈希望周六有人帮忙买菜，子女收到待办后可以接手，再标记完成。家人要查看近期的对话摘要，长辈还需另行授权。
+
+我在[关怀服务](https://github.com/c1519278237/Alove/blob/main/services/api/app/routers/care.py)里分别检查这两类权限。服务端确认双方仍在同一家庭，并核对授权人、接收人和授权有效期。[接口测试](https://github.com/c1519278237/Alove/blob/main/services/api/tests/test_core_flow.py)覆盖了买菜待办的创建、接手和完成，也验证了子女尝试代替长辈授权时，服务会返回 HTTP 403。
 
 ## 桌面和网页如何共用一次对话
 
