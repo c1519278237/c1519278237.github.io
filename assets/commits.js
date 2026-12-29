@@ -91,8 +91,8 @@
     active = null;
     repo = name;
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.textContent === repo)));
-    all.href = base + repo + '/commits/?author=' + owner;
-    const key = 'gh-commits-v1-' + repo;
+    all.href = base + repo + '/commits/main/';
+    const key = 'gh-commits-v2-' + repo;
     if (!fresh) {
       try {
         const cached = JSON.parse(sessionStorage.getItem(key));
@@ -117,7 +117,7 @@
     let reason = 'GitHub 暂不可用';
     try {
       const response = await fetch('https://api.github.com/repos/' + owner + '/' + repo +
-        '/commits?author=' + owner + '&per_page=5', {
+        '/commits?per_page=30', {
           signal: request.signal, cache: 'no-store', credentials: 'omit'
         });
       if (!response.ok) {
@@ -127,8 +127,12 @@
       const data = await response.json();
       if (active !== request || !dialog.open) return;
       request.signal.throwIfAborted();
-      const rows = normalize(data);
-      render(rows, repo + (rows.length ? ' · 刚刚从 GitHub 更新' : ' · 暂无公开提交'));
+      const rows = normalize(data.filter(entry => entry.author?.login === owner));
+      if (!rows.length) {
+        render(snapshots[repo], '近期没有匹配记录 · 精选快照（非实时）', true);
+        return;
+      }
+      render(rows, repo + ' · 刚刚从 GitHub 更新');
       try { sessionStorage.setItem(key, JSON.stringify({at: Date.now(), rows})); } catch {}
     } catch {
       if (active !== request || !dialog.open) return;
@@ -158,7 +162,7 @@
     const name = trigger.dataset.repo;
     if (!projects.includes(name)) return;
     trigger.onclick = () => {
-      if (!dialog.showModal) return location.assign(base + name + '/commits/?author=' + owner);
+      if (!dialog.showModal) return location.assign(base + name + '/commits/main/');
       trigger.focus({preventScroll: true});
       dialog.showModal();
       load(name);

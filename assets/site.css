@@ -26,20 +26,22 @@ p {color:var(--text);overflow-wrap:anywhere}
 .skip {position:fixed;left:8px;top:-100px;background:white;padding:8px;z-index:99}
 .skip:focus {top:8px}
 .top,.brand,.top nav,.network,.school,.links,.button,.heading,.case-links,.tools,.art-controls,footer {display:flex;align-items:center}
-.top {height:88px;gap:clamp(26px,3.5vw,58px);position:relative;z-index:4}
+.top {height:78px;gap:clamp(26px,3.5vw,58px);position:relative;z-index:4}
 .brand {gap:10px;font:700 21px/1 "Segoe UI",Arial,sans-serif;letter-spacing:-.05em}
 .top nav {margin-left:auto;gap:clamp(22px,2.75vw,42px)}
 .top nav a,.network {font-size:15px;font-weight:550;white-space:nowrap}
 .network {gap:8px}
 .network .icon {width:22px;height:22px}
 .menu {display:none}
-.intro {display:grid;align-items:center;grid-template-columns:46% 54%;padding:28px 0 50px}
+.intro {position:relative;display:grid;align-items:center;grid-template-columns:61% 39%;padding:16px 0 32px}
 .intro-copy {z-index:1}
 .school {gap:9px;color:#3357b7;font-size:15px;font-weight:550;width:fit-content}
-.intro h1 {font-size:clamp(52px,5.35vw,74px);letter-spacing:-.046em;font-weight:750;line-height:1.16;margin:18px 0 20px}
-.intro p {max-width:27em;font-size:clamp(16px,1.33vw,18px);line-height:1.85}
+.intro h1 {font-size:clamp(39px,4.35vw,58px);letter-spacing:-.045em;font-weight:750;line-height:1.2;margin:16px 0}
+.intro p {max-width:min(34em,96%);font-size:clamp(16px,1.33vw,18px);line-height:1.85;text-wrap:pretty}
+.intro p a {color:var(--ink);font-weight:550}
+.intro p a:hover {text-decoration:underline;color:var(--blue);text-underline-offset:4px}
 .links {gap:14px;flex-wrap:wrap}
-.intro .links {margin-top:30px}
+.intro .links {margin-top:25px}
 .button {justify-content:center;gap:14px;padding:0 23px;height:48px;line-height:1;font-weight:600;font-size:15px;border-radius:9px}
 .button .icon {width:18px;height:18px}
 .button.main {background:var(--blue);color:white}
@@ -50,11 +52,16 @@ p {color:var(--text);overflow-wrap:anywhere}
 .art canvas {position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .art canvas:active {cursor:grabbing}
 .art.ready img {visibility:hidden}
-.art-controls {display:none;position:absolute;right:1%;bottom:0;gap:8px;color:var(--muted);font-size:12px}
-.ready .art-controls {display:flex}
+.art-controls {display:none;position:absolute;right:0;bottom:-3px;gap:8px;color:var(--muted);font-size:12px}
+.ready .art-controls {display:flex;z-index:2}
 .pause {display:grid;place-items:center;width:34px;height:34px;background:#ffffffeb;border:1px solid var(--line);border-radius:50%}
 .pause path {stroke-width:2.8}
 .pause[aria-pressed=false] path:last-child,.pause[aria-pressed=true] path:first-child {display:none}
+.highlights {display:grid;grid-template-columns:repeat(4,1fr);padding:25px 0;border-top:1px solid var(--line)}
+.highlights a {padding-left:clamp(14px,2.6vw,44px);border-left:1px solid var(--line)}
+.highlights a:first-child {padding-left:0;border:0}
+.highlights strong {display:block;font-size:clamp(17px,1.55vw,21px);line-height:1.4;letter-spacing:-.02em}
+.highlights span {display:block;font-size:14px;color:var(--text);margin-top:5px}
 .block {padding-block:43px 52px;border-top:1px solid var(--line)}
 #projects {padding-top:32px}
 .heading {justify-content:space-between;gap:12px;margin-bottom:25px}
@@ -65,7 +72,10 @@ p {color:var(--text);overflow-wrap:anywhere}
 .projects article {display:flex;flex-direction:column}
 .cover {display:block;overflow:hidden;border-radius:17px}
 .cover img {width:100%;aspect-ratio:540/220}
-.projects h3 {margin:21px 0 10px}
+.projects h3 {margin:0 0 16px;font-size:21px}
+.projects h3 a {display:flex;align-items:center;justify-content:space-between}
+.projects h3 .icon {color:var(--blue)}
+.cover {margin-bottom:16px}
 .projects p,.life p,.research p,.vision p {font-size:16px;line-height:1.85}
 .projects p {margin-bottom:18px}
 .tools {gap:7px;flex-wrap:wrap;list-style:none;padding:0;margin-top:auto}
@@ -97,7 +107,11 @@ body:has(.gh-dialog) .case-links .history {display:inline-flex}
 .prizes a:hover {text-decoration:underline}
 .prizes>div+div {margin-top:18px}
 .life h3 {margin-bottom:12px}
-.life p+h3 {margin-top:25px}
+.education {margin:16px 0 28px;padding-left:18px;border-left:3px solid #a2bafa}
+.education>div+div {margin-top:18px}
+.education small {color:var(--blue);font-weight:550}
+.education strong {display:block}
+.education p {font-size:15px}
 details {border-top:1px solid var(--line)}
 summary {list-style:none;position:relative;padding:14px 26px 14px 0;font-weight:600;cursor:pointer}
 summary::-webkit-details-marker {display:none}
@@ -152,9 +166,12 @@ body:has(dialog[open]) {overflow:hidden}
   .top nav {gap:18px}
   .top nav a {font-size:14px}
   .network span {display:none}
-  .intro {grid-template-columns:49% 51%;padding:38px 0 55px}
-  .intro h1 {font-size:54px}
+  .intro {padding:30px 0 40px}
+  .intro h1 {font-size:4.5vw}
   .school {font-size:14px}
+  .highlights span {font-size:12px;letter-spacing:-.02em}
+  .highlights a {padding:0 10px}
+  .highlights a:last-child {padding-right:0}
   .button {padding-inline:17px}
   .projects,.research,.life {column-gap:26px}
   .vision .links {flex-direction:column;gap:4px}
@@ -173,19 +190,25 @@ body:has(dialog[open]) {overflow:hidden}
   .top:has(.menu:not([hidden])) nav {display:none;position:absolute;top:100%;left:-2%;width:104%;background:white;box-shadow:0 15px 30px #122b591a;border:1px solid var(--line);border-radius:14px;padding:8px;z-index:10}
   .top:has(.menu:not([hidden])) nav.open {display:grid;gap:0}
   .top nav a {padding:10px 14px;font-size:16px}
-  .intro {display:flex;flex-direction:column;align-items:stretch;padding:35px 0 20px}
-  .intro h1 {font-size:clamp(45px,10vw,58px);margin:14px 0 16px}
+  .intro {display:block;padding:24px 0 26px}
+  .intro h1 {font-size:min(8.9vw,50px);margin:15px 0 20px;width:62%;text-wrap:balance}
   .intro p {font-size:16px;max-width:32em;line-height:1.78}
   .intro .links {margin-top:22px;gap:10px}
   .button {height:45px;gap:10px}
-  .art {width:min(100%,440px);margin:18px auto 0}
+  .art {width:38%;max-width:210px;position:absolute;top:55px;right:-2%}
   .art-controls {right:0;bottom:0;font-size:11px}
+  .art-controls span {display:none}
+  .art-controls button {width:28px;height:28px}
+  .highlights {grid-template-columns:1fr 1fr;gap:20px 14px;padding:21px 0}
+  .highlights a {padding:0;border:none}
+  .highlights strong {font-size:clamp(15px,4vw,19px)}
+  .highlights span {font-size:clamp(11px,3vw,14px);line-height:1.5}
   .block {padding:32px 0}
   #projects {padding-top:26px}
   .heading {margin-bottom:20px}
   .projects,.life,.research {grid-template-columns:1fr;gap:32px}
   .cover {border-radius:12px}
-  .projects h3 {margin-top:17px}
+  .projects h3 {font-size:19px;margin-bottom:12px}
   .case-links {margin-top:10px;gap:20px}
   .projects p,.life p,.research p {font-size:15px}
   .tools li {padding:2px 8px}

@@ -5,8 +5,8 @@ layout: default
   <section class="intro" aria-labelledby="headline">
     <div class="intro-copy">
       <a class="school" href="#experiences"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/></svg>云南大学 · 软件工程理论与方法研究生</a>
-      <h1 id="headline">大模型算法与<br>AI 应用工程</h1>
-      <p>我研究大模型决策与多智能体博弈，也把检索、语音和视觉模型用在家庭助手与模拟面试中。</p>
+      <h1 id="headline">大模型算法与<wbr> AI 应用工程</h1>
+      <p>我研究<a href="#research">大模型决策与多智能体博弈</a>。在应用端，我为<a href="/posts/family-rag/">归音</a>开发带授权校验的家庭知识检索，为 <a href="/posts/interview-feedback/">FtoF</a> 实现多轮模拟面试与实时反馈。</p>
       <div class="links">
         <a class="button main" href="#projects">查看项目 {% include icon.html name="down" %}</a>
         <a class="button secondary" href="/assets/c1519278237-portfolio.pdf" download>下载作品集 {% include icon.html name="download" %}</a>
@@ -18,13 +18,20 @@ layout: default
     </div>
   </section>
 
+  <nav class="highlights" aria-label="履历亮点">
+    <a href="#patents"><strong>第一发明人</strong><span>关系型智能体发明专利申请</span></a>
+    <a href="#modeling"><strong>全国三等奖 · 队长</strong><span>华为杯研究生数学建模竞赛</span></a>
+    <a href="#media"><strong>全国总决赛一等奖</strong><span>全国大学生数字媒体竞赛</span></a>
+    <a href="#contests"><strong>ICPC 两项银奖</strong><span>丝绸之路中国邀请赛、西部赛</span></a>
+  </nav>
+
   <section class="block" id="projects">
     <div class="heading"><h2>代表项目</h2><a href="https://github.com/{{ site.author }}?tab=repositories">全部仓库 {% include icon.html name="out" %}</a></div>
     <div class="projects">
       {% for p in site.data.projects %}
       <article>
+        <h3><a href="{{ p.article }}">{{ p.name }} {% include icon.html name="arrow" %}</a></h3>
         <a class="cover" href="{{ p.article }}" aria-label="阅读{{ p.name }}的技术复盘"><img src="/assets/{{ p.art }}.svg" alt="{{ p.name }}产品概念插画" width="540" height="220"></a>
-        <h3><a href="{{ p.article }}">{{ p.name }}</a></h3>
         <p>{{ p.desc }}</p>
         <ul class="tools">{% for t in p.tools %}<li>{{ t }}</li>{% endfor %}</ul>
         <div class="case-links">
@@ -76,9 +83,12 @@ layout: default
     <div class="heading"><h2>经历与荣誉</h2></div>
     <div class="life">
       <div>
-        <h3>云南大学</h3>
-        <p>现为软件工程理论与方法方向研究生。2021 年至 2025 年就读于云南大学软件工程本科，毕业论文为《基于生成式人工智能的防疫决策》。</p>
-        <h3>大学生创新训练项目</h3>
+        <h3>教育经历</h3>
+        <div class="education">
+          <div><small>研究生 · 在读</small><strong>云南大学 · 软件工程理论与方法</strong><p>研究大模型决策与多智能体博弈。</p></div>
+          <div><small>本科 · 2021.09 至 2025.06</small><strong>云南大学 · 软件工程</strong><p>毕业论文《基于生成式人工智能的防疫决策》</p></div>
+        </div>
+        <h3>本科创新训练项目</h3>
         <details open>
           <summary>千预千寻 · 停车辅助系统<small>2023 · 国家级项目负责人</small></summary>
           <p>负责技术方案和团队分工。比较预测模型，采集数据并部署、调优 Prophet，再综合车位价格、距离和功能设计推荐算法。</p>
@@ -93,16 +103,16 @@ layout: default
         </details>
       </div>
       <div>
-        <h3>研究生阶段</h3>
+        <h3>研究生竞赛</h3>
         <div class="prizes">
-          <div><strong>全国总决赛一等奖</strong><h4>2026 年第十四届全国大学生数字媒体科技作品及创意竞赛</h4>
+          <div id="media"><strong>全国总决赛一等奖</strong><h4>2026 年第十四届全国大学生数字媒体科技作品及创意竞赛</h4>
           <p>《月落苍洱-听见蓝》 · 民族文化，创新表达</p>
           <a href="https://www.cmit.cn/uploadfile/2026/1209/2026年第十四届全国大学生数字媒体科技作品及创意竞赛全国总决赛获奖名单.pdf#page=41">团队成员 · 查看获奖名单 {% include icon.html name="out" %}</a></div>
-          <div><strong>全国三等奖</strong><h4>2026 年“华为杯”第二十三届中国研究生数学建模竞赛</h4>
+          <div id="modeling"><strong>全国三等奖</strong><h4>2026 年“华为杯”第二十三届中国研究生数学建模竞赛</h4>
           <p>F 题 · 队长</p>
           <a href="https://cpipc.acge.org.cn/sysFile/downFile.do?fileId=b881ef85b7244066a8ca6d3ce6cb1262">官方下载名单（ZIP） {% include icon.html name="download" %}</a></div>
         </div>
-        <h3>本科竞赛精选</h3>
+        <h3 id="contests">本科竞赛精选</h3>
         <ul class="awards">
           <li><time>2024</time><span>ICPC 丝绸之路中国邀请赛</span><b>银奖</b></li>
           <li><time>2023</time><span>ICPC 西部赛</span><b>银奖</b></li>
