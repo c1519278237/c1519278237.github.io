@@ -45,6 +45,8 @@ category: AI 工程
 ## 更新个人资料
 
 - 在 [index.html](index.html) 修改教育经历、研究方向和奖项，在 [_includes/skills.html](_includes/skills.html) 修改技术能力，在 [_data/projects.yml](_data/projects.yml) 修改代表项目。
+- [履历佐证](evidence.html) 按项目和竞赛列出证明节选、官方名单与查找位置。更新时保留已有的片段链接。公开节选存放在 `assets/evidence/`，提交前逐张核对，排除个人信息和签章。
+- 作品集的可编辑源文件在 [_tools/portfolio.html](_tools/portfolio.html)。使用 Chromium 内核浏览器打开，在打印设置中选择 A4、100% 缩放、无边距、背景图形，关闭页眉和页脚。确认只有一页后，另存至 `assets/c1519278237-portfolio.pdf`。
 - 在 [_config.yml](_config.yml) 修改站点标题与摘要。在 [assets](assets/) 更新作品集 PDF、分享预览图和项目实录。
 - 个人提交面板通过 GitHub 公开接口读取提交，限流或离线时显示已核对的快照。添加交互项目时，需要同步更新 [commits.js](assets/commits.js) 的项目及快照。
 - [Pages 设置](https://github.com/c1519278237/c1519278237.github.io/settings/pages) 的发布源为 **Deploy from a branch**，使用 `main` 下的 `/ (root)`。
